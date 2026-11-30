@@ -35,10 +35,7 @@ class ChannelGroup(BaseModel):
     """
 
     source: Literal["system", "user"]
-    """Whether this channel group was created by the system or a user.
-
-    Only user created channel groups can be modified.
-    """
+    """Whether this channel group was created by the system or a user."""
 
     updated_at: datetime
     """The timestamp of when the channel group was last updated."""
