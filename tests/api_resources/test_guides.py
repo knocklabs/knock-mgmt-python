@@ -13,8 +13,10 @@ from knock_mapi.types import (
     Guide,
     GuideUpsertResponse,
     GuideArchiveResponse,
+    GuideDiscardResponse,
     GuideActivateResponse,
     GuideValidateResponse,
+    GuideUnarchiveResponse,
 )
 from knock_mapi._utils import parse_datetime
 from knock_mapi.pagination import SyncEntriesCursor, AsyncEntriesCursor
@@ -236,7 +238,16 @@ class TestGuides:
     @parametrize
     def test_method_archive(self, client: KnockMgmt) -> None:
         guide = client.guides.archive(
-            "guide_key",
+            guide_key="guide_key",
+        )
+        assert_matches_type(GuideArchiveResponse, guide, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_archive_with_all_params(self, client: KnockMgmt) -> None:
+        guide = client.guides.archive(
+            guide_key="guide_key",
+            environment="development",
         )
         assert_matches_type(GuideArchiveResponse, guide, path=["response"])
 
@@ -244,7 +255,7 @@ class TestGuides:
     @parametrize
     def test_raw_response_archive(self, client: KnockMgmt) -> None:
         response = client.guides.with_raw_response.archive(
-            "guide_key",
+            guide_key="guide_key",
         )
 
         assert response.is_closed is True
@@ -256,7 +267,7 @@ class TestGuides:
     @parametrize
     def test_streaming_response_archive(self, client: KnockMgmt) -> None:
         with client.guides.with_streaming_response.archive(
-            "guide_key",
+            guide_key="guide_key",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -271,7 +282,110 @@ class TestGuides:
     def test_path_params_archive(self, client: KnockMgmt) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `guide_key` but received ''"):
             client.guides.with_raw_response.archive(
-                "",
+                guide_key="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_discard(self, client: KnockMgmt) -> None:
+        guide = client.guides.discard(
+            guide_key="guide_key",
+        )
+        assert_matches_type(GuideDiscardResponse, guide, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_discard_with_all_params(self, client: KnockMgmt) -> None:
+        guide = client.guides.discard(
+            guide_key="guide_key",
+            branch="feature-branch",
+            environment="development",
+        )
+        assert_matches_type(GuideDiscardResponse, guide, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_discard(self, client: KnockMgmt) -> None:
+        response = client.guides.with_raw_response.discard(
+            guide_key="guide_key",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        guide = response.parse()
+        assert_matches_type(GuideDiscardResponse, guide, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_discard(self, client: KnockMgmt) -> None:
+        with client.guides.with_streaming_response.discard(
+            guide_key="guide_key",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            guide = response.parse()
+            assert_matches_type(GuideDiscardResponse, guide, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_discard(self, client: KnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `guide_key` but received ''"):
+            client.guides.with_raw_response.discard(
+                guide_key="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_unarchive(self, client: KnockMgmt) -> None:
+        guide = client.guides.unarchive(
+            guide_key="guide_key",
+        )
+        assert_matches_type(GuideUnarchiveResponse, guide, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_unarchive_with_all_params(self, client: KnockMgmt) -> None:
+        guide = client.guides.unarchive(
+            guide_key="guide_key",
+            environment="development",
+        )
+        assert_matches_type(GuideUnarchiveResponse, guide, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_unarchive(self, client: KnockMgmt) -> None:
+        response = client.guides.with_raw_response.unarchive(
+            guide_key="guide_key",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        guide = response.parse()
+        assert_matches_type(GuideUnarchiveResponse, guide, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_unarchive(self, client: KnockMgmt) -> None:
+        with client.guides.with_streaming_response.unarchive(
+            guide_key="guide_key",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            guide = response.parse()
+            assert_matches_type(GuideUnarchiveResponse, guide, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_unarchive(self, client: KnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `guide_key` but received ''"):
+            client.guides.with_raw_response.unarchive(
+                guide_key="",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
@@ -784,7 +898,16 @@ class TestAsyncGuides:
     @parametrize
     async def test_method_archive(self, async_client: AsyncKnockMgmt) -> None:
         guide = await async_client.guides.archive(
-            "guide_key",
+            guide_key="guide_key",
+        )
+        assert_matches_type(GuideArchiveResponse, guide, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_archive_with_all_params(self, async_client: AsyncKnockMgmt) -> None:
+        guide = await async_client.guides.archive(
+            guide_key="guide_key",
+            environment="development",
         )
         assert_matches_type(GuideArchiveResponse, guide, path=["response"])
 
@@ -792,7 +915,7 @@ class TestAsyncGuides:
     @parametrize
     async def test_raw_response_archive(self, async_client: AsyncKnockMgmt) -> None:
         response = await async_client.guides.with_raw_response.archive(
-            "guide_key",
+            guide_key="guide_key",
         )
 
         assert response.is_closed is True
@@ -804,7 +927,7 @@ class TestAsyncGuides:
     @parametrize
     async def test_streaming_response_archive(self, async_client: AsyncKnockMgmt) -> None:
         async with async_client.guides.with_streaming_response.archive(
-            "guide_key",
+            guide_key="guide_key",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -819,7 +942,110 @@ class TestAsyncGuides:
     async def test_path_params_archive(self, async_client: AsyncKnockMgmt) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `guide_key` but received ''"):
             await async_client.guides.with_raw_response.archive(
-                "",
+                guide_key="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_discard(self, async_client: AsyncKnockMgmt) -> None:
+        guide = await async_client.guides.discard(
+            guide_key="guide_key",
+        )
+        assert_matches_type(GuideDiscardResponse, guide, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_discard_with_all_params(self, async_client: AsyncKnockMgmt) -> None:
+        guide = await async_client.guides.discard(
+            guide_key="guide_key",
+            branch="feature-branch",
+            environment="development",
+        )
+        assert_matches_type(GuideDiscardResponse, guide, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_discard(self, async_client: AsyncKnockMgmt) -> None:
+        response = await async_client.guides.with_raw_response.discard(
+            guide_key="guide_key",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        guide = await response.parse()
+        assert_matches_type(GuideDiscardResponse, guide, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_discard(self, async_client: AsyncKnockMgmt) -> None:
+        async with async_client.guides.with_streaming_response.discard(
+            guide_key="guide_key",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            guide = await response.parse()
+            assert_matches_type(GuideDiscardResponse, guide, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_discard(self, async_client: AsyncKnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `guide_key` but received ''"):
+            await async_client.guides.with_raw_response.discard(
+                guide_key="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_unarchive(self, async_client: AsyncKnockMgmt) -> None:
+        guide = await async_client.guides.unarchive(
+            guide_key="guide_key",
+        )
+        assert_matches_type(GuideUnarchiveResponse, guide, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_unarchive_with_all_params(self, async_client: AsyncKnockMgmt) -> None:
+        guide = await async_client.guides.unarchive(
+            guide_key="guide_key",
+            environment="development",
+        )
+        assert_matches_type(GuideUnarchiveResponse, guide, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_unarchive(self, async_client: AsyncKnockMgmt) -> None:
+        response = await async_client.guides.with_raw_response.unarchive(
+            guide_key="guide_key",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        guide = await response.parse()
+        assert_matches_type(GuideUnarchiveResponse, guide, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_unarchive(self, async_client: AsyncKnockMgmt) -> None:
+        async with async_client.guides.with_streaming_response.unarchive(
+            guide_key="guide_key",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            guide = await response.parse()
+            assert_matches_type(GuideUnarchiveResponse, guide, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_unarchive(self, async_client: AsyncKnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `guide_key` but received ''"):
+            await async_client.guides.with_raw_response.unarchive(
+                guide_key="",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")

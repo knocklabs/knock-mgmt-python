@@ -11,9 +11,12 @@ import httpx
 from ..types import (
     guide_list_params,
     guide_upsert_params,
+    guide_archive_params,
+    guide_discard_params,
     guide_activate_params,
     guide_retrieve_params,
     guide_validate_params,
+    guide_unarchive_params,
 )
 from .._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
 from .._utils import path_template, maybe_transform, async_maybe_transform
@@ -31,8 +34,10 @@ from .._base_client import AsyncPaginator, make_request_options
 from ..types.guide_request_param import GuideRequestParam
 from ..types.guide_upsert_response import GuideUpsertResponse
 from ..types.guide_archive_response import GuideArchiveResponse
+from ..types.guide_discard_response import GuideDiscardResponse
 from ..types.guide_activate_response import GuideActivateResponse
 from ..types.guide_validate_response import GuideValidateResponse
+from ..types.guide_unarchive_response import GuideUnarchiveResponse
 
 __all__ = ["GuidesResource", "AsyncGuidesResource"]
 
@@ -329,6 +334,7 @@ class GuidesResource(SyncAPIResource):
         self,
         guide_key: str,
         *,
+        environment: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -340,6 +346,8 @@ class GuidesResource(SyncAPIResource):
         Archives a given guide across all environments.
 
         Args:
+          environment: The environment slug. When omitted, the account's default environment is used.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -353,9 +361,113 @@ class GuidesResource(SyncAPIResource):
         return self._delete(
             path_template("/v1/guides/{guide_key}", guide_key=guide_key),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform({"environment": environment}, guide_archive_params.GuideArchiveParams),
             ),
             cast_to=GuideArchiveResponse,
+        )
+
+    def discard(
+        self,
+        guide_key: str,
+        *,
+        branch: str | Omit = omit,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> GuideDiscardResponse:
+        """
+        Discards the uncommitted changes to a guide in a given environment, returning it
+        to its last committed version. Other environments aren't changed.
+
+        Returns the guide unchanged when it has no uncommitted changes. Returns a 422
+        when the guide has never been committed, or can't be changed in the environment.
+
+        Args:
+          branch: The slug of a branch to use. When `environment` is omitted, the branch is
+              resolved from Development after the account default is injected. When
+              `environment` is supplied, it must be `"development"`.
+
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not guide_key:
+            raise ValueError(f"Expected a non-empty value for `guide_key` but received {guide_key!r}")
+        return self._put(
+            path_template("/v1/guides/{guide_key}/discard", guide_key=guide_key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "branch": branch,
+                        "environment": environment,
+                    },
+                    guide_discard_params.GuideDiscardParams,
+                ),
+            ),
+            cast_to=GuideDiscardResponse,
+        )
+
+    def unarchive(
+        self,
+        guide_key: str,
+        *,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> GuideUnarchiveResponse:
+        """
+        Unarchives the newest archive of a guide by key, with every copy archived
+        alongside it in other environments. Each restored copy comes back inactive.
+
+        Returns a 404 when the key isn't archived, including when an earlier or
+        concurrent request already restored it. Returns a 422 with the code `key_in_use`
+        when a live guide uses the key.
+
+        Args:
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not guide_key:
+            raise ValueError(f"Expected a non-empty value for `guide_key` but received {guide_key!r}")
+        return self._put(
+            path_template("/v1/guides/{guide_key}/unarchive", guide_key=guide_key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform({"environment": environment}, guide_unarchive_params.GuideUnarchiveParams),
+            ),
+            cast_to=GuideUnarchiveResponse,
         )
 
     def upsert(
@@ -794,6 +906,7 @@ class AsyncGuidesResource(AsyncAPIResource):
         self,
         guide_key: str,
         *,
+        environment: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -805,6 +918,8 @@ class AsyncGuidesResource(AsyncAPIResource):
         Archives a given guide across all environments.
 
         Args:
+          environment: The environment slug. When omitted, the account's default environment is used.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -818,9 +933,117 @@ class AsyncGuidesResource(AsyncAPIResource):
         return await self._delete(
             path_template("/v1/guides/{guide_key}", guide_key=guide_key),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {"environment": environment}, guide_archive_params.GuideArchiveParams
+                ),
             ),
             cast_to=GuideArchiveResponse,
+        )
+
+    async def discard(
+        self,
+        guide_key: str,
+        *,
+        branch: str | Omit = omit,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> GuideDiscardResponse:
+        """
+        Discards the uncommitted changes to a guide in a given environment, returning it
+        to its last committed version. Other environments aren't changed.
+
+        Returns the guide unchanged when it has no uncommitted changes. Returns a 422
+        when the guide has never been committed, or can't be changed in the environment.
+
+        Args:
+          branch: The slug of a branch to use. When `environment` is omitted, the branch is
+              resolved from Development after the account default is injected. When
+              `environment` is supplied, it must be `"development"`.
+
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not guide_key:
+            raise ValueError(f"Expected a non-empty value for `guide_key` but received {guide_key!r}")
+        return await self._put(
+            path_template("/v1/guides/{guide_key}/discard", guide_key=guide_key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "branch": branch,
+                        "environment": environment,
+                    },
+                    guide_discard_params.GuideDiscardParams,
+                ),
+            ),
+            cast_to=GuideDiscardResponse,
+        )
+
+    async def unarchive(
+        self,
+        guide_key: str,
+        *,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> GuideUnarchiveResponse:
+        """
+        Unarchives the newest archive of a guide by key, with every copy archived
+        alongside it in other environments. Each restored copy comes back inactive.
+
+        Returns a 404 when the key isn't archived, including when an earlier or
+        concurrent request already restored it. Returns a 422 with the code `key_in_use`
+        when a live guide uses the key.
+
+        Args:
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not guide_key:
+            raise ValueError(f"Expected a non-empty value for `guide_key` but received {guide_key!r}")
+        return await self._put(
+            path_template("/v1/guides/{guide_key}/unarchive", guide_key=guide_key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {"environment": environment}, guide_unarchive_params.GuideUnarchiveParams
+                ),
+            ),
+            cast_to=GuideUnarchiveResponse,
         )
 
     async def upsert(
@@ -983,6 +1206,12 @@ class GuidesResourceWithRawResponse:
         self.archive = to_raw_response_wrapper(
             guides.archive,
         )
+        self.discard = to_raw_response_wrapper(
+            guides.discard,
+        )
+        self.unarchive = to_raw_response_wrapper(
+            guides.unarchive,
+        )
         self.upsert = to_raw_response_wrapper(
             guides.upsert,
         )
@@ -1006,6 +1235,12 @@ class AsyncGuidesResourceWithRawResponse:
         )
         self.archive = async_to_raw_response_wrapper(
             guides.archive,
+        )
+        self.discard = async_to_raw_response_wrapper(
+            guides.discard,
+        )
+        self.unarchive = async_to_raw_response_wrapper(
+            guides.unarchive,
         )
         self.upsert = async_to_raw_response_wrapper(
             guides.upsert,
@@ -1031,6 +1266,12 @@ class GuidesResourceWithStreamingResponse:
         self.archive = to_streamed_response_wrapper(
             guides.archive,
         )
+        self.discard = to_streamed_response_wrapper(
+            guides.discard,
+        )
+        self.unarchive = to_streamed_response_wrapper(
+            guides.unarchive,
+        )
         self.upsert = to_streamed_response_wrapper(
             guides.upsert,
         )
@@ -1054,6 +1295,12 @@ class AsyncGuidesResourceWithStreamingResponse:
         )
         self.archive = async_to_streamed_response_wrapper(
             guides.archive,
+        )
+        self.discard = async_to_streamed_response_wrapper(
+            guides.discard,
+        )
+        self.unarchive = async_to_streamed_response_wrapper(
+            guides.unarchive,
         )
         self.upsert = async_to_streamed_response_wrapper(
             guides.upsert,

@@ -10,6 +10,7 @@ from ..types import (
     audience_list_params,
     audience_upsert_params,
     audience_archive_params,
+    audience_discard_params,
     audience_retrieve_params,
     audience_validate_params,
 )
@@ -29,6 +30,7 @@ from ..types.audience import Audience
 from ..types.audience_request_param import AudienceRequestParam
 from ..types.audience_upsert_response import AudienceUpsertResponse
 from ..types.audience_archive_response import AudienceArchiveResponse
+from ..types.audience_discard_response import AudienceDiscardResponse
 from ..types.audience_validate_response import AudienceValidateResponse
 
 __all__ = ["AudiencesResource", "AsyncAudiencesResource"]
@@ -227,6 +229,51 @@ class AudiencesResource(SyncAPIResource):
                 query=maybe_transform({"environment": environment}, audience_archive_params.AudienceArchiveParams),
             ),
             cast_to=AudienceArchiveResponse,
+        )
+
+    def discard(
+        self,
+        audience_key: str,
+        *,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AudienceDiscardResponse:
+        """
+        Discards the uncommitted changes to an audience in a given environment,
+        returning it to its last committed version. Other environments aren't changed.
+
+        Returns the audience unchanged when it has no uncommitted changes. Returns a 422
+        when the audience has never been committed, or can't be changed in the
+        environment. Audiences aren't branched, so passing a `branch` returns a 422.
+
+        Args:
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not audience_key:
+            raise ValueError(f"Expected a non-empty value for `audience_key` but received {audience_key!r}")
+        return self._put(
+            path_template("/v1/audiences/{audience_key}/discard", audience_key=audience_key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform({"environment": environment}, audience_discard_params.AudienceDiscardParams),
+            ),
+            cast_to=AudienceDiscardResponse,
         )
 
     def upsert(
@@ -565,6 +612,53 @@ class AsyncAudiencesResource(AsyncAPIResource):
             cast_to=AudienceArchiveResponse,
         )
 
+    async def discard(
+        self,
+        audience_key: str,
+        *,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AudienceDiscardResponse:
+        """
+        Discards the uncommitted changes to an audience in a given environment,
+        returning it to its last committed version. Other environments aren't changed.
+
+        Returns the audience unchanged when it has no uncommitted changes. Returns a 422
+        when the audience has never been committed, or can't be changed in the
+        environment. Audiences aren't branched, so passing a `branch` returns a 422.
+
+        Args:
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not audience_key:
+            raise ValueError(f"Expected a non-empty value for `audience_key` but received {audience_key!r}")
+        return await self._put(
+            path_template("/v1/audiences/{audience_key}/discard", audience_key=audience_key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {"environment": environment}, audience_discard_params.AudienceDiscardParams
+                ),
+            ),
+            cast_to=AudienceDiscardResponse,
+        )
+
     async def upsert(
         self,
         audience_key: str,
@@ -717,6 +811,9 @@ class AudiencesResourceWithRawResponse:
         self.archive = to_raw_response_wrapper(
             audiences.archive,
         )
+        self.discard = to_raw_response_wrapper(
+            audiences.discard,
+        )
         self.upsert = to_raw_response_wrapper(
             audiences.upsert,
         )
@@ -737,6 +834,9 @@ class AsyncAudiencesResourceWithRawResponse:
         )
         self.archive = async_to_raw_response_wrapper(
             audiences.archive,
+        )
+        self.discard = async_to_raw_response_wrapper(
+            audiences.discard,
         )
         self.upsert = async_to_raw_response_wrapper(
             audiences.upsert,
@@ -759,6 +859,9 @@ class AudiencesResourceWithStreamingResponse:
         self.archive = to_streamed_response_wrapper(
             audiences.archive,
         )
+        self.discard = to_streamed_response_wrapper(
+            audiences.discard,
+        )
         self.upsert = to_streamed_response_wrapper(
             audiences.upsert,
         )
@@ -779,6 +882,9 @@ class AsyncAudiencesResourceWithStreamingResponse:
         )
         self.archive = async_to_streamed_response_wrapper(
             audiences.archive,
+        )
+        self.discard = async_to_streamed_response_wrapper(
+            audiences.discard,
         )
         self.upsert = async_to_streamed_response_wrapper(
             audiences.upsert,

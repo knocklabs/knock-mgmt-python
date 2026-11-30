@@ -6,13 +6,9 @@ from typing import Union, Iterable, Optional
 from typing_extensions import Literal, Required, TypeAlias, TypedDict
 
 from .condition_group_param import ConditionGroupParam
+from .workflow_wait_for_event_audience_event_param import WorkflowWaitForEventAudienceEventParam
 
-__all__ = [
-    "GoalConditionParam",
-    "Event",
-    "EventWorkflowWaitForEventIntegrationSourceEvent",
-    "EventWorkflowWaitForEventAudienceEvent",
-]
+__all__ = ["GoalConditionParam", "Event", "EventWorkflowWaitForEventIntegrationSourceEvent"]
 
 
 class EventWorkflowWaitForEventIntegrationSourceEvent(TypedDict, total=False):
@@ -35,22 +31,7 @@ class EventWorkflowWaitForEventIntegrationSourceEvent(TypedDict, total=False):
     """
 
 
-class EventWorkflowWaitForEventAudienceEvent(TypedDict, total=False):
-    """
-    An audience membership event to wait for when a recipient enters or exits an audience.
-    """
-
-    audience_key: Required[str]
-    """The key of the audience to wait for membership changes."""
-
-    event_key: Required[Literal["enter", "exit"]]
-    """The audience membership transition to wait for."""
-
-    event_type: Required[Literal["audience"]]
-    """The type of event to wait for."""
-
-
-Event: TypeAlias = Union[EventWorkflowWaitForEventIntegrationSourceEvent, EventWorkflowWaitForEventAudienceEvent]
+Event: TypeAlias = Union[EventWorkflowWaitForEventIntegrationSourceEvent, WorkflowWaitForEventAudienceEventParam]
 
 
 class GoalConditionParam(TypedDict, total=False):

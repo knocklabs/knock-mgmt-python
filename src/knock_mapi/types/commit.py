@@ -6,7 +6,7 @@ from typing_extensions import Literal
 
 from .._models import BaseModel
 
-__all__ = ["Commit", "Author", "Resource"]
+__all__ = ["Commit", "Author", "Resource", "ResourceMetadata"]
 
 
 class Author(BaseModel):
@@ -19,6 +19,19 @@ class Author(BaseModel):
     """The name of the commit author."""
 
 
+class ResourceMetadata(BaseModel):
+    """Details about the translation a commit changed."""
+
+    locale_code: str
+    """The locale code of the translation."""
+
+    namespace: Optional[str] = None
+    """The namespace of the translation, or null if it has none."""
+
+    tenant: Optional[str] = None
+    """The tenant the translation is scoped to, or null if it isn't tenant-scoped."""
+
+
 class Resource(BaseModel):
     """The resource object associated with the commit."""
 
@@ -29,6 +42,9 @@ class Resource(BaseModel):
         "audience", "email_layout", "guide", "message_type", "partial", "reusable_request", "translation", "workflow"
     ]
     """The type of the resource object."""
+
+    metadata: Optional[ResourceMetadata] = None
+    """Details about the translation a commit changed."""
 
 
 class Commit(BaseModel):

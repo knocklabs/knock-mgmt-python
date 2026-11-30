@@ -12,6 +12,7 @@ from tests.utils import assert_matches_type
 from knock_mapi.types import (
     HeadlessAccountClaimResponse,
     HeadlessAccountCreateResponse,
+    HeadlessAccountChallengeResponse,
     HeadlessAccountRetrieveStatusResponse,
 )
 
@@ -25,6 +26,17 @@ class TestHeadlessAccounts:
     @parametrize
     def test_method_create(self, client: KnockMgmt) -> None:
         headless_account = client.headless_accounts.create()
+        assert_matches_type(HeadlessAccountCreateResponse, headless_account, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_create_with_all_params(self, client: KnockMgmt) -> None:
+        headless_account = client.headless_accounts.create(
+            proof_of_work={
+                "challenge": "eyJhbGciOiJIUzI1NiJ9.eyJkaWZmaWN1bHR5IjoyMH0.c2lnbmF0dXJl",
+                "nonce": "1048213",
+            },
+        )
         assert_matches_type(HeadlessAccountCreateResponse, headless_account, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
@@ -46,6 +58,34 @@ class TestHeadlessAccounts:
 
             headless_account = response.parse()
             assert_matches_type(HeadlessAccountCreateResponse, headless_account, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_challenge(self, client: KnockMgmt) -> None:
+        headless_account = client.headless_accounts.challenge()
+        assert_matches_type(HeadlessAccountChallengeResponse, headless_account, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_challenge(self, client: KnockMgmt) -> None:
+        response = client.headless_accounts.with_raw_response.challenge()
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        headless_account = response.parse()
+        assert_matches_type(HeadlessAccountChallengeResponse, headless_account, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_challenge(self, client: KnockMgmt) -> None:
+        with client.headless_accounts.with_streaming_response.challenge() as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            headless_account = response.parse()
+            assert_matches_type(HeadlessAccountChallengeResponse, headless_account, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -125,6 +165,17 @@ class TestAsyncHeadlessAccounts:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
+    async def test_method_create_with_all_params(self, async_client: AsyncKnockMgmt) -> None:
+        headless_account = await async_client.headless_accounts.create(
+            proof_of_work={
+                "challenge": "eyJhbGciOiJIUzI1NiJ9.eyJkaWZmaWN1bHR5IjoyMH0.c2lnbmF0dXJl",
+                "nonce": "1048213",
+            },
+        )
+        assert_matches_type(HeadlessAccountCreateResponse, headless_account, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
     async def test_raw_response_create(self, async_client: AsyncKnockMgmt) -> None:
         response = await async_client.headless_accounts.with_raw_response.create()
 
@@ -142,6 +193,34 @@ class TestAsyncHeadlessAccounts:
 
             headless_account = await response.parse()
             assert_matches_type(HeadlessAccountCreateResponse, headless_account, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_challenge(self, async_client: AsyncKnockMgmt) -> None:
+        headless_account = await async_client.headless_accounts.challenge()
+        assert_matches_type(HeadlessAccountChallengeResponse, headless_account, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_challenge(self, async_client: AsyncKnockMgmt) -> None:
+        response = await async_client.headless_accounts.with_raw_response.challenge()
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        headless_account = await response.parse()
+        assert_matches_type(HeadlessAccountChallengeResponse, headless_account, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_challenge(self, async_client: AsyncKnockMgmt) -> None:
+        async with async_client.headless_accounts.with_streaming_response.challenge() as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            headless_account = await response.parse()
+            assert_matches_type(HeadlessAccountChallengeResponse, headless_account, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 

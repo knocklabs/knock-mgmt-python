@@ -75,6 +75,7 @@ from knock_mapi.types import (
     CommitCommitAllResponse,
     CommitPromoteAllResponse,
     CommitPromoteOneResponse,
+    CommitRevertResponse,
 )
 ```
 
@@ -85,6 +86,7 @@ Methods:
 - <code title="put /v1/commits">client.commits.<a href="./src/knock_mapi/resources/commits.py">commit_all</a>(\*\*<a href="src/knock_mapi/types/commit_commit_all_params.py">params</a>) -> <a href="./src/knock_mapi/types/commit_commit_all_response.py">CommitCommitAllResponse</a></code>
 - <code title="put /v1/commits/promote">client.commits.<a href="./src/knock_mapi/resources/commits.py">promote_all</a>(\*\*<a href="src/knock_mapi/types/commit_promote_all_params.py">params</a>) -> <a href="./src/knock_mapi/types/commit_promote_all_response.py">CommitPromoteAllResponse</a></code>
 - <code title="put /v1/commits/{id}/promote">client.commits.<a href="./src/knock_mapi/resources/commits.py">promote_one</a>(id) -> <a href="./src/knock_mapi/types/commit_promote_one_response.py">CommitPromoteOneResponse</a></code>
+- <code title="put /v1/commits/{id}/revert">client.commits.<a href="./src/knock_mapi/resources/commits.py">revert</a>(id, \*\*<a href="src/knock_mapi/types/commit_revert_params.py">params</a>) -> <a href="./src/knock_mapi/types/commit_revert_response.py">CommitRevertResponse</a></code>
 
 # Partials
 
@@ -94,7 +96,10 @@ Types:
 from knock_mapi.types import (
     Partial,
     PartialRequest,
+    PartialDeleteResponse,
+    PartialDiscardResponse,
     PartialPreviewResponse,
+    PartialUnarchiveResponse,
     PartialUpsertResponse,
     PartialValidateResponse,
 )
@@ -104,7 +109,10 @@ Methods:
 
 - <code title="get /v1/partials/{partial_key}">client.partials.<a href="./src/knock_mapi/resources/partials.py">retrieve</a>(partial_key, \*\*<a href="src/knock_mapi/types/partial_retrieve_params.py">params</a>) -> <a href="./src/knock_mapi/types/partial.py">Partial</a></code>
 - <code title="get /v1/partials">client.partials.<a href="./src/knock_mapi/resources/partials.py">list</a>(\*\*<a href="src/knock_mapi/types/partial_list_params.py">params</a>) -> <a href="./src/knock_mapi/types/partial.py">SyncEntriesCursor[Partial]</a></code>
+- <code title="delete /v1/partials/{partial_key}">client.partials.<a href="./src/knock_mapi/resources/partials.py">delete</a>(partial_key, \*\*<a href="src/knock_mapi/types/partial_delete_params.py">params</a>) -> <a href="./src/knock_mapi/types/partial_delete_response.py">PartialDeleteResponse</a></code>
+- <code title="put /v1/partials/{partial_key}/discard">client.partials.<a href="./src/knock_mapi/resources/partials.py">discard</a>(partial_key, \*\*<a href="src/knock_mapi/types/partial_discard_params.py">params</a>) -> <a href="./src/knock_mapi/types/partial_discard_response.py">PartialDiscardResponse</a></code>
 - <code title="post /v1/partials/preview">client.partials.<a href="./src/knock_mapi/resources/partials.py">preview</a>(\*\*<a href="src/knock_mapi/types/partial_preview_params.py">params</a>) -> <a href="./src/knock_mapi/types/partial_preview_response.py">PartialPreviewResponse</a></code>
+- <code title="put /v1/partials/{partial_key}/unarchive">client.partials.<a href="./src/knock_mapi/resources/partials.py">unarchive</a>(partial_key, \*\*<a href="src/knock_mapi/types/partial_unarchive_params.py">params</a>) -> <a href="./src/knock_mapi/types/partial_unarchive_response.py">PartialUnarchiveResponse</a></code>
 - <code title="put /v1/partials/{partial_key}">client.partials.<a href="./src/knock_mapi/resources/partials.py">upsert</a>(partial_key, \*\*<a href="src/knock_mapi/types/partial_upsert_params.py">params</a>) -> <a href="./src/knock_mapi/types/partial_upsert_response.py">PartialUpsertResponse</a></code>
 - <code title="put /v1/partials/{partial_key}/validate">client.partials.<a href="./src/knock_mapi/resources/partials.py">validate</a>(partial_key, \*\*<a href="src/knock_mapi/types/partial_validate_params.py">params</a>) -> <a href="./src/knock_mapi/types/partial_validate_response.py">PartialValidateResponse</a></code>
 
@@ -139,6 +147,7 @@ from knock_mapi.types import (
     ConditionGroup,
     ConditionGroupAllMatch,
     Duration,
+    ExitCriteriaItems,
     InlineIdentifyUserRequest,
     SendWindow,
     Workflow,
@@ -166,8 +175,11 @@ from knock_mapi.types import (
     WorkflowUpdateUserStep,
     WorkflowWebhookStep,
     WorkflowRetrieveResponse,
+    WorkflowDeleteResponse,
     WorkflowActivateResponse,
+    WorkflowDiscardResponse,
     WorkflowRunResponse,
+    WorkflowUnarchiveResponse,
     WorkflowUpsertResponse,
     WorkflowValidateResponse,
 )
@@ -177,8 +189,11 @@ Methods:
 
 - <code title="get /v1/workflows/{workflow_key}">client.workflows.<a href="./src/knock_mapi/resources/workflows/workflows.py">retrieve</a>(workflow_key, \*\*<a href="src/knock_mapi/types/workflow_retrieve_params.py">params</a>) -> <a href="./src/knock_mapi/types/workflow_retrieve_response.py">WorkflowRetrieveResponse</a></code>
 - <code title="get /v1/workflows">client.workflows.<a href="./src/knock_mapi/resources/workflows/workflows.py">list</a>(\*\*<a href="src/knock_mapi/types/workflow_list_params.py">params</a>) -> <a href="./src/knock_mapi/types/workflow.py">SyncEntriesCursor[Workflow]</a></code>
+- <code title="delete /v1/workflows/{workflow_key}">client.workflows.<a href="./src/knock_mapi/resources/workflows/workflows.py">delete</a>(workflow_key, \*\*<a href="src/knock_mapi/types/workflow_delete_params.py">params</a>) -> <a href="./src/knock_mapi/types/workflow_delete_response.py">WorkflowDeleteResponse</a></code>
 - <code title="put /v1/workflows/{workflow_key}/activate">client.workflows.<a href="./src/knock_mapi/resources/workflows/workflows.py">activate</a>(workflow_key, \*\*<a href="src/knock_mapi/types/workflow_activate_params.py">params</a>) -> <a href="./src/knock_mapi/types/workflow_activate_response.py">WorkflowActivateResponse</a></code>
+- <code title="put /v1/workflows/{workflow_key}/discard">client.workflows.<a href="./src/knock_mapi/resources/workflows/workflows.py">discard</a>(workflow_key, \*\*<a href="src/knock_mapi/types/workflow_discard_params.py">params</a>) -> <a href="./src/knock_mapi/types/workflow_discard_response.py">WorkflowDiscardResponse</a></code>
 - <code title="put /v1/workflows/{workflow_key}/run">client.workflows.<a href="./src/knock_mapi/resources/workflows/workflows.py">run</a>(workflow_key, \*\*<a href="src/knock_mapi/types/workflow_run_params.py">params</a>) -> <a href="./src/knock_mapi/types/workflow_run_response.py">WorkflowRunResponse</a></code>
+- <code title="put /v1/workflows/{workflow_key}/unarchive">client.workflows.<a href="./src/knock_mapi/resources/workflows/workflows.py">unarchive</a>(workflow_key, \*\*<a href="src/knock_mapi/types/workflow_unarchive_params.py">params</a>) -> <a href="./src/knock_mapi/types/workflow_unarchive_response.py">WorkflowUnarchiveResponse</a></code>
 - <code title="put /v1/workflows/{workflow_key}">client.workflows.<a href="./src/knock_mapi/resources/workflows/workflows.py">upsert</a>(workflow_key, \*\*<a href="src/knock_mapi/types/workflow_upsert_params.py">params</a>) -> <a href="./src/knock_mapi/types/workflow_upsert_response.py">WorkflowUpsertResponse</a></code>
 - <code title="put /v1/workflows/{workflow_key}/validate">client.workflows.<a href="./src/knock_mapi/resources/workflows/workflows.py">validate</a>(workflow_key, \*\*<a href="src/knock_mapi/types/workflow_validate_params.py">params</a>) -> <a href="./src/knock_mapi/types/workflow_validate_response.py">WorkflowValidateResponse</a></code>
 
@@ -318,6 +333,7 @@ from knock_mapi.types import (
 Methods:
 
 - <code title="get /v1/sources/{key}">client.data_sources.<a href="./src/knock_mapi/resources/data_sources.py">retrieve</a>(key, \*\*<a href="src/knock_mapi/types/data_source_retrieve_params.py">params</a>) -> <a href="./src/knock_mapi/types/source.py">Source</a></code>
+- <code title="delete /v1/sources/{key}">client.data_sources.<a href="./src/knock_mapi/resources/data_sources.py">delete</a>(key, \*\*<a href="src/knock_mapi/types/data_source_delete_params.py">params</a>) -> None</code>
 - <code title="get /v1/sources/{key}/events">client.data_sources.<a href="./src/knock_mapi/resources/data_sources.py">list_events</a>(key, \*\*<a href="src/knock_mapi/types/data_source_list_events_params.py">params</a>) -> <a href="./src/knock_mapi/types/source_events_response.py">SourceEventsResponse</a></code>
 - <code title="get /v1/sources/{key}/logs">client.data_sources.<a href="./src/knock_mapi/resources/data_sources.py">list_logs</a>(key, \*\*<a href="src/knock_mapi/types/data_source_list_logs_params.py">params</a>) -> <a href="./src/knock_mapi/types/source_log.py">SyncEntriesCursor[SourceLog]</a></code>
 - <code title="get /v1/source_providers">client.data_sources.<a href="./src/knock_mapi/resources/data_sources.py">list_providers</a>() -> <a href="./src/knock_mapi/types/source_providers_response.py">SourceProvidersResponse</a></code>
@@ -337,8 +353,11 @@ from knock_mapi.types import Environment
 
 Methods:
 
+- <code title="post /v1/environments">client.environments.<a href="./src/knock_mapi/resources/environments/environments.py">create</a>(\*\*<a href="src/knock_mapi/types/environment_create_params.py">params</a>) -> <a href="./src/knock_mapi/types/environment.py">Environment</a></code>
 - <code title="get /v1/environments/{environment_slug}">client.environments.<a href="./src/knock_mapi/resources/environments/environments.py">retrieve</a>(environment_slug) -> <a href="./src/knock_mapi/types/environment.py">Environment</a></code>
+- <code title="put /v1/environments/{environment_slug}">client.environments.<a href="./src/knock_mapi/resources/environments/environments.py">update</a>(environment_slug, \*\*<a href="src/knock_mapi/types/environment_update_params.py">params</a>) -> <a href="./src/knock_mapi/types/environment.py">Environment</a></code>
 - <code title="get /v1/environments">client.environments.<a href="./src/knock_mapi/resources/environments/environments.py">list</a>(\*\*<a href="src/knock_mapi/types/environment_list_params.py">params</a>) -> <a href="./src/knock_mapi/types/environment.py">SyncEntriesCursor[Environment]</a></code>
+- <code title="delete /v1/environments/{environment_slug}">client.environments.<a href="./src/knock_mapi/resources/environments/environments.py">delete</a>(environment_slug) -> None</code>
 
 ## Defaults
 
@@ -380,6 +399,8 @@ from knock_mapi.types import (
     GuideStep,
     GuideActivateResponse,
     GuideArchiveResponse,
+    GuideDiscardResponse,
+    GuideUnarchiveResponse,
     GuideUpsertResponse,
     GuideValidateResponse,
 )
@@ -390,7 +411,9 @@ Methods:
 - <code title="get /v1/guides/{guide_key}">client.guides.<a href="./src/knock_mapi/resources/guides.py">retrieve</a>(guide_key, \*\*<a href="src/knock_mapi/types/guide_retrieve_params.py">params</a>) -> <a href="./src/knock_mapi/types/guide.py">Guide</a></code>
 - <code title="get /v1/guides">client.guides.<a href="./src/knock_mapi/resources/guides.py">list</a>(\*\*<a href="src/knock_mapi/types/guide_list_params.py">params</a>) -> <a href="./src/knock_mapi/types/guide.py">SyncEntriesCursor[Guide]</a></code>
 - <code title="put /v1/guides/{guide_key}/activate">client.guides.<a href="./src/knock_mapi/resources/guides.py">activate</a>(guide_key, \*\*<a href="src/knock_mapi/types/guide_activate_params.py">params</a>) -> <a href="./src/knock_mapi/types/guide_activate_response.py">GuideActivateResponse</a></code>
-- <code title="delete /v1/guides/{guide_key}">client.guides.<a href="./src/knock_mapi/resources/guides.py">archive</a>(guide_key) -> <a href="./src/knock_mapi/types/guide_archive_response.py">GuideArchiveResponse</a></code>
+- <code title="delete /v1/guides/{guide_key}">client.guides.<a href="./src/knock_mapi/resources/guides.py">archive</a>(guide_key, \*\*<a href="src/knock_mapi/types/guide_archive_params.py">params</a>) -> <a href="./src/knock_mapi/types/guide_archive_response.py">GuideArchiveResponse</a></code>
+- <code title="put /v1/guides/{guide_key}/discard">client.guides.<a href="./src/knock_mapi/resources/guides.py">discard</a>(guide_key, \*\*<a href="src/knock_mapi/types/guide_discard_params.py">params</a>) -> <a href="./src/knock_mapi/types/guide_discard_response.py">GuideDiscardResponse</a></code>
+- <code title="put /v1/guides/{guide_key}/unarchive">client.guides.<a href="./src/knock_mapi/resources/guides.py">unarchive</a>(guide_key, \*\*<a href="src/knock_mapi/types/guide_unarchive_params.py">params</a>) -> <a href="./src/knock_mapi/types/guide_unarchive_response.py">GuideUnarchiveResponse</a></code>
 - <code title="put /v1/guides/{guide_key}">client.guides.<a href="./src/knock_mapi/resources/guides.py">upsert</a>(guide_key, \*\*<a href="src/knock_mapi/types/guide_upsert_params.py">params</a>) -> <a href="./src/knock_mapi/types/guide_upsert_response.py">GuideUpsertResponse</a></code>
 - <code title="put /v1/guides/{guide_key}/validate">client.guides.<a href="./src/knock_mapi/resources/guides.py">validate</a>(guide_key, \*\*<a href="src/knock_mapi/types/guide_validate_params.py">params</a>) -> <a href="./src/knock_mapi/types/guide_validate_response.py">GuideValidateResponse</a></code>
 
@@ -418,9 +441,11 @@ Types:
 from knock_mapi.types import (
     Broadcast,
     BroadcastRequest,
+    BroadcastDeleteResponse,
     BroadcastCancelResponse,
     BroadcastRunResponse,
     BroadcastSendResponse,
+    BroadcastUnarchiveResponse,
     BroadcastUpsertResponse,
     BroadcastValidateResponse,
 )
@@ -430,9 +455,11 @@ Methods:
 
 - <code title="get /v1/broadcasts/{broadcast_key}">client.broadcasts.<a href="./src/knock_mapi/resources/broadcasts.py">retrieve</a>(broadcast_key, \*\*<a href="src/knock_mapi/types/broadcast_retrieve_params.py">params</a>) -> <a href="./src/knock_mapi/types/broadcast.py">Broadcast</a></code>
 - <code title="get /v1/broadcasts">client.broadcasts.<a href="./src/knock_mapi/resources/broadcasts.py">list</a>(\*\*<a href="src/knock_mapi/types/broadcast_list_params.py">params</a>) -> <a href="./src/knock_mapi/types/broadcast.py">SyncEntriesCursor[Broadcast]</a></code>
+- <code title="delete /v1/broadcasts/{broadcast_key}">client.broadcasts.<a href="./src/knock_mapi/resources/broadcasts.py">delete</a>(broadcast_key, \*\*<a href="src/knock_mapi/types/broadcast_delete_params.py">params</a>) -> <a href="./src/knock_mapi/types/broadcast_delete_response.py">BroadcastDeleteResponse</a></code>
 - <code title="put /v1/broadcasts/{broadcast_key}/cancel">client.broadcasts.<a href="./src/knock_mapi/resources/broadcasts.py">cancel</a>(broadcast_key, \*\*<a href="src/knock_mapi/types/broadcast_cancel_params.py">params</a>) -> <a href="./src/knock_mapi/types/broadcast_cancel_response.py">BroadcastCancelResponse</a></code>
 - <code title="put /v1/broadcasts/{broadcast_key}/run">client.broadcasts.<a href="./src/knock_mapi/resources/broadcasts.py">run</a>(broadcast_key, \*\*<a href="src/knock_mapi/types/broadcast_run_params.py">params</a>) -> <a href="./src/knock_mapi/types/broadcast_run_response.py">BroadcastRunResponse</a></code>
 - <code title="put /v1/broadcasts/{broadcast_key}/send">client.broadcasts.<a href="./src/knock_mapi/resources/broadcasts.py">send</a>(broadcast_key, \*\*<a href="src/knock_mapi/types/broadcast_send_params.py">params</a>) -> <a href="./src/knock_mapi/types/broadcast_send_response.py">BroadcastSendResponse</a></code>
+- <code title="put /v1/broadcasts/{broadcast_key}/unarchive">client.broadcasts.<a href="./src/knock_mapi/resources/broadcasts.py">unarchive</a>(broadcast_key, \*\*<a href="src/knock_mapi/types/broadcast_unarchive_params.py">params</a>) -> <a href="./src/knock_mapi/types/broadcast_unarchive_response.py">BroadcastUnarchiveResponse</a></code>
 - <code title="put /v1/broadcasts/{broadcast_key}">client.broadcasts.<a href="./src/knock_mapi/resources/broadcasts.py">upsert</a>(broadcast_key, \*\*<a href="src/knock_mapi/types/broadcast_upsert_params.py">params</a>) -> <a href="./src/knock_mapi/types/broadcast_upsert_response.py">BroadcastUpsertResponse</a></code>
 - <code title="put /v1/broadcasts/{broadcast_key}/validate">client.broadcasts.<a href="./src/knock_mapi/resources/broadcasts.py">validate</a>(broadcast_key, \*\*<a href="src/knock_mapi/types/broadcast_validate_params.py">params</a>) -> <a href="./src/knock_mapi/types/broadcast_validate_response.py">BroadcastValidateResponse</a></code>
 
@@ -448,6 +475,7 @@ from knock_mapi.types import (
     DynamicAudience,
     StaticAudience,
     AudienceArchiveResponse,
+    AudienceDiscardResponse,
     AudienceUpsertResponse,
     AudienceValidateResponse,
 )
@@ -458,6 +486,7 @@ Methods:
 - <code title="get /v1/audiences/{audience_key}">client.audiences.<a href="./src/knock_mapi/resources/audiences.py">retrieve</a>(audience_key, \*\*<a href="src/knock_mapi/types/audience_retrieve_params.py">params</a>) -> <a href="./src/knock_mapi/types/audience.py">Audience</a></code>
 - <code title="get /v1/audiences">client.audiences.<a href="./src/knock_mapi/resources/audiences.py">list</a>(\*\*<a href="src/knock_mapi/types/audience_list_params.py">params</a>) -> <a href="./src/knock_mapi/types/audience.py">SyncEntriesCursor[Audience]</a></code>
 - <code title="delete /v1/audiences/{audience_key}">client.audiences.<a href="./src/knock_mapi/resources/audiences.py">archive</a>(audience_key, \*\*<a href="src/knock_mapi/types/audience_archive_params.py">params</a>) -> <a href="./src/knock_mapi/types/audience_archive_response.py">AudienceArchiveResponse</a></code>
+- <code title="put /v1/audiences/{audience_key}/discard">client.audiences.<a href="./src/knock_mapi/resources/audiences.py">discard</a>(audience_key, \*\*<a href="src/knock_mapi/types/audience_discard_params.py">params</a>) -> <a href="./src/knock_mapi/types/audience_discard_response.py">AudienceDiscardResponse</a></code>
 - <code title="put /v1/audiences/{audience_key}">client.audiences.<a href="./src/knock_mapi/resources/audiences.py">upsert</a>(audience_key, \*\*<a href="src/knock_mapi/types/audience_upsert_params.py">params</a>) -> <a href="./src/knock_mapi/types/audience_upsert_response.py">AudienceUpsertResponse</a></code>
 - <code title="put /v1/audiences/{audience_key}/validate">client.audiences.<a href="./src/knock_mapi/resources/audiences.py">validate</a>(audience_key, \*\*<a href="src/knock_mapi/types/audience_validate_params.py">params</a>) -> <a href="./src/knock_mapi/types/audience_validate_response.py">AudienceValidateResponse</a></code>
 
@@ -470,6 +499,7 @@ from knock_mapi.types import (
     Goal,
     GoalCondition,
     GoalRequest,
+    WorkflowWaitForEventAudienceEvent,
     GoalArchiveResponse,
     GoalCloneResponse,
     GoalUpsertResponse,
@@ -607,7 +637,8 @@ from knock_mapi.types import (
     ReusableRequestRequest,
     ReusableRequestSettings,
     ReusableRequestArchiveResponse,
-    ReusableRequestUpdateUnarchiveResponse,
+    ReusableRequestDiscardResponse,
+    ReusableRequestUnarchiveResponse,
     ReusableRequestUpsertResponse,
     ReusableRequestValidateResponse,
 )
@@ -618,7 +649,8 @@ Methods:
 - <code title="get /v1/reusable_requests/{reusable_request_key}">client.reusable_requests.<a href="./src/knock_mapi/resources/reusable_requests.py">retrieve</a>(reusable_request_key, \*\*<a href="src/knock_mapi/types/reusable_request_retrieve_params.py">params</a>) -> <a href="./src/knock_mapi/types/reusable_request.py">ReusableRequest</a></code>
 - <code title="get /v1/reusable_requests">client.reusable_requests.<a href="./src/knock_mapi/resources/reusable_requests.py">list</a>(\*\*<a href="src/knock_mapi/types/reusable_request_list_params.py">params</a>) -> <a href="./src/knock_mapi/types/reusable_request.py">SyncEntriesCursor[ReusableRequest]</a></code>
 - <code title="delete /v1/reusable_requests/{reusable_request_key}">client.reusable_requests.<a href="./src/knock_mapi/resources/reusable_requests.py">archive</a>(reusable_request_key, \*\*<a href="src/knock_mapi/types/reusable_request_archive_params.py">params</a>) -> <a href="./src/knock_mapi/types/reusable_request_archive_response.py">ReusableRequestArchiveResponse</a></code>
-- <code title="put /v1/reusable_requests/{reusable_request_key}/unarchive">client.reusable_requests.<a href="./src/knock_mapi/resources/reusable_requests.py">update_unarchive</a>(reusable_request_key, \*\*<a href="src/knock_mapi/types/reusable_request_update_unarchive_params.py">params</a>) -> <a href="./src/knock_mapi/types/reusable_request_update_unarchive_response.py">ReusableRequestUpdateUnarchiveResponse</a></code>
+- <code title="put /v1/reusable_requests/{reusable_request_key}/discard">client.reusable_requests.<a href="./src/knock_mapi/resources/reusable_requests.py">discard</a>(reusable_request_key, \*\*<a href="src/knock_mapi/types/reusable_request_discard_params.py">params</a>) -> <a href="./src/knock_mapi/types/reusable_request_discard_response.py">ReusableRequestDiscardResponse</a></code>
+- <code title="put /v1/reusable_requests/{reusable_request_key}/unarchive">client.reusable_requests.<a href="./src/knock_mapi/resources/reusable_requests.py">unarchive</a>(reusable_request_key, \*\*<a href="src/knock_mapi/types/reusable_request_unarchive_params.py">params</a>) -> <a href="./src/knock_mapi/types/reusable_request_unarchive_response.py">ReusableRequestUnarchiveResponse</a></code>
 - <code title="put /v1/reusable_requests/{reusable_request_key}">client.reusable_requests.<a href="./src/knock_mapi/resources/reusable_requests.py">upsert</a>(reusable_request_key, \*\*<a href="src/knock_mapi/types/reusable_request_upsert_params.py">params</a>) -> <a href="./src/knock_mapi/types/reusable_request_upsert_response.py">ReusableRequestUpsertResponse</a></code>
 - <code title="put /v1/reusable_requests/{reusable_request_key}/validate">client.reusable_requests.<a href="./src/knock_mapi/resources/reusable_requests.py">validate</a>(reusable_request_key, \*\*<a href="src/knock_mapi/types/reusable_request_validate_params.py">params</a>) -> <a href="./src/knock_mapi/types/reusable_request_validate_response.py">ReusableRequestValidateResponse</a></code>
 
@@ -693,6 +725,7 @@ Types:
 ```python
 from knock_mapi.types import (
     HeadlessAccountCreateResponse,
+    HeadlessAccountChallengeResponse,
     HeadlessAccountClaimResponse,
     HeadlessAccountRetrieveStatusResponse,
 )
@@ -700,7 +733,8 @@ from knock_mapi.types import (
 
 Methods:
 
-- <code title="post /v1/headless_accounts">client.headless_accounts.<a href="./src/knock_mapi/resources/headless_accounts.py">create</a>() -> <a href="./src/knock_mapi/types/headless_account_create_response.py">HeadlessAccountCreateResponse</a></code>
+- <code title="post /v1/headless_accounts">client.headless_accounts.<a href="./src/knock_mapi/resources/headless_accounts.py">create</a>(\*\*<a href="src/knock_mapi/types/headless_account_create_params.py">params</a>) -> <a href="./src/knock_mapi/types/headless_account_create_response.py">HeadlessAccountCreateResponse</a></code>
+- <code title="post /v1/headless_accounts/challenge">client.headless_accounts.<a href="./src/knock_mapi/resources/headless_accounts.py">challenge</a>() -> <a href="./src/knock_mapi/types/headless_account_challenge_response.py">HeadlessAccountChallengeResponse</a></code>
 - <code title="post /v1/headless_accounts/claim">client.headless_accounts.<a href="./src/knock_mapi/resources/headless_accounts.py">claim</a>(\*\*<a href="src/knock_mapi/types/headless_account_claim_params.py">params</a>) -> <a href="./src/knock_mapi/types/headless_account_claim_response.py">HeadlessAccountClaimResponse</a></code>
 - <code title="get /v1/headless_accounts/status">client.headless_accounts.<a href="./src/knock_mapi/resources/headless_accounts.py">retrieve_status</a>() -> <a href="./src/knock_mapi/types/headless_account_retrieve_status_response.py">HeadlessAccountRetrieveStatusResponse</a></code>
 
@@ -716,3 +750,15 @@ Methods:
 
 - <code title="get /v1/warehouses/{warehouse_key}">client.warehouses.<a href="./src/knock_mapi/resources/warehouses.py">retrieve</a>(warehouse_key, \*\*<a href="src/knock_mapi/types/warehouse_retrieve_params.py">params</a>) -> <a href="./src/knock_mapi/types/warehouse.py">Warehouse</a></code>
 - <code title="get /v1/warehouses">client.warehouses.<a href="./src/knock_mapi/resources/warehouses.py">list</a>(\*\*<a href="src/knock_mapi/types/warehouse_list_params.py">params</a>) -> <a href="./src/knock_mapi/types/warehouse.py">SyncEntriesCursor[Warehouse]</a></code>
+
+# Feedback
+
+Types:
+
+```python
+from knock_mapi.types import FeedbackCreateResponse
+```
+
+Methods:
+
+- <code title="post /v1/feedback">client.feedback.<a href="./src/knock_mapi/resources/feedback.py">create</a>(\*\*<a href="src/knock_mapi/types/feedback_create_params.py">params</a>) -> <a href="./src/knock_mapi/types/feedback_create_response.py">FeedbackCreateResponse</a></code>

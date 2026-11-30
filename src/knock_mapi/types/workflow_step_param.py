@@ -26,6 +26,7 @@ from .workflow_in_app_guide_step_param import WorkflowInAppGuideStepParam
 from .workflow_update_object_step_param import WorkflowUpdateObjectStepParam
 from .workflow_update_tenant_step_param import WorkflowUpdateTenantStepParam
 from .workflow_trigger_workflow_step_param import WorkflowTriggerWorkflowStepParam
+from .workflow_wait_for_event_audience_event_param import WorkflowWaitForEventAudienceEventParam
 
 __all__ = [
     "WorkflowStepParam",
@@ -41,7 +42,6 @@ __all__ = [
     "WorkflowWaitForEventStepSettingsUnionMember2Event",
     "WorkflowWaitForEventStepSettingsUnionMember2MatchCondition",
     "WorkflowWaitForEventStepSettingsUnionMember3",
-    "WorkflowWaitForEventStepSettingsUnionMember3Event",
     "WorkflowWaitForEventStepSettingsUnionMember3MatchCondition",
     "WorkflowWaitForEventStepSettingsUnionMember4",
     "WorkflowWaitForEventStepSettingsUnionMember4Event",
@@ -210,21 +210,6 @@ class WorkflowWaitForEventStepSettingsUnionMember2(TypedDict, total=False):
     """The action to take when the wait expires before a match."""
 
 
-class WorkflowWaitForEventStepSettingsUnionMember3Event(TypedDict, total=False):
-    """
-    An audience membership event to wait for when a recipient enters or exits an audience.
-    """
-
-    audience_key: Required[str]
-    """The key of the audience to wait for membership changes."""
-
-    event_key: Required[Literal["enter", "exit"]]
-    """The audience membership transition to wait for."""
-
-    event_type: Required[Literal["audience"]]
-    """The type of event to wait for."""
-
-
 class WorkflowWaitForEventStepSettingsUnionMember3MatchCondition(TypedDict, total=False):
     conditions: Iterable[ConditionParam]
     """A list of conditions."""
@@ -236,7 +221,7 @@ class WorkflowWaitForEventStepSettingsUnionMember3MatchCondition(TypedDict, tota
 class WorkflowWaitForEventStepSettingsUnionMember3(TypedDict, total=False):
     """Settings for waiting on an audience membership event."""
 
-    event: Required[WorkflowWaitForEventStepSettingsUnionMember3Event]
+    event: Required[WorkflowWaitForEventAudienceEventParam]
     """
     An audience membership event to wait for when a recipient enters or exits an
     audience.

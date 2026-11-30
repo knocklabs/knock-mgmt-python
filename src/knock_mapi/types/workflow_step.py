@@ -27,6 +27,7 @@ from .workflow_in_app_guide_step import WorkflowInAppGuideStep
 from .workflow_update_object_step import WorkflowUpdateObjectStep
 from .workflow_update_tenant_step import WorkflowUpdateTenantStep
 from .workflow_trigger_workflow_step import WorkflowTriggerWorkflowStep
+from .workflow_wait_for_event_audience_event import WorkflowWaitForEventAudienceEvent
 
 __all__ = [
     "WorkflowStep",
@@ -42,7 +43,6 @@ __all__ = [
     "WorkflowWaitForEventStepSettingsUnionMember2Event",
     "WorkflowWaitForEventStepSettingsUnionMember2MatchCondition",
     "WorkflowWaitForEventStepSettingsUnionMember3",
-    "WorkflowWaitForEventStepSettingsUnionMember3Event",
     "WorkflowWaitForEventStepSettingsUnionMember3MatchCondition",
     "WorkflowWaitForEventStepSettingsUnionMember4",
     "WorkflowWaitForEventStepSettingsUnionMember4Event",
@@ -209,21 +209,6 @@ class WorkflowWaitForEventStepSettingsUnionMember2(BaseModel):
     """The action to take when the wait expires before a match."""
 
 
-class WorkflowWaitForEventStepSettingsUnionMember3Event(BaseModel):
-    """
-    An audience membership event to wait for when a recipient enters or exits an audience.
-    """
-
-    audience_key: str
-    """The key of the audience to wait for membership changes."""
-
-    event_key: Literal["enter", "exit"]
-    """The audience membership transition to wait for."""
-
-    event_type: Literal["audience"]
-    """The type of event to wait for."""
-
-
 class WorkflowWaitForEventStepSettingsUnionMember3MatchCondition(BaseModel):
     conditions: Optional[List[Condition]] = None
     """A list of conditions."""
@@ -235,7 +220,7 @@ class WorkflowWaitForEventStepSettingsUnionMember3MatchCondition(BaseModel):
 class WorkflowWaitForEventStepSettingsUnionMember3(BaseModel):
     """Settings for waiting on an audience membership event."""
 
-    event: WorkflowWaitForEventStepSettingsUnionMember3Event
+    event: WorkflowWaitForEventAudienceEvent
     """
     An audience membership event to wait for when a recipient enters or exits an
     audience.

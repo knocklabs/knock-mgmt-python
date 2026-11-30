@@ -3,10 +3,10 @@
 from .._models import BaseModel
 from .reusable_request import ReusableRequest
 
-__all__ = ["ReusableRequestUpdateUnarchiveResponse"]
+__all__ = ["ReusableRequestDiscardResponse"]
 
 
-class ReusableRequestUpdateUnarchiveResponse(BaseModel):
+class ReusableRequestDiscardResponse(BaseModel):
     """Wraps the ReusableRequest response under the `reusable_request` key."""
 
     reusable_request: ReusableRequest

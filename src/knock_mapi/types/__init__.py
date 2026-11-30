@@ -7,14 +7,18 @@ from . import (
     broadcast,
     workflow_branch_step,
     broadcast_send_response,
+    workflow_delete_response,
     workflow_upsert_response,
     broadcast_cancel_response,
     broadcast_upsert_response,
+    workflow_discard_response,
     workflow_activate_response,
     workflow_retrieve_response,
     workflow_validate_response,
     broadcast_validate_response,
     workflow_random_cohort_step,
+    workflow_unarchive_response,
+    broadcast_unarchive_response,
     workflow_random_cohort_step_branch,
 )
 from .. import _compat
@@ -107,6 +111,7 @@ from .workflow_push_step import WorkflowPushStep as WorkflowPushStep
 from .asset_create_params import AssetCreateParams as AssetCreateParams
 from .channel_list_params import ChannelListParams as ChannelListParams
 from .chat_template_param import ChatTemplateParam as ChatTemplateParam
+from .exit_criteria_items import ExitCriteriaItems as ExitCriteriaItems
 from .goal_archive_params import GoalArchiveParams as GoalArchiveParams
 from .goal_clone_response import GoalCloneResponse as GoalCloneResponse
 from .guide_request_param import GuideRequestParam as GuideRequestParam
@@ -129,11 +134,14 @@ from .branch_create_params import BranchCreateParams as BranchCreateParams
 from .branch_delete_params import BranchDeleteParams as BranchDeleteParams
 from .branch_rebase_params import BranchRebaseParams as BranchRebaseParams
 from .broadcast_run_params import BroadcastRunParams as BroadcastRunParams
+from .commit_revert_params import CommitRevertParams as CommitRevertParams
 from .email_template_param import EmailTemplateParam as EmailTemplateParam
 from .goal_condition_param import GoalConditionParam as GoalConditionParam
 from .goal_retrieve_params import GoalRetrieveParams as GoalRetrieveParams
 from .goal_upsert_response import GoalUpsertResponse as GoalUpsertResponse
 from .goal_validate_params import GoalValidateParams as GoalValidateParams
+from .guide_archive_params import GuideArchiveParams as GuideArchiveParams
+from .guide_discard_params import GuideDiscardParams as GuideDiscardParams
 from .in_app_feed_template import InAppFeedTemplate as InAppFeedTemplate
 from .message_type_variant import MessageTypeVariant as MessageTypeVariant
 from .schema_list_response import SchemaListResponse as SchemaListResponse
@@ -155,6 +163,7 @@ from .guide_activate_params import GuideActivateParams as GuideActivateParams
 from .guide_retrieve_params import GuideRetrieveParams as GuideRetrieveParams
 from .guide_upsert_response import GuideUpsertResponse as GuideUpsertResponse
 from .guide_validate_params import GuideValidateParams as GuideValidateParams
+from .partial_delete_params import PartialDeleteParams as PartialDeleteParams
 from .partial_request_param import PartialRequestParam as PartialRequestParam
 from .partial_upsert_params import PartialUpsertParams as PartialUpsertParams
 from .push_channel_settings import PushChannelSettings as PushChannelSettings
@@ -172,9 +181,14 @@ from .audience_request_param import AudienceRequestParam as AudienceRequestParam
 from .audience_upsert_params import AudienceUpsertParams as AudienceUpsertParams
 from .branch_retrieve_params import BranchRetrieveParams as BranchRetrieveParams
 from .broadcast_run_response import BroadcastRunResponse as BroadcastRunResponse
+from .commit_revert_response import CommitRevertResponse as CommitRevertResponse
 from .email_channel_settings import EmailChannelSettings as EmailChannelSettings
+from .feedback_create_params import FeedbackCreateParams as FeedbackCreateParams
 from .goal_validate_response import GoalValidateResponse as GoalValidateResponse
 from .guide_archive_response import GuideArchiveResponse as GuideArchiveResponse
+from .guide_discard_response import GuideDiscardResponse as GuideDiscardResponse
+from .guide_unarchive_params import GuideUnarchiveParams as GuideUnarchiveParams
+from .partial_discard_params import PartialDiscardParams as PartialDiscardParams
 from .partial_preview_params import PartialPreviewParams as PartialPreviewParams
 from .request_template_param import RequestTemplateParam as RequestTemplateParam
 from .schema_retrieve_params import SchemaRetrieveParams as SchemaRetrieveParams
@@ -187,19 +201,23 @@ from .warehouse_sync_mapping import WarehouseSyncMapping as WarehouseSyncMapping
 from .warehouse_sync_request import WarehouseSyncRequest as WarehouseSyncRequest
 from .webhook_template_param import WebhookTemplateParam as WebhookTemplateParam
 from .workflow_ai_agent_step import WorkflowAIAgentStep as WorkflowAIAgentStep
+from .workflow_delete_params import WorkflowDeleteParams as WorkflowDeleteParams
 from .workflow_request_param import WorkflowRequestParam as WorkflowRequestParam
 from .workflow_throttle_step import WorkflowThrottleStep as WorkflowThrottleStep
 from .workflow_upsert_params import WorkflowUpsertParams as WorkflowUpsertParams
 from .api_key_exchange_params import APIKeyExchangeParams as APIKeyExchangeParams
 from .audience_archive_params import AudienceArchiveParams as AudienceArchiveParams
+from .audience_discard_params import AudienceDiscardParams as AudienceDiscardParams
 from .audit_log_list_response import AuditLogListResponse as AuditLogListResponse
 from .broadcast_cancel_params import BroadcastCancelParams as BroadcastCancelParams
+from .broadcast_delete_params import BroadcastDeleteParams as BroadcastDeleteParams
 from .broadcast_request_param import BroadcastRequestParam as BroadcastRequestParam
 from .broadcast_send_response import BroadcastSendResponse as BroadcastSendResponse
 from .broadcast_upsert_params import BroadcastUpsertParams as BroadcastUpsertParams
 from .environment_list_params import EnvironmentListParams as EnvironmentListParams
 from .guide_activate_response import GuideActivateResponse as GuideActivateResponse
 from .guide_validate_response import GuideValidateResponse as GuideValidateResponse
+from .partial_delete_response import PartialDeleteResponse as PartialDeleteResponse
 from .partial_retrieve_params import PartialRetrieveParams as PartialRetrieveParams
 from .partial_upsert_response import PartialUpsertResponse as PartialUpsertResponse
 from .partial_validate_params import PartialValidateParams as PartialValidateParams
@@ -209,6 +227,7 @@ from .webhook_create_response import WebhookCreateResponse as WebhookCreateRespo
 from .webhook_delete_response import WebhookDeleteResponse as WebhookDeleteResponse
 from .webhook_retrieve_params import WebhookRetrieveParams as WebhookRetrieveParams
 from .webhook_update_response import WebhookUpdateResponse as WebhookUpdateResponse
+from .workflow_discard_params import WorkflowDiscardParams as WorkflowDiscardParams
 from .workflow_sms_step_param import WorkflowSMSStepParam as WorkflowSMSStepParam
 from .workflow_trigger_events import WorkflowTriggerEvents as WorkflowTriggerEvents
 from .audience_condition_param import AudienceConditionParam as AudienceConditionParam
@@ -218,27 +237,38 @@ from .audience_validate_params import AudienceValidateParams as AudienceValidate
 from .branding_overrides_param import BrandingOverridesParam as BrandingOverridesParam
 from .commit_commit_all_params import CommitCommitAllParams as CommitCommitAllParams
 from .email_layout_list_params import EmailLayoutListParams as EmailLayoutListParams
+from .feedback_create_response import FeedbackCreateResponse as FeedbackCreateResponse
+from .guide_unarchive_response import GuideUnarchiveResponse as GuideUnarchiveResponse
 from .message_type_list_params import MessageTypeListParams as MessageTypeListParams
+from .partial_discard_response import PartialDiscardResponse as PartialDiscardResponse
 from .partial_preview_response import PartialPreviewResponse as PartialPreviewResponse
+from .partial_unarchive_params import PartialUnarchiveParams as PartialUnarchiveParams
 from .source_preprocess_script import SourcePreprocessScript as SourcePreprocessScript
 from .source_provider_response import SourceProviderResponse as SourceProviderResponse
 from .source_rehearse_response import SourceRehearseResponse as SourceRehearseResponse
 from .workflow_activate_params import WorkflowActivateParams as WorkflowActivateParams
 from .workflow_chat_step_param import WorkflowChatStepParam as WorkflowChatStepParam
+from .workflow_delete_response import WorkflowDeleteResponse as WorkflowDeleteResponse
 from .workflow_push_step_param import WorkflowPushStepParam as WorkflowPushStepParam
 from .workflow_retrieve_params import WorkflowRetrieveParams as WorkflowRetrieveParams
 from .workflow_upsert_response import WorkflowUpsertResponse as WorkflowUpsertResponse
 from .workflow_validate_params import WorkflowValidateParams as WorkflowValidateParams
 from .api_key_exchange_response import APIKeyExchangeResponse as APIKeyExchangeResponse
 from .audience_archive_response import AudienceArchiveResponse as AudienceArchiveResponse
+from .audience_discard_response import AudienceDiscardResponse as AudienceDiscardResponse
 from .broadcast_cancel_response import BroadcastCancelResponse as BroadcastCancelResponse
+from .broadcast_delete_response import BroadcastDeleteResponse as BroadcastDeleteResponse
 from .broadcast_retrieve_params import BroadcastRetrieveParams as BroadcastRetrieveParams
 from .broadcast_upsert_response import BroadcastUpsertResponse as BroadcastUpsertResponse
 from .broadcast_validate_params import BroadcastValidateParams as BroadcastValidateParams
 from .channel_group_list_params import ChannelGroupListParams as ChannelGroupListParams
 from .commit_promote_all_params import CommitPromoteAllParams as CommitPromoteAllParams
 from .condition_group_all_match import ConditionGroupAllMatch as ConditionGroupAllMatch
+from .data_source_delete_params import DataSourceDeleteParams as DataSourceDeleteParams
 from .data_source_upsert_params import DataSourceUpsertParams as DataSourceUpsertParams
+from .environment_create_params import EnvironmentCreateParams as EnvironmentCreateParams
+from .environment_update_params import EnvironmentUpdateParams as EnvironmentUpdateParams
+from .exit_criteria_items_param import ExitCriteriaItemsParam as ExitCriteriaItemsParam
 from .partial_validate_response import PartialValidateResponse as PartialValidateResponse
 from .reusable_request_settings import ReusableRequestSettings as ReusableRequestSettings
 from .source_providers_response import SourceProvidersResponse as SourceProvidersResponse
@@ -249,12 +279,15 @@ from .warehouse_retrieve_params import WarehouseRetrieveParams as WarehouseRetri
 from .warehouse_sync_run_params import WarehouseSyncRunParams as WarehouseSyncRunParams
 from .workflow_batch_step_param import WorkflowBatchStepParam as WorkflowBatchStepParam
 from .workflow_delay_step_param import WorkflowDelayStepParam as WorkflowDelayStepParam
+from .workflow_discard_response import WorkflowDiscardResponse as WorkflowDiscardResponse
 from .workflow_email_step_param import WorkflowEmailStepParam as WorkflowEmailStepParam
 from .workflow_fetch_step_param import WorkflowFetchStepParam as WorkflowFetchStepParam
 from .workflow_in_app_feed_step import WorkflowInAppFeedStep as WorkflowInAppFeedStep
+from .workflow_unarchive_params import WorkflowUnarchiveParams as WorkflowUnarchiveParams
 from .workflow_update_data_step import WorkflowUpdateDataStep as WorkflowUpdateDataStep
 from .workflow_update_user_step import WorkflowUpdateUserStep as WorkflowUpdateUserStep
 from .audience_validate_response import AudienceValidateResponse as AudienceValidateResponse
+from .broadcast_unarchive_params import BroadcastUnarchiveParams as BroadcastUnarchiveParams
 from .commit_commit_all_response import CommitCommitAllResponse as CommitCommitAllResponse
 from .email_layout_request_param import EmailLayoutRequestParam as EmailLayoutRequestParam
 from .email_layout_upsert_params import EmailLayoutUpsertParams as EmailLayoutUpsertParams
@@ -262,6 +295,7 @@ from .in_app_feed_template_param import InAppFeedTemplateParam as InAppFeedTempl
 from .message_type_request_param import MessageTypeRequestParam as MessageTypeRequestParam
 from .message_type_upsert_params import MessageTypeUpsertParams as MessageTypeUpsertParams
 from .message_type_variant_param import MessageTypeVariantParam as MessageTypeVariantParam
+from .partial_unarchive_response import PartialUnarchiveResponse as PartialUnarchiveResponse
 from .sms_channel_settings_param import SMSChannelSettingsParam as SMSChannelSettingsParam
 from .warehouse_sync_list_params import WarehouseSyncListParams as WarehouseSyncListParams
 from .workflow_activate_response import WorkflowActivateResponse as WorkflowActivateResponse
@@ -288,9 +322,11 @@ from .warehouse_sync_run_response import WarehouseSyncRunResponse as WarehouseSy
 from .warehouse_sync_source_param import WarehouseSyncSourceParam as WarehouseSyncSourceParam
 from .warehouse_sync_target_param import WarehouseSyncTargetParam as WarehouseSyncTargetParam
 from .workflow_random_cohort_step import WorkflowRandomCohortStep as WorkflowRandomCohortStep
+from .workflow_unarchive_response import WorkflowUnarchiveResponse as WorkflowUnarchiveResponse
 from .workflow_update_object_step import WorkflowUpdateObjectStep as WorkflowUpdateObjectStep
 from .workflow_update_tenant_step import WorkflowUpdateTenantStep as WorkflowUpdateTenantStep
 from .workflow_webhook_step_param import WorkflowWebhookStepParam as WorkflowWebhookStepParam
+from .broadcast_unarchive_response import BroadcastUnarchiveResponse as BroadcastUnarchiveResponse
 from .channel_environment_settings import ChannelEnvironmentSettings as ChannelEnvironmentSettings
 from .data_source_list_logs_params import DataSourceListLogsParams as DataSourceListLogsParams
 from .email_channel_settings_param import EmailChannelSettingsParam as EmailChannelSettingsParam
@@ -316,6 +352,7 @@ from .translation_validate_response import TranslationValidateResponse as Transl
 from .workflow_trigger_events_param import WorkflowTriggerEventsParam as WorkflowTriggerEventsParam
 from .data_source_list_events_params import DataSourceListEventsParams as DataSourceListEventsParams
 from .email_layout_validate_response import EmailLayoutValidateResponse as EmailLayoutValidateResponse
+from .headless_account_create_params import HeadlessAccountCreateParams as HeadlessAccountCreateParams
 from .message_type_validate_response import MessageTypeValidateResponse as MessageTypeValidateResponse
 from .preference_center_reset_params import PreferenceCenterResetParams as PreferenceCenterResetParams
 from .reusable_request_request_param import ReusableRequestRequestParam as ReusableRequestRequestParam
@@ -331,6 +368,7 @@ from .data_source_list_sources_params import DataSourceListSourcesParams as Data
 from .headless_account_claim_response import HeadlessAccountClaimResponse as HeadlessAccountClaimResponse
 from .preference_center_upsert_params import PreferenceCenterUpsertParams as PreferenceCenterUpsertParams
 from .reusable_request_archive_params import ReusableRequestArchiveParams as ReusableRequestArchiveParams
+from .reusable_request_discard_params import ReusableRequestDiscardParams as ReusableRequestDiscardParams
 from .reusable_request_settings_param import ReusableRequestSettingsParam as ReusableRequestSettingsParam
 from .warehouse_sync_list_runs_params import WarehouseSyncListRunsParams as WarehouseSyncListRunsParams
 from .workflow_in_app_feed_step_param import WorkflowInAppFeedStepParam as WorkflowInAppFeedStepParam
@@ -347,6 +385,8 @@ from .preference_category_list_response import PreferenceCategoryListResponse as
 from .preference_center_retrieve_params import PreferenceCenterRetrieveParams as PreferenceCenterRetrieveParams
 from .preference_center_upsert_response import PreferenceCenterUpsertResponse as PreferenceCenterUpsertResponse
 from .reusable_request_archive_response import ReusableRequestArchiveResponse as ReusableRequestArchiveResponse
+from .reusable_request_discard_response import ReusableRequestDiscardResponse as ReusableRequestDiscardResponse
+from .reusable_request_unarchive_params import ReusableRequestUnarchiveParams as ReusableRequestUnarchiveParams
 from .warehouse_sync_list_runs_response import WarehouseSyncListRunsResponse as WarehouseSyncListRunsResponse
 from .workflow_random_cohort_step_param import WorkflowRandomCohortStepParam as WorkflowRandomCohortStepParam
 from .workflow_update_object_step_param import WorkflowUpdateObjectStepParam as WorkflowUpdateObjectStepParam
@@ -357,19 +397,21 @@ from .in_app_feed_channel_settings_param import InAppFeedChannelSettingsParam as
 from .inline_identify_user_request_param import InlineIdentifyUserRequestParam as InlineIdentifyUserRequestParam
 from .reusable_request_validate_response import ReusableRequestValidateResponse as ReusableRequestValidateResponse
 from .workflow_random_cohort_step_branch import WorkflowRandomCohortStepBranch as WorkflowRandomCohortStepBranch
+from .headless_account_challenge_response import HeadlessAccountChallengeResponse as HeadlessAccountChallengeResponse
 from .preference_category_upsert_response import PreferenceCategoryUpsertResponse as PreferenceCategoryUpsertResponse
 from .preference_center_retrieve_response import PreferenceCenterRetrieveResponse as PreferenceCenterRetrieveResponse
+from .reusable_request_unarchive_response import ReusableRequestUnarchiveResponse as ReusableRequestUnarchiveResponse
 from .data_source_retrieve_provider_params import DataSourceRetrieveProviderParams as DataSourceRetrieveProviderParams
 from .warehouse_sync_change_tracking_param import WarehouseSyncChangeTrackingParam as WarehouseSyncChangeTrackingParam
 from .workflow_trigger_workflow_step_param import WorkflowTriggerWorkflowStepParam as WorkflowTriggerWorkflowStepParam
 from .warehouse_sync_update_settings_params import (
     WarehouseSyncUpdateSettingsParams as WarehouseSyncUpdateSettingsParams,
 )
+from .workflow_wait_for_event_audience_event import (
+    WorkflowWaitForEventAudienceEvent as WorkflowWaitForEventAudienceEvent,
+)
 from .warehouse_sync_update_settings_response import (
     WarehouseSyncUpdateSettingsResponse as WarehouseSyncUpdateSettingsResponse,
-)
-from .reusable_request_update_unarchive_params import (
-    ReusableRequestUpdateUnarchiveParams as ReusableRequestUpdateUnarchiveParams,
 )
 from .workflow_random_cohort_step_branch_param import (
     WorkflowRandomCohortStepBranchParam as WorkflowRandomCohortStepBranchParam,
@@ -377,8 +419,8 @@ from .workflow_random_cohort_step_branch_param import (
 from .headless_account_retrieve_status_response import (
     HeadlessAccountRetrieveStatusResponse as HeadlessAccountRetrieveStatusResponse,
 )
-from .reusable_request_update_unarchive_response import (
-    ReusableRequestUpdateUnarchiveResponse as ReusableRequestUpdateUnarchiveResponse,
+from .workflow_wait_for_event_audience_event_param import (
+    WorkflowWaitForEventAudienceEventParam as WorkflowWaitForEventAudienceEventParam,
 )
 
 # Rebuild cyclical models only after all modules are imported.
@@ -402,12 +444,16 @@ if _compat.PYDANTIC_V1:
     workflow_random_cohort_step.WorkflowRandomCohortStep.update_forward_refs(**_cyclical_localns)  # type: ignore
     workflow_random_cohort_step_branch.WorkflowRandomCohortStepBranch.update_forward_refs(**_cyclical_localns)  # type: ignore
     workflow_retrieve_response.WorkflowRetrieveResponse.update_forward_refs(**_cyclical_localns)  # type: ignore
+    workflow_delete_response.WorkflowDeleteResponse.update_forward_refs(**_cyclical_localns)  # type: ignore
     workflow_activate_response.WorkflowActivateResponse.update_forward_refs(**_cyclical_localns)  # type: ignore
+    workflow_discard_response.WorkflowDiscardResponse.update_forward_refs(**_cyclical_localns)  # type: ignore
+    workflow_unarchive_response.WorkflowUnarchiveResponse.update_forward_refs(**_cyclical_localns)  # type: ignore
     workflow_upsert_response.WorkflowUpsertResponse.update_forward_refs(**_cyclical_localns)  # type: ignore
     workflow_validate_response.WorkflowValidateResponse.update_forward_refs(**_cyclical_localns)  # type: ignore
     broadcast.Broadcast.update_forward_refs(**_cyclical_localns)  # type: ignore
     broadcast_cancel_response.BroadcastCancelResponse.update_forward_refs(**_cyclical_localns)  # type: ignore
     broadcast_send_response.BroadcastSendResponse.update_forward_refs(**_cyclical_localns)  # type: ignore
+    broadcast_unarchive_response.BroadcastUnarchiveResponse.update_forward_refs(**_cyclical_localns)  # type: ignore
     broadcast_upsert_response.BroadcastUpsertResponse.update_forward_refs(**_cyclical_localns)  # type: ignore
     broadcast_validate_response.BroadcastValidateResponse.update_forward_refs(**_cyclical_localns)  # type: ignore
 else:
@@ -416,11 +462,15 @@ else:
     workflow_random_cohort_step.WorkflowRandomCohortStep.model_rebuild(_parent_namespace_depth=0)
     workflow_random_cohort_step_branch.WorkflowRandomCohortStepBranch.model_rebuild(_parent_namespace_depth=0)
     workflow_retrieve_response.WorkflowRetrieveResponse.model_rebuild(_parent_namespace_depth=0)
+    workflow_delete_response.WorkflowDeleteResponse.model_rebuild(_parent_namespace_depth=0)
     workflow_activate_response.WorkflowActivateResponse.model_rebuild(_parent_namespace_depth=0)
+    workflow_discard_response.WorkflowDiscardResponse.model_rebuild(_parent_namespace_depth=0)
+    workflow_unarchive_response.WorkflowUnarchiveResponse.model_rebuild(_parent_namespace_depth=0)
     workflow_upsert_response.WorkflowUpsertResponse.model_rebuild(_parent_namespace_depth=0)
     workflow_validate_response.WorkflowValidateResponse.model_rebuild(_parent_namespace_depth=0)
     broadcast.Broadcast.model_rebuild(_parent_namespace_depth=0)
     broadcast_cancel_response.BroadcastCancelResponse.model_rebuild(_parent_namespace_depth=0)
     broadcast_send_response.BroadcastSendResponse.model_rebuild(_parent_namespace_depth=0)
+    broadcast_unarchive_response.BroadcastUnarchiveResponse.model_rebuild(_parent_namespace_depth=0)
     broadcast_upsert_response.BroadcastUpsertResponse.model_rebuild(_parent_namespace_depth=0)
     broadcast_validate_response.BroadcastValidateResponse.model_rebuild(_parent_namespace_depth=0)

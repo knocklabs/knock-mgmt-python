@@ -7,6 +7,7 @@ from typing_extensions import Literal, Required, TypedDict
 
 from .._types import SequenceNotStr
 from .condition_group_param import ConditionGroupParam
+from .exit_criteria_items_param import ExitCriteriaItemsParam
 from .workflow_trigger_events_param import WorkflowTriggerEventsParam
 
 __all__ = ["WorkflowRequestParam", "Settings"]
@@ -50,6 +51,12 @@ class WorkflowRequestParam(TypedDict, total=False):
 
     Useful for adding notes about the workflow for internal purposes. Maximum of 280
     characters allowed.
+    """
+
+    exit_criteria: Optional[Iterable[ExitCriteriaItemsParam]]
+    """Exits in-flight workflow runs when any entry matches.
+
+    Each entry is a goal condition. At most five entries.
     """
 
     settings: Settings

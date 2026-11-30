@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from typing_extensions import TypedDict
 
-__all__ = ["ReusableRequestUpdateUnarchiveParams"]
+__all__ = ["WorkflowUnarchiveParams"]
 
 
-class ReusableRequestUpdateUnarchiveParams(TypedDict, total=False):
+class WorkflowUnarchiveParams(TypedDict, total=False):
     environment: str
     """The environment slug. When omitted, the account's default environment is used."""

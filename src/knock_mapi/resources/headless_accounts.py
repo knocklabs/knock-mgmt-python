@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import httpx
 
-from ..types import headless_account_claim_params
-from .._types import Body, Query, Headers, NotGiven, not_given
+from ..types import headless_account_claim_params, headless_account_create_params
+from .._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
 from .._utils import maybe_transform, async_maybe_transform
 from .._compat import cached_property
 from .._resource import SyncAPIResource, AsyncAPIResource
@@ -18,6 +18,7 @@ from .._response import (
 from .._base_client import make_request_options
 from ..types.headless_account_claim_response import HeadlessAccountClaimResponse
 from ..types.headless_account_create_response import HeadlessAccountCreateResponse
+from ..types.headless_account_challenge_response import HeadlessAccountChallengeResponse
 from ..types.headless_account_retrieve_status_response import HeadlessAccountRetrieveStatusResponse
 
 __all__ = ["HeadlessAccountsResource", "AsyncHeadlessAccountsResource"]
@@ -50,6 +51,7 @@ class HeadlessAccountsResource(SyncAPIResource):
     def create(
         self,
         *,
+        proof_of_work: headless_account_create_params.ProofOfWork | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -60,14 +62,53 @@ class HeadlessAccountsResource(SyncAPIResource):
         """
         Creates an account that has no owner yet, and returns a service token the agent
         uses to work in it. The account is deleted after 24 hours unless a person claims
-        it. This endpoint needs no authentication and is rate limited.
+        it. This endpoint needs no authentication and is rate limited. It can require a
+        solved proof-of-work challenge; when it does and none is sent, the 400 response
+        carries a challenge to solve.
+
+        Args:
+          proof_of_work: A challenge from the challenge endpoint and the nonce that solves it.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
         """
         return self._post(
             "/v1/headless_accounts",
+            body=maybe_transform(
+                {"proof_of_work": proof_of_work}, headless_account_create_params.HeadlessAccountCreateParams
+            ),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
             cast_to=HeadlessAccountCreateResponse,
+        )
+
+    def challenge(
+        self,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> HeadlessAccountChallengeResponse:
+        """
+        Returns a proof-of-work challenge to solve before creating a headless account.
+        The difficulty can change, so get a new challenge for each account. This
+        endpoint needs no authentication.
+        """
+        return self._post(
+            "/v1/headless_accounts/challenge",
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=HeadlessAccountChallengeResponse,
         )
 
     def claim(
@@ -121,8 +162,9 @@ class HeadlessAccountsResource(SyncAPIResource):
     ) -> HeadlessAccountRetrieveStatusResponse:
         """
         Returns whether the headless account is still being set up, waiting to be
-        claimed, claimed by a person, or past its claim window. Agents poll this
-        endpoint to find out when a person has claimed the account.
+        claimed, claimed by a person, or past its claim window, and the monthly usage
+        limits it has until it is claimed. Agents poll this endpoint to find out when a
+        person has claimed the account.
         """
         return self._get(
             "/v1/headless_accounts/status",
@@ -160,6 +202,7 @@ class AsyncHeadlessAccountsResource(AsyncAPIResource):
     async def create(
         self,
         *,
+        proof_of_work: headless_account_create_params.ProofOfWork | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -170,14 +213,53 @@ class AsyncHeadlessAccountsResource(AsyncAPIResource):
         """
         Creates an account that has no owner yet, and returns a service token the agent
         uses to work in it. The account is deleted after 24 hours unless a person claims
-        it. This endpoint needs no authentication and is rate limited.
+        it. This endpoint needs no authentication and is rate limited. It can require a
+        solved proof-of-work challenge; when it does and none is sent, the 400 response
+        carries a challenge to solve.
+
+        Args:
+          proof_of_work: A challenge from the challenge endpoint and the nonce that solves it.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
         """
         return await self._post(
             "/v1/headless_accounts",
+            body=await async_maybe_transform(
+                {"proof_of_work": proof_of_work}, headless_account_create_params.HeadlessAccountCreateParams
+            ),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
             cast_to=HeadlessAccountCreateResponse,
+        )
+
+    async def challenge(
+        self,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> HeadlessAccountChallengeResponse:
+        """
+        Returns a proof-of-work challenge to solve before creating a headless account.
+        The difficulty can change, so get a new challenge for each account. This
+        endpoint needs no authentication.
+        """
+        return await self._post(
+            "/v1/headless_accounts/challenge",
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=HeadlessAccountChallengeResponse,
         )
 
     async def claim(
@@ -233,8 +315,9 @@ class AsyncHeadlessAccountsResource(AsyncAPIResource):
     ) -> HeadlessAccountRetrieveStatusResponse:
         """
         Returns whether the headless account is still being set up, waiting to be
-        claimed, claimed by a person, or past its claim window. Agents poll this
-        endpoint to find out when a person has claimed the account.
+        claimed, claimed by a person, or past its claim window, and the monthly usage
+        limits it has until it is claimed. Agents poll this endpoint to find out when a
+        person has claimed the account.
         """
         return await self._get(
             "/v1/headless_accounts/status",
@@ -252,6 +335,9 @@ class HeadlessAccountsResourceWithRawResponse:
         self.create = to_raw_response_wrapper(
             headless_accounts.create,
         )
+        self.challenge = to_raw_response_wrapper(
+            headless_accounts.challenge,
+        )
         self.claim = to_raw_response_wrapper(
             headless_accounts.claim,
         )
@@ -266,6 +352,9 @@ class AsyncHeadlessAccountsResourceWithRawResponse:
 
         self.create = async_to_raw_response_wrapper(
             headless_accounts.create,
+        )
+        self.challenge = async_to_raw_response_wrapper(
+            headless_accounts.challenge,
         )
         self.claim = async_to_raw_response_wrapper(
             headless_accounts.claim,
@@ -282,6 +371,9 @@ class HeadlessAccountsResourceWithStreamingResponse:
         self.create = to_streamed_response_wrapper(
             headless_accounts.create,
         )
+        self.challenge = to_streamed_response_wrapper(
+            headless_accounts.challenge,
+        )
         self.claim = to_streamed_response_wrapper(
             headless_accounts.claim,
         )
@@ -296,6 +388,9 @@ class AsyncHeadlessAccountsResourceWithStreamingResponse:
 
         self.create = async_to_streamed_response_wrapper(
             headless_accounts.create,
+        )
+        self.challenge = async_to_streamed_response_wrapper(
+            headless_accounts.challenge,
         )
         self.claim = async_to_streamed_response_wrapper(
             headless_accounts.claim,

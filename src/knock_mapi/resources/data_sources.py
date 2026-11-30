@@ -9,6 +9,7 @@ from typing_extensions import Literal
 import httpx
 
 from ..types import (
+    data_source_delete_params,
     data_source_upsert_params,
     data_source_rehearse_params,
     data_source_retrieve_params,
@@ -18,7 +19,7 @@ from ..types import (
     data_source_retrieve_status_params,
     data_source_retrieve_provider_params,
 )
-from .._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
+from .._types import Body, Omit, Query, Headers, NoneType, NotGiven, omit, not_given
 from .._utils import path_template, maybe_transform, async_maybe_transform
 from .._compat import cached_property
 from .._resource import SyncAPIResource, AsyncAPIResource
@@ -114,6 +115,58 @@ class DataSourcesResource(SyncAPIResource):
                 ),
             ),
             cast_to=Source,
+        )
+
+    def delete(
+        self,
+        key: str,
+        *,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> None:
+        """
+        Deletes a source by key from every environment in the project, not only the one
+        in the request. The token needs the `sources:manage` permission in every
+        environment. Sources aren't branched, so the `branch` parameter isn't accepted.
+
+        Deleting removes the source's settings in every environment and deactivates its
+        event mappings, so its events stop triggering workflows. The workflows
+        themselves are kept. The key is freed for a new source. A deleted source can't
+        be restored.
+
+        Returns a 422 with the code `source_in_use` while a goal, or a workflow's exit
+        criteria, references the source in any environment. Archive those goals or
+        remove those exit criteria first. Returns a 404 when no source has the key.
+
+        Args:
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not key:
+            raise ValueError(f"Expected a non-empty value for `key` but received {key!r}")
+        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
+        return self._delete(
+            path_template("/v1/sources/{key}", key=key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform({"environment": environment}, data_source_delete_params.DataSourceDeleteParams),
+            ),
+            cast_to=NoneType,
         )
 
     def list_events(
@@ -579,6 +632,60 @@ class AsyncDataSourcesResource(AsyncAPIResource):
             cast_to=Source,
         )
 
+    async def delete(
+        self,
+        key: str,
+        *,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> None:
+        """
+        Deletes a source by key from every environment in the project, not only the one
+        in the request. The token needs the `sources:manage` permission in every
+        environment. Sources aren't branched, so the `branch` parameter isn't accepted.
+
+        Deleting removes the source's settings in every environment and deactivates its
+        event mappings, so its events stop triggering workflows. The workflows
+        themselves are kept. The key is freed for a new source. A deleted source can't
+        be restored.
+
+        Returns a 422 with the code `source_in_use` while a goal, or a workflow's exit
+        criteria, references the source in any environment. Archive those goals or
+        remove those exit criteria first. Returns a 404 when no source has the key.
+
+        Args:
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not key:
+            raise ValueError(f"Expected a non-empty value for `key` but received {key!r}")
+        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
+        return await self._delete(
+            path_template("/v1/sources/{key}", key=key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {"environment": environment}, data_source_delete_params.DataSourceDeleteParams
+                ),
+            ),
+            cast_to=NoneType,
+        )
+
     async def list_events(
         self,
         key: str,
@@ -979,6 +1086,9 @@ class DataSourcesResourceWithRawResponse:
         self.retrieve = to_raw_response_wrapper(
             data_sources.retrieve,
         )
+        self.delete = to_raw_response_wrapper(
+            data_sources.delete,
+        )
         self.list_events = to_raw_response_wrapper(
             data_sources.list_events,
         )
@@ -1011,6 +1121,9 @@ class AsyncDataSourcesResourceWithRawResponse:
 
         self.retrieve = async_to_raw_response_wrapper(
             data_sources.retrieve,
+        )
+        self.delete = async_to_raw_response_wrapper(
+            data_sources.delete,
         )
         self.list_events = async_to_raw_response_wrapper(
             data_sources.list_events,
@@ -1045,6 +1158,9 @@ class DataSourcesResourceWithStreamingResponse:
         self.retrieve = to_streamed_response_wrapper(
             data_sources.retrieve,
         )
+        self.delete = to_streamed_response_wrapper(
+            data_sources.delete,
+        )
         self.list_events = to_streamed_response_wrapper(
             data_sources.list_events,
         )
@@ -1077,6 +1193,9 @@ class AsyncDataSourcesResourceWithStreamingResponse:
 
         self.retrieve = async_to_streamed_response_wrapper(
             data_sources.retrieve,
+        )
+        self.delete = async_to_streamed_response_wrapper(
+            data_sources.delete,
         )
         self.list_events = async_to_streamed_response_wrapper(
             data_sources.list_events,

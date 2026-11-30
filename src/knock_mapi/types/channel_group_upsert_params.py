@@ -30,7 +30,9 @@ class ChannelGroupChannelRule(TypedDict, total=False):
     argument: Optional[str]
     """For conditional rules, the value to compare against.
 
-    For `is_in_random_cohort`, a 0–100 percentage with at most one decimal place.
+    Required for `if` and `unless` rules unless the operator takes no value, such as
+    `exists`. For `is_in_random_cohort`, a 0–100 percentage with at most one decimal
+    place.
     """
 
     index: int
@@ -66,14 +68,15 @@ class ChannelGroupChannelRule(TypedDict, total=False):
     ]
     """For conditional rules, the operator to apply.
 
-    For `is_in_random_cohort`, `variable` must be `recipient.id` and `argument` is a
-    0–100 percentage.
+    Required for `if` and `unless` rules. For `is_in_random_cohort`, `variable` must
+    be `recipient.id` and `argument` is a 0–100 percentage.
     """
 
     variable: Optional[str]
     """For conditional rules, the variable to evaluate.
 
-    For `is_in_random_cohort`, must be `recipient.id`.
+    Required for `if` and `unless` rules, except with an audience operator. For
+    `is_in_random_cohort`, must be `recipient.id`.
     """
 
 

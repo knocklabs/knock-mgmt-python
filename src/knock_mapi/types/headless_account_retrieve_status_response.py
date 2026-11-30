@@ -6,7 +6,20 @@ from typing_extensions import Literal
 
 from .._models import BaseModel
 
-__all__ = ["HeadlessAccountRetrieveStatusResponse"]
+__all__ = ["HeadlessAccountRetrieveStatusResponse", "UsageLimits"]
+
+
+class UsageLimits(BaseModel):
+    """How much the account can use per UTC calendar month until a person claims it.
+
+    Each limit is null when there is none, which is always the case once the account is claimed.
+    """
+
+    message_limit: Optional[int] = None
+    """How many messages the account can send."""
+
+    workflow_run_limit: Optional[int] = None
+    """How many workflow runs, one per recipient, the account can trigger."""
 
 
 class HeadlessAccountRetrieveStatusResponse(BaseModel):
@@ -19,4 +32,11 @@ class HeadlessAccountRetrieveStatusResponse(BaseModel):
     """
     Whether the account is still being set up, waiting to be claimed, claimed by a
     person, or expired because its claim window closed or its setup never finished.
+    """
+
+    usage_limits: UsageLimits
+    """How much the account can use per UTC calendar month until a person claims it.
+
+    Each limit is null when there is none, which is always the case once the account
+    is claimed.
     """

@@ -26,7 +26,12 @@ class Environment(BaseModel):
     """
 
     owner: Literal["system", "user"]
-    """The owner of the environment."""
+    """Who created the environment.
+
+    `system` environments, such as Development and Production, are defined by Knock:
+    they can't be deleted, and only Production can be renamed. `user` environments
+    were created by you and can be renamed or deleted.
+    """
 
     slug: str
     """A unique slug for the environment. Cannot exceed 255 characters."""

@@ -12,9 +12,11 @@ from ..types import (
     broadcast_list_params,
     broadcast_send_params,
     broadcast_cancel_params,
+    broadcast_delete_params,
     broadcast_upsert_params,
     broadcast_retrieve_params,
     broadcast_validate_params,
+    broadcast_unarchive_params,
 )
 from .._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
 from .._utils import path_template, maybe_transform, async_maybe_transform
@@ -33,8 +35,10 @@ from ..types.broadcast_run_response import BroadcastRunResponse
 from ..types.broadcast_request_param import BroadcastRequestParam
 from ..types.broadcast_send_response import BroadcastSendResponse
 from ..types.broadcast_cancel_response import BroadcastCancelResponse
+from ..types.broadcast_delete_response import BroadcastDeleteResponse
 from ..types.broadcast_upsert_response import BroadcastUpsertResponse
 from ..types.broadcast_validate_response import BroadcastValidateResponse
+from ..types.broadcast_unarchive_response import BroadcastUnarchiveResponse
 
 __all__ = ["BroadcastsResource", "AsyncBroadcastsResource"]
 
@@ -189,6 +193,67 @@ class BroadcastsResource(SyncAPIResource):
                 ),
             ),
             model=Broadcast,
+        )
+
+    def delete(
+        self,
+        broadcast_key: str,
+        *,
+        branch: str | Omit = omit,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> BroadcastDeleteResponse:
+        """Archives a broadcast in a given environment.
+
+        A broadcast lives in one
+        environment, so no other environment is changed.
+
+        Archiving renames the broadcast's key, so a new broadcast can use the key. It
+        also cancels a scheduled send, returning the broadcast to draft, and detaches
+        its goal. A sent broadcast can be archived too. Restore it with the unarchive
+        endpoint, using its original key.
+
+        Returns a 404 when no live broadcast has the key, including when it's already
+        archived.
+
+        Args:
+          branch: The slug of a branch to use. When `environment` is omitted, the branch is
+              resolved from Development after the account default is injected. When
+              `environment` is supplied, it must be `"development"`.
+
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not broadcast_key:
+            raise ValueError(f"Expected a non-empty value for `broadcast_key` but received {broadcast_key!r}")
+        return self._delete(
+            path_template("/v1/broadcasts/{broadcast_key}", broadcast_key=broadcast_key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "branch": branch,
+                        "environment": environment,
+                    },
+                    broadcast_delete_params.BroadcastDeleteParams,
+                ),
+            ),
+            cast_to=BroadcastDeleteResponse,
         )
 
     def cancel(
@@ -373,6 +438,66 @@ class BroadcastsResource(SyncAPIResource):
                 ),
             ),
             cast_to=BroadcastSendResponse,
+        )
+
+    def unarchive(
+        self,
+        broadcast_key: str,
+        *,
+        branch: str | Omit = omit,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> BroadcastUnarchiveResponse:
+        """Restores an archived broadcast in a given environment by its original key.
+
+        When
+        the key was archived more than once, the most recent archive is restored.
+
+        A broadcast that was scheduled when it was archived comes back as a draft, and a
+        sent broadcast stays sent.
+
+        Returns a 404 when the key isn't archived in the environment, including when an
+        earlier or concurrent request already restored it. Returns a 422 with the code
+        `key_in_use` when a live broadcast uses the key.
+
+        Args:
+          branch: The slug of a branch to use. When `environment` is omitted, the branch is
+              resolved from Development after the account default is injected. When
+              `environment` is supplied, it must be `"development"`.
+
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not broadcast_key:
+            raise ValueError(f"Expected a non-empty value for `broadcast_key` but received {broadcast_key!r}")
+        return self._put(
+            path_template("/v1/broadcasts/{broadcast_key}/unarchive", broadcast_key=broadcast_key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "branch": branch,
+                        "environment": environment,
+                    },
+                    broadcast_unarchive_params.BroadcastUnarchiveParams,
+                ),
+            ),
+            cast_to=BroadcastUnarchiveResponse,
         )
 
     def upsert(
@@ -643,6 +768,67 @@ class AsyncBroadcastsResource(AsyncAPIResource):
             model=Broadcast,
         )
 
+    async def delete(
+        self,
+        broadcast_key: str,
+        *,
+        branch: str | Omit = omit,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> BroadcastDeleteResponse:
+        """Archives a broadcast in a given environment.
+
+        A broadcast lives in one
+        environment, so no other environment is changed.
+
+        Archiving renames the broadcast's key, so a new broadcast can use the key. It
+        also cancels a scheduled send, returning the broadcast to draft, and detaches
+        its goal. A sent broadcast can be archived too. Restore it with the unarchive
+        endpoint, using its original key.
+
+        Returns a 404 when no live broadcast has the key, including when it's already
+        archived.
+
+        Args:
+          branch: The slug of a branch to use. When `environment` is omitted, the branch is
+              resolved from Development after the account default is injected. When
+              `environment` is supplied, it must be `"development"`.
+
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not broadcast_key:
+            raise ValueError(f"Expected a non-empty value for `broadcast_key` but received {broadcast_key!r}")
+        return await self._delete(
+            path_template("/v1/broadcasts/{broadcast_key}", broadcast_key=broadcast_key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "branch": branch,
+                        "environment": environment,
+                    },
+                    broadcast_delete_params.BroadcastDeleteParams,
+                ),
+            ),
+            cast_to=BroadcastDeleteResponse,
+        )
+
     async def cancel(
         self,
         broadcast_key: str,
@@ -827,6 +1013,66 @@ class AsyncBroadcastsResource(AsyncAPIResource):
             cast_to=BroadcastSendResponse,
         )
 
+    async def unarchive(
+        self,
+        broadcast_key: str,
+        *,
+        branch: str | Omit = omit,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> BroadcastUnarchiveResponse:
+        """Restores an archived broadcast in a given environment by its original key.
+
+        When
+        the key was archived more than once, the most recent archive is restored.
+
+        A broadcast that was scheduled when it was archived comes back as a draft, and a
+        sent broadcast stays sent.
+
+        Returns a 404 when the key isn't archived in the environment, including when an
+        earlier or concurrent request already restored it. Returns a 422 with the code
+        `key_in_use` when a live broadcast uses the key.
+
+        Args:
+          branch: The slug of a branch to use. When `environment` is omitted, the branch is
+              resolved from Development after the account default is injected. When
+              `environment` is supplied, it must be `"development"`.
+
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not broadcast_key:
+            raise ValueError(f"Expected a non-empty value for `broadcast_key` but received {broadcast_key!r}")
+        return await self._put(
+            path_template("/v1/broadcasts/{broadcast_key}/unarchive", broadcast_key=broadcast_key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "branch": branch,
+                        "environment": environment,
+                    },
+                    broadcast_unarchive_params.BroadcastUnarchiveParams,
+                ),
+            ),
+            cast_to=BroadcastUnarchiveResponse,
+        )
+
     async def upsert(
         self,
         broadcast_key: str,
@@ -955,6 +1201,9 @@ class BroadcastsResourceWithRawResponse:
         self.list = to_raw_response_wrapper(
             broadcasts.list,
         )
+        self.delete = to_raw_response_wrapper(
+            broadcasts.delete,
+        )
         self.cancel = to_raw_response_wrapper(
             broadcasts.cancel,
         )
@@ -963,6 +1212,9 @@ class BroadcastsResourceWithRawResponse:
         )
         self.send = to_raw_response_wrapper(
             broadcasts.send,
+        )
+        self.unarchive = to_raw_response_wrapper(
+            broadcasts.unarchive,
         )
         self.upsert = to_raw_response_wrapper(
             broadcasts.upsert,
@@ -982,6 +1234,9 @@ class AsyncBroadcastsResourceWithRawResponse:
         self.list = async_to_raw_response_wrapper(
             broadcasts.list,
         )
+        self.delete = async_to_raw_response_wrapper(
+            broadcasts.delete,
+        )
         self.cancel = async_to_raw_response_wrapper(
             broadcasts.cancel,
         )
@@ -990,6 +1245,9 @@ class AsyncBroadcastsResourceWithRawResponse:
         )
         self.send = async_to_raw_response_wrapper(
             broadcasts.send,
+        )
+        self.unarchive = async_to_raw_response_wrapper(
+            broadcasts.unarchive,
         )
         self.upsert = async_to_raw_response_wrapper(
             broadcasts.upsert,
@@ -1009,6 +1267,9 @@ class BroadcastsResourceWithStreamingResponse:
         self.list = to_streamed_response_wrapper(
             broadcasts.list,
         )
+        self.delete = to_streamed_response_wrapper(
+            broadcasts.delete,
+        )
         self.cancel = to_streamed_response_wrapper(
             broadcasts.cancel,
         )
@@ -1017,6 +1278,9 @@ class BroadcastsResourceWithStreamingResponse:
         )
         self.send = to_streamed_response_wrapper(
             broadcasts.send,
+        )
+        self.unarchive = to_streamed_response_wrapper(
+            broadcasts.unarchive,
         )
         self.upsert = to_streamed_response_wrapper(
             broadcasts.upsert,
@@ -1036,6 +1300,9 @@ class AsyncBroadcastsResourceWithStreamingResponse:
         self.list = async_to_streamed_response_wrapper(
             broadcasts.list,
         )
+        self.delete = async_to_streamed_response_wrapper(
+            broadcasts.delete,
+        )
         self.cancel = async_to_streamed_response_wrapper(
             broadcasts.cancel,
         )
@@ -1044,6 +1311,9 @@ class AsyncBroadcastsResourceWithStreamingResponse:
         )
         self.send = async_to_streamed_response_wrapper(
             broadcasts.send,
+        )
+        self.unarchive = async_to_streamed_response_wrapper(
+            broadcasts.unarchive,
         )
         self.upsert = async_to_streamed_response_wrapper(
             broadcasts.upsert,

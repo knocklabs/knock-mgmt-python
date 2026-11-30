@@ -8,9 +8,10 @@ from ..types import (
     reusable_request_list_params,
     reusable_request_upsert_params,
     reusable_request_archive_params,
+    reusable_request_discard_params,
     reusable_request_retrieve_params,
     reusable_request_validate_params,
-    reusable_request_update_unarchive_params,
+    reusable_request_unarchive_params,
 )
 from .._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
 from .._utils import path_template, maybe_transform, async_maybe_transform
@@ -28,8 +29,9 @@ from ..types.reusable_request import ReusableRequest
 from ..types.reusable_request_request_param import ReusableRequestRequestParam
 from ..types.reusable_request_upsert_response import ReusableRequestUpsertResponse
 from ..types.reusable_request_archive_response import ReusableRequestArchiveResponse
+from ..types.reusable_request_discard_response import ReusableRequestDiscardResponse
 from ..types.reusable_request_validate_response import ReusableRequestValidateResponse
-from ..types.reusable_request_update_unarchive_response import ReusableRequestUpdateUnarchiveResponse
+from ..types.reusable_request_unarchive_response import ReusableRequestUnarchiveResponse
 
 __all__ = ["ReusableRequestsResource", "AsyncReusableRequestsResource"]
 
@@ -234,7 +236,67 @@ class ReusableRequestsResource(SyncAPIResource):
             cast_to=ReusableRequestArchiveResponse,
         )
 
-    def update_unarchive(
+    def discard(
+        self,
+        reusable_request_key: str,
+        *,
+        branch: str | Omit = omit,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ReusableRequestDiscardResponse:
+        """
+        Discards the uncommitted changes to a reusable request in a given environment,
+        returning it to its last committed version. Other environments aren't changed.
+
+        Returns the reusable request unchanged when it has no uncommitted changes.
+        Returns a 422 when the reusable request has never been committed, or can't be
+        changed in the environment.
+
+        Args:
+          branch: The slug of a branch to use. When `environment` is omitted, the branch is
+              resolved from Development after the account default is injected. When
+              `environment` is supplied, it must be `"development"`.
+
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not reusable_request_key:
+            raise ValueError(
+                f"Expected a non-empty value for `reusable_request_key` but received {reusable_request_key!r}"
+            )
+        return self._put(
+            path_template(
+                "/v1/reusable_requests/{reusable_request_key}/discard", reusable_request_key=reusable_request_key
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "branch": branch,
+                        "environment": environment,
+                    },
+                    reusable_request_discard_params.ReusableRequestDiscardParams,
+                ),
+            ),
+            cast_to=ReusableRequestDiscardResponse,
+        )
+
+    def unarchive(
         self,
         reusable_request_key: str,
         *,
@@ -245,7 +307,7 @@ class ReusableRequestsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> ReusableRequestUpdateUnarchiveResponse:
+    ) -> ReusableRequestUnarchiveResponse:
         """
         Unarchives a reusable request by key, with every copy archived alongside it in
         other environments.
@@ -279,11 +341,10 @@ class ReusableRequestsResource(SyncAPIResource):
                 extra_body=extra_body,
                 timeout=timeout,
                 query=maybe_transform(
-                    {"environment": environment},
-                    reusable_request_update_unarchive_params.ReusableRequestUpdateUnarchiveParams,
+                    {"environment": environment}, reusable_request_unarchive_params.ReusableRequestUnarchiveParams
                 ),
             ),
-            cast_to=ReusableRequestUpdateUnarchiveResponse,
+            cast_to=ReusableRequestUnarchiveResponse,
         )
 
     def upsert(
@@ -643,7 +704,67 @@ class AsyncReusableRequestsResource(AsyncAPIResource):
             cast_to=ReusableRequestArchiveResponse,
         )
 
-    async def update_unarchive(
+    async def discard(
+        self,
+        reusable_request_key: str,
+        *,
+        branch: str | Omit = omit,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ReusableRequestDiscardResponse:
+        """
+        Discards the uncommitted changes to a reusable request in a given environment,
+        returning it to its last committed version. Other environments aren't changed.
+
+        Returns the reusable request unchanged when it has no uncommitted changes.
+        Returns a 422 when the reusable request has never been committed, or can't be
+        changed in the environment.
+
+        Args:
+          branch: The slug of a branch to use. When `environment` is omitted, the branch is
+              resolved from Development after the account default is injected. When
+              `environment` is supplied, it must be `"development"`.
+
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not reusable_request_key:
+            raise ValueError(
+                f"Expected a non-empty value for `reusable_request_key` but received {reusable_request_key!r}"
+            )
+        return await self._put(
+            path_template(
+                "/v1/reusable_requests/{reusable_request_key}/discard", reusable_request_key=reusable_request_key
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "branch": branch,
+                        "environment": environment,
+                    },
+                    reusable_request_discard_params.ReusableRequestDiscardParams,
+                ),
+            ),
+            cast_to=ReusableRequestDiscardResponse,
+        )
+
+    async def unarchive(
         self,
         reusable_request_key: str,
         *,
@@ -654,7 +775,7 @@ class AsyncReusableRequestsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> ReusableRequestUpdateUnarchiveResponse:
+    ) -> ReusableRequestUnarchiveResponse:
         """
         Unarchives a reusable request by key, with every copy archived alongside it in
         other environments.
@@ -688,11 +809,10 @@ class AsyncReusableRequestsResource(AsyncAPIResource):
                 extra_body=extra_body,
                 timeout=timeout,
                 query=await async_maybe_transform(
-                    {"environment": environment},
-                    reusable_request_update_unarchive_params.ReusableRequestUpdateUnarchiveParams,
+                    {"environment": environment}, reusable_request_unarchive_params.ReusableRequestUnarchiveParams
                 ),
             ),
-            cast_to=ReusableRequestUpdateUnarchiveResponse,
+            cast_to=ReusableRequestUnarchiveResponse,
         )
 
     async def upsert(
@@ -865,8 +985,11 @@ class ReusableRequestsResourceWithRawResponse:
         self.archive = to_raw_response_wrapper(
             reusable_requests.archive,
         )
-        self.update_unarchive = to_raw_response_wrapper(
-            reusable_requests.update_unarchive,
+        self.discard = to_raw_response_wrapper(
+            reusable_requests.discard,
+        )
+        self.unarchive = to_raw_response_wrapper(
+            reusable_requests.unarchive,
         )
         self.upsert = to_raw_response_wrapper(
             reusable_requests.upsert,
@@ -889,8 +1012,11 @@ class AsyncReusableRequestsResourceWithRawResponse:
         self.archive = async_to_raw_response_wrapper(
             reusable_requests.archive,
         )
-        self.update_unarchive = async_to_raw_response_wrapper(
-            reusable_requests.update_unarchive,
+        self.discard = async_to_raw_response_wrapper(
+            reusable_requests.discard,
+        )
+        self.unarchive = async_to_raw_response_wrapper(
+            reusable_requests.unarchive,
         )
         self.upsert = async_to_raw_response_wrapper(
             reusable_requests.upsert,
@@ -913,8 +1039,11 @@ class ReusableRequestsResourceWithStreamingResponse:
         self.archive = to_streamed_response_wrapper(
             reusable_requests.archive,
         )
-        self.update_unarchive = to_streamed_response_wrapper(
-            reusable_requests.update_unarchive,
+        self.discard = to_streamed_response_wrapper(
+            reusable_requests.discard,
+        )
+        self.unarchive = to_streamed_response_wrapper(
+            reusable_requests.unarchive,
         )
         self.upsert = to_streamed_response_wrapper(
             reusable_requests.upsert,
@@ -937,8 +1066,11 @@ class AsyncReusableRequestsResourceWithStreamingResponse:
         self.archive = async_to_streamed_response_wrapper(
             reusable_requests.archive,
         )
-        self.update_unarchive = async_to_streamed_response_wrapper(
-            reusable_requests.update_unarchive,
+        self.discard = async_to_streamed_response_wrapper(
+            reusable_requests.discard,
+        )
+        self.unarchive = async_to_streamed_response_wrapper(
+            reusable_requests.unarchive,
         )
         self.upsert = async_to_streamed_response_wrapper(
             reusable_requests.upsert,

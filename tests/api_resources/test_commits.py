@@ -11,6 +11,7 @@ from knock_mapi import KnockMgmt, AsyncKnockMgmt
 from tests.utils import assert_matches_type
 from knock_mapi.types import (
     Commit,
+    CommitRevertResponse,
     CommitCommitAllResponse,
     CommitPromoteAllResponse,
     CommitPromoteOneResponse,
@@ -241,6 +242,58 @@ class TestCommits:
                 "",
             )
 
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_revert(self, client: KnockMgmt) -> None:
+        commit = client.commits.revert(
+            id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+        assert_matches_type(CommitRevertResponse, commit, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_revert_with_all_params(self, client: KnockMgmt) -> None:
+        commit = client.commits.revert(
+            id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            branch="feature-branch",
+            environment="development",
+        )
+        assert_matches_type(CommitRevertResponse, commit, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_revert(self, client: KnockMgmt) -> None:
+        response = client.commits.with_raw_response.revert(
+            id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        commit = response.parse()
+        assert_matches_type(CommitRevertResponse, commit, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_revert(self, client: KnockMgmt) -> None:
+        with client.commits.with_streaming_response.revert(
+            id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            commit = response.parse()
+            assert_matches_type(CommitRevertResponse, commit, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_revert(self, client: KnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
+            client.commits.with_raw_response.revert(
+                id="",
+            )
+
 
 class TestAsyncCommits:
     parametrize = pytest.mark.parametrize(
@@ -462,4 +515,56 @@ class TestAsyncCommits:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
             await async_client.commits.with_raw_response.promote_one(
                 "",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_revert(self, async_client: AsyncKnockMgmt) -> None:
+        commit = await async_client.commits.revert(
+            id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+        assert_matches_type(CommitRevertResponse, commit, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_revert_with_all_params(self, async_client: AsyncKnockMgmt) -> None:
+        commit = await async_client.commits.revert(
+            id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            branch="feature-branch",
+            environment="development",
+        )
+        assert_matches_type(CommitRevertResponse, commit, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_revert(self, async_client: AsyncKnockMgmt) -> None:
+        response = await async_client.commits.with_raw_response.revert(
+            id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        commit = await response.parse()
+        assert_matches_type(CommitRevertResponse, commit, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_revert(self, async_client: AsyncKnockMgmt) -> None:
+        async with async_client.commits.with_streaming_response.revert(
+            id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            commit = await response.parse()
+            assert_matches_type(CommitRevertResponse, commit, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_revert(self, async_client: AsyncKnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
+            await async_client.commits.with_raw_response.revert(
+                id="",
             )

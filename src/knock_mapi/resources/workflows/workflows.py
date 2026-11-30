@@ -17,10 +17,13 @@ from .steps import (
 from ...types import (
     workflow_run_params,
     workflow_list_params,
+    workflow_delete_params,
     workflow_upsert_params,
+    workflow_discard_params,
     workflow_activate_params,
     workflow_retrieve_params,
     workflow_validate_params,
+    workflow_unarchive_params,
 )
 from ..._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
 from ..._utils import path_template, maybe_transform, async_maybe_transform
@@ -37,10 +40,13 @@ from ..._base_client import AsyncPaginator, make_request_options
 from ...types.workflow import Workflow
 from ...types.workflow_run_response import WorkflowRunResponse
 from ...types.workflow_request_param import WorkflowRequestParam
+from ...types.workflow_delete_response import WorkflowDeleteResponse
 from ...types.workflow_upsert_response import WorkflowUpsertResponse
+from ...types.workflow_discard_response import WorkflowDiscardResponse
 from ...types.workflow_activate_response import WorkflowActivateResponse
 from ...types.workflow_retrieve_response import WorkflowRetrieveResponse
 from ...types.workflow_validate_response import WorkflowValidateResponse
+from ...types.workflow_unarchive_response import WorkflowUnarchiveResponse
 
 __all__ = ["WorkflowsResource", "AsyncWorkflowsResource"]
 
@@ -204,6 +210,56 @@ class WorkflowsResource(SyncAPIResource):
             model=Workflow,
         )
 
+    def delete(
+        self,
+        workflow_key: str,
+        *,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> WorkflowDeleteResponse:
+        """
+        Archives a workflow by key across all environments, not only the one in the
+        request. The token needs the `workflows:manage` permission in every environment
+        that holds a copy of the workflow.
+
+        Archiving renames the workflow's key in every environment, so a new workflow can
+        use the key. The archived workflow is deactivated and read-only. The response
+        returns `result` with the value `success`, and the workflow with its archived
+        key. Restore it with the unarchive endpoint, using its original key.
+
+        Returns a 404 when no live workflow has the key, including when it's already
+        archived.
+
+        Args:
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not workflow_key:
+            raise ValueError(f"Expected a non-empty value for `workflow_key` but received {workflow_key!r}")
+        return self._delete(
+            path_template("/v1/workflows/{workflow_key}", workflow_key=workflow_key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform({"environment": environment}, workflow_delete_params.WorkflowDeleteParams),
+            ),
+            cast_to=WorkflowDeleteResponse,
+        )
+
     def activate(
         self,
         workflow_key: str,
@@ -263,6 +319,62 @@ class WorkflowsResource(SyncAPIResource):
                 ),
             ),
             cast_to=WorkflowActivateResponse,
+        )
+
+    def discard(
+        self,
+        workflow_key: str,
+        *,
+        branch: str | Omit = omit,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> WorkflowDiscardResponse:
+        """
+        Discards the uncommitted changes to a workflow in a given environment, returning
+        it to its last committed version. Other environments aren't changed.
+
+        Returns the workflow unchanged when it has no uncommitted changes. Returns a 422
+        when the workflow has never been committed, or can't be changed in the
+        environment.
+
+        Args:
+          branch: The slug of a branch to use. When `environment` is omitted, the branch is
+              resolved from Development after the account default is injected. When
+              `environment` is supplied, it must be `"development"`.
+
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not workflow_key:
+            raise ValueError(f"Expected a non-empty value for `workflow_key` but received {workflow_key!r}")
+        return self._put(
+            path_template("/v1/workflows/{workflow_key}/discard", workflow_key=workflow_key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "branch": branch,
+                        "environment": environment,
+                    },
+                    workflow_discard_params.WorkflowDiscardParams,
+                ),
+            ),
+            cast_to=WorkflowDiscardResponse,
         )
 
     def run(
@@ -349,6 +461,56 @@ class WorkflowsResource(SyncAPIResource):
                 ),
             ),
             cast_to=WorkflowRunResponse,
+        )
+
+    def unarchive(
+        self,
+        workflow_key: str,
+        *,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> WorkflowUnarchiveResponse:
+        """
+        Restores an archived workflow by its original key, with every copy archived
+        alongside it in other environments. The token needs the `workflows:manage`
+        permission in every environment that holds a copy of the archived workflow.
+
+        The workflow comes back inactive with its original key, so activate it to run it
+        again. When the key was archived more than once, the most recent archive in the
+        environment is restored.
+
+        Returns a 404 when the key isn't archived in the environment, including when an
+        earlier or concurrent request already restored it. Returns a 422 with the code
+        `key_in_use` when a live workflow uses the key.
+
+        Args:
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not workflow_key:
+            raise ValueError(f"Expected a non-empty value for `workflow_key` but received {workflow_key!r}")
+        return self._put(
+            path_template("/v1/workflows/{workflow_key}/unarchive", workflow_key=workflow_key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform({"environment": environment}, workflow_unarchive_params.WorkflowUnarchiveParams),
+            ),
+            cast_to=WorkflowUnarchiveResponse,
         )
 
     def upsert(
@@ -657,6 +819,58 @@ class AsyncWorkflowsResource(AsyncAPIResource):
             model=Workflow,
         )
 
+    async def delete(
+        self,
+        workflow_key: str,
+        *,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> WorkflowDeleteResponse:
+        """
+        Archives a workflow by key across all environments, not only the one in the
+        request. The token needs the `workflows:manage` permission in every environment
+        that holds a copy of the workflow.
+
+        Archiving renames the workflow's key in every environment, so a new workflow can
+        use the key. The archived workflow is deactivated and read-only. The response
+        returns `result` with the value `success`, and the workflow with its archived
+        key. Restore it with the unarchive endpoint, using its original key.
+
+        Returns a 404 when no live workflow has the key, including when it's already
+        archived.
+
+        Args:
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not workflow_key:
+            raise ValueError(f"Expected a non-empty value for `workflow_key` but received {workflow_key!r}")
+        return await self._delete(
+            path_template("/v1/workflows/{workflow_key}", workflow_key=workflow_key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {"environment": environment}, workflow_delete_params.WorkflowDeleteParams
+                ),
+            ),
+            cast_to=WorkflowDeleteResponse,
+        )
+
     async def activate(
         self,
         workflow_key: str,
@@ -716,6 +930,62 @@ class AsyncWorkflowsResource(AsyncAPIResource):
                 ),
             ),
             cast_to=WorkflowActivateResponse,
+        )
+
+    async def discard(
+        self,
+        workflow_key: str,
+        *,
+        branch: str | Omit = omit,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> WorkflowDiscardResponse:
+        """
+        Discards the uncommitted changes to a workflow in a given environment, returning
+        it to its last committed version. Other environments aren't changed.
+
+        Returns the workflow unchanged when it has no uncommitted changes. Returns a 422
+        when the workflow has never been committed, or can't be changed in the
+        environment.
+
+        Args:
+          branch: The slug of a branch to use. When `environment` is omitted, the branch is
+              resolved from Development after the account default is injected. When
+              `environment` is supplied, it must be `"development"`.
+
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not workflow_key:
+            raise ValueError(f"Expected a non-empty value for `workflow_key` but received {workflow_key!r}")
+        return await self._put(
+            path_template("/v1/workflows/{workflow_key}/discard", workflow_key=workflow_key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "branch": branch,
+                        "environment": environment,
+                    },
+                    workflow_discard_params.WorkflowDiscardParams,
+                ),
+            ),
+            cast_to=WorkflowDiscardResponse,
         )
 
     async def run(
@@ -802,6 +1072,58 @@ class AsyncWorkflowsResource(AsyncAPIResource):
                 ),
             ),
             cast_to=WorkflowRunResponse,
+        )
+
+    async def unarchive(
+        self,
+        workflow_key: str,
+        *,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> WorkflowUnarchiveResponse:
+        """
+        Restores an archived workflow by its original key, with every copy archived
+        alongside it in other environments. The token needs the `workflows:manage`
+        permission in every environment that holds a copy of the archived workflow.
+
+        The workflow comes back inactive with its original key, so activate it to run it
+        again. When the key was archived more than once, the most recent archive in the
+        environment is restored.
+
+        Returns a 404 when the key isn't archived in the environment, including when an
+        earlier or concurrent request already restored it. Returns a 422 with the code
+        `key_in_use` when a live workflow uses the key.
+
+        Args:
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not workflow_key:
+            raise ValueError(f"Expected a non-empty value for `workflow_key` but received {workflow_key!r}")
+        return await self._put(
+            path_template("/v1/workflows/{workflow_key}/unarchive", workflow_key=workflow_key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {"environment": environment}, workflow_unarchive_params.WorkflowUnarchiveParams
+                ),
+            ),
+            cast_to=WorkflowUnarchiveResponse,
         )
 
     async def upsert(
@@ -961,11 +1283,20 @@ class WorkflowsResourceWithRawResponse:
         self.list = to_raw_response_wrapper(
             workflows.list,
         )
+        self.delete = to_raw_response_wrapper(
+            workflows.delete,
+        )
         self.activate = to_raw_response_wrapper(
             workflows.activate,
         )
+        self.discard = to_raw_response_wrapper(
+            workflows.discard,
+        )
         self.run = to_raw_response_wrapper(
             workflows.run,
+        )
+        self.unarchive = to_raw_response_wrapper(
+            workflows.unarchive,
         )
         self.upsert = to_raw_response_wrapper(
             workflows.upsert,
@@ -990,11 +1321,20 @@ class AsyncWorkflowsResourceWithRawResponse:
         self.list = async_to_raw_response_wrapper(
             workflows.list,
         )
+        self.delete = async_to_raw_response_wrapper(
+            workflows.delete,
+        )
         self.activate = async_to_raw_response_wrapper(
             workflows.activate,
         )
+        self.discard = async_to_raw_response_wrapper(
+            workflows.discard,
+        )
         self.run = async_to_raw_response_wrapper(
             workflows.run,
+        )
+        self.unarchive = async_to_raw_response_wrapper(
+            workflows.unarchive,
         )
         self.upsert = async_to_raw_response_wrapper(
             workflows.upsert,
@@ -1019,11 +1359,20 @@ class WorkflowsResourceWithStreamingResponse:
         self.list = to_streamed_response_wrapper(
             workflows.list,
         )
+        self.delete = to_streamed_response_wrapper(
+            workflows.delete,
+        )
         self.activate = to_streamed_response_wrapper(
             workflows.activate,
         )
+        self.discard = to_streamed_response_wrapper(
+            workflows.discard,
+        )
         self.run = to_streamed_response_wrapper(
             workflows.run,
+        )
+        self.unarchive = to_streamed_response_wrapper(
+            workflows.unarchive,
         )
         self.upsert = to_streamed_response_wrapper(
             workflows.upsert,
@@ -1048,11 +1397,20 @@ class AsyncWorkflowsResourceWithStreamingResponse:
         self.list = async_to_streamed_response_wrapper(
             workflows.list,
         )
+        self.delete = async_to_streamed_response_wrapper(
+            workflows.delete,
+        )
         self.activate = async_to_streamed_response_wrapper(
             workflows.activate,
         )
+        self.discard = async_to_streamed_response_wrapper(
+            workflows.discard,
+        )
         self.run = async_to_streamed_response_wrapper(
             workflows.run,
+        )
+        self.unarchive = async_to_streamed_response_wrapper(
+            workflows.unarchive,
         )
         self.upsert = async_to_streamed_response_wrapper(
             workflows.upsert,

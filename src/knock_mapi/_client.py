@@ -48,6 +48,7 @@ if TYPE_CHECKING:
         api_keys,
         branches,
         channels,
+        feedback,
         partials,
         webhooks,
         audiences,
@@ -80,6 +81,7 @@ if TYPE_CHECKING:
     from .resources.api_keys import APIKeysResource, AsyncAPIKeysResource
     from .resources.branches import BranchesResource, AsyncBranchesResource
     from .resources.channels import ChannelsResource, AsyncChannelsResource
+    from .resources.feedback import FeedbackResource, AsyncFeedbackResource
     from .resources.partials import PartialsResource, AsyncPartialsResource
     from .resources.webhooks import WebhooksResource, AsyncWebhooksResource
     from .resources.audiences import AudiencesResource, AsyncAudiencesResource
@@ -408,6 +410,13 @@ class KnockMgmt(SyncAPIClient):
         from .resources.warehouses import WarehousesResource
 
         return WarehousesResource(self)
+
+    @cached_property
+    def feedback(self) -> FeedbackResource:
+        """Feedback lets you report bugs, friction, and feature requests to Knock."""
+        from .resources.feedback import FeedbackResource
+
+        return FeedbackResource(self)
 
     @cached_property
     def with_raw_response(self) -> KnockMgmtWithRawResponse:
@@ -818,6 +827,13 @@ class AsyncKnockMgmt(AsyncAPIClient):
         return AsyncWarehousesResource(self)
 
     @cached_property
+    def feedback(self) -> AsyncFeedbackResource:
+        """Feedback lets you report bugs, friction, and feature requests to Knock."""
+        from .resources.feedback import AsyncFeedbackResource
+
+        return AsyncFeedbackResource(self)
+
+    @cached_property
     def with_raw_response(self) -> AsyncKnockMgmtWithRawResponse:
         return AsyncKnockMgmtWithRawResponse(self)
 
@@ -1167,6 +1183,13 @@ class KnockMgmtWithRawResponse:
 
         return WarehousesResourceWithRawResponse(self._client.warehouses)
 
+    @cached_property
+    def feedback(self) -> feedback.FeedbackResourceWithRawResponse:
+        """Feedback lets you report bugs, friction, and feature requests to Knock."""
+        from .resources.feedback import FeedbackResourceWithRawResponse
+
+        return FeedbackResourceWithRawResponse(self._client.feedback)
+
 
 class AsyncKnockMgmtWithRawResponse:
     _client: AsyncKnockMgmt
@@ -1404,6 +1427,13 @@ class AsyncKnockMgmtWithRawResponse:
         from .resources.warehouses import AsyncWarehousesResourceWithRawResponse
 
         return AsyncWarehousesResourceWithRawResponse(self._client.warehouses)
+
+    @cached_property
+    def feedback(self) -> feedback.AsyncFeedbackResourceWithRawResponse:
+        """Feedback lets you report bugs, friction, and feature requests to Knock."""
+        from .resources.feedback import AsyncFeedbackResourceWithRawResponse
+
+        return AsyncFeedbackResourceWithRawResponse(self._client.feedback)
 
 
 class KnockMgmtWithStreamedResponse:
@@ -1643,6 +1673,13 @@ class KnockMgmtWithStreamedResponse:
 
         return WarehousesResourceWithStreamingResponse(self._client.warehouses)
 
+    @cached_property
+    def feedback(self) -> feedback.FeedbackResourceWithStreamingResponse:
+        """Feedback lets you report bugs, friction, and feature requests to Knock."""
+        from .resources.feedback import FeedbackResourceWithStreamingResponse
+
+        return FeedbackResourceWithStreamingResponse(self._client.feedback)
+
 
 class AsyncKnockMgmtWithStreamedResponse:
     _client: AsyncKnockMgmt
@@ -1880,6 +1917,13 @@ class AsyncKnockMgmtWithStreamedResponse:
         from .resources.warehouses import AsyncWarehousesResourceWithStreamingResponse
 
         return AsyncWarehousesResourceWithStreamingResponse(self._client.warehouses)
+
+    @cached_property
+    def feedback(self) -> feedback.AsyncFeedbackResourceWithStreamingResponse:
+        """Feedback lets you report bugs, friction, and feature requests to Knock."""
+        from .resources.feedback import AsyncFeedbackResourceWithStreamingResponse
+
+        return AsyncFeedbackResourceWithStreamingResponse(self._client.feedback)
 
 
 Client = KnockMgmt

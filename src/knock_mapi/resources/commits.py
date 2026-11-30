@@ -8,7 +8,7 @@ from typing_extensions import Literal
 
 import httpx
 
-from ..types import commit_list_params, commit_commit_all_params, commit_promote_all_params
+from ..types import commit_list_params, commit_revert_params, commit_commit_all_params, commit_promote_all_params
 from .._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
 from .._utils import path_template, maybe_transform, async_maybe_transform
 from .._compat import cached_property
@@ -22,6 +22,7 @@ from .._response import (
 from ..pagination import SyncEntriesCursor, AsyncEntriesCursor
 from .._base_client import AsyncPaginator, make_request_options
 from ..types.commit import Commit
+from ..types.commit_revert_response import CommitRevertResponse
 from ..types.commit_commit_all_response import CommitCommitAllResponse
 from ..types.commit_promote_all_response import CommitPromoteAllResponse
 from ..types.commit_promote_one_response import CommitPromoteOneResponse
@@ -422,6 +423,63 @@ class CommitsResource(SyncAPIResource):
             cast_to=CommitPromoteOneResponse,
         )
 
+    def revert(
+        self,
+        id: str,
+        *,
+        branch: str | Omit = omit,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> CommitRevertResponse:
+        """Reverts a commit in the given environment.
+
+        Creates and commits a new version of
+        the resource that matches its version before the commit, and returns that new
+        commit. Uncommitted changes to the resource are discarded.
+
+        Most resources can only be reverted in the development environment or a branch,
+        unless writes are allowed in every environment.
+
+        Args:
+          branch: The slug of a branch to use. When `environment` is omitted, the branch is
+              resolved from Development after the account default is injected. When
+              `environment` is supplied, it must be `"development"`.
+
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not id:
+            raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
+        return self._put(
+            path_template("/v1/commits/{id}/revert", id=id),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "branch": branch,
+                        "environment": environment,
+                    },
+                    commit_revert_params.CommitRevertParams,
+                ),
+            ),
+            cast_to=CommitRevertResponse,
+        )
+
 
 class AsyncCommitsResource(AsyncAPIResource):
     """Commits are versioned changes to resources."""
@@ -816,6 +874,63 @@ class AsyncCommitsResource(AsyncAPIResource):
             cast_to=CommitPromoteOneResponse,
         )
 
+    async def revert(
+        self,
+        id: str,
+        *,
+        branch: str | Omit = omit,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> CommitRevertResponse:
+        """Reverts a commit in the given environment.
+
+        Creates and commits a new version of
+        the resource that matches its version before the commit, and returns that new
+        commit. Uncommitted changes to the resource are discarded.
+
+        Most resources can only be reverted in the development environment or a branch,
+        unless writes are allowed in every environment.
+
+        Args:
+          branch: The slug of a branch to use. When `environment` is omitted, the branch is
+              resolved from Development after the account default is injected. When
+              `environment` is supplied, it must be `"development"`.
+
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not id:
+            raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
+        return await self._put(
+            path_template("/v1/commits/{id}/revert", id=id),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "branch": branch,
+                        "environment": environment,
+                    },
+                    commit_revert_params.CommitRevertParams,
+                ),
+            ),
+            cast_to=CommitRevertResponse,
+        )
+
 
 class CommitsResourceWithRawResponse:
     def __init__(self, commits: CommitsResource) -> None:
@@ -835,6 +950,9 @@ class CommitsResourceWithRawResponse:
         )
         self.promote_one = to_raw_response_wrapper(
             commits.promote_one,
+        )
+        self.revert = to_raw_response_wrapper(
+            commits.revert,
         )
 
 
@@ -857,6 +975,9 @@ class AsyncCommitsResourceWithRawResponse:
         self.promote_one = async_to_raw_response_wrapper(
             commits.promote_one,
         )
+        self.revert = async_to_raw_response_wrapper(
+            commits.revert,
+        )
 
 
 class CommitsResourceWithStreamingResponse:
@@ -878,6 +999,9 @@ class CommitsResourceWithStreamingResponse:
         self.promote_one = to_streamed_response_wrapper(
             commits.promote_one,
         )
+        self.revert = to_streamed_response_wrapper(
+            commits.revert,
+        )
 
 
 class AsyncCommitsResourceWithStreamingResponse:
@@ -898,4 +1022,7 @@ class AsyncCommitsResourceWithStreamingResponse:
         )
         self.promote_one = async_to_streamed_response_wrapper(
             commits.promote_one,
+        )
+        self.revert = async_to_streamed_response_wrapper(
+            commits.revert,
         )

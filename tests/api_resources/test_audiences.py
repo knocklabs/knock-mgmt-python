@@ -13,6 +13,7 @@ from knock_mapi.types import (
     Audience,
     AudienceUpsertResponse,
     AudienceArchiveResponse,
+    AudienceDiscardResponse,
     AudienceValidateResponse,
 )
 from knock_mapi.pagination import SyncEntriesCursor, AsyncEntriesCursor
@@ -167,6 +168,57 @@ class TestAudiences:
     def test_path_params_archive(self, client: KnockMgmt) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `audience_key` but received ''"):
             client.audiences.with_raw_response.archive(
+                audience_key="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_discard(self, client: KnockMgmt) -> None:
+        audience = client.audiences.discard(
+            audience_key="audience_key",
+        )
+        assert_matches_type(AudienceDiscardResponse, audience, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_discard_with_all_params(self, client: KnockMgmt) -> None:
+        audience = client.audiences.discard(
+            audience_key="audience_key",
+            environment="development",
+        )
+        assert_matches_type(AudienceDiscardResponse, audience, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_discard(self, client: KnockMgmt) -> None:
+        response = client.audiences.with_raw_response.discard(
+            audience_key="audience_key",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        audience = response.parse()
+        assert_matches_type(AudienceDiscardResponse, audience, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_discard(self, client: KnockMgmt) -> None:
+        with client.audiences.with_streaming_response.discard(
+            audience_key="audience_key",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            audience = response.parse()
+            assert_matches_type(AudienceDiscardResponse, audience, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_discard(self, client: KnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `audience_key` but received ''"):
+            client.audiences.with_raw_response.discard(
                 audience_key="",
             )
 
@@ -493,6 +545,57 @@ class TestAsyncAudiences:
     async def test_path_params_archive(self, async_client: AsyncKnockMgmt) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `audience_key` but received ''"):
             await async_client.audiences.with_raw_response.archive(
+                audience_key="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_discard(self, async_client: AsyncKnockMgmt) -> None:
+        audience = await async_client.audiences.discard(
+            audience_key="audience_key",
+        )
+        assert_matches_type(AudienceDiscardResponse, audience, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_discard_with_all_params(self, async_client: AsyncKnockMgmt) -> None:
+        audience = await async_client.audiences.discard(
+            audience_key="audience_key",
+            environment="development",
+        )
+        assert_matches_type(AudienceDiscardResponse, audience, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_discard(self, async_client: AsyncKnockMgmt) -> None:
+        response = await async_client.audiences.with_raw_response.discard(
+            audience_key="audience_key",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        audience = await response.parse()
+        assert_matches_type(AudienceDiscardResponse, audience, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_discard(self, async_client: AsyncKnockMgmt) -> None:
+        async with async_client.audiences.with_streaming_response.discard(
+            audience_key="audience_key",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            audience = await response.parse()
+            assert_matches_type(AudienceDiscardResponse, audience, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_discard(self, async_client: AsyncKnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `audience_key` but received ''"):
+            await async_client.audiences.with_raw_response.discard(
                 audience_key="",
             )
 

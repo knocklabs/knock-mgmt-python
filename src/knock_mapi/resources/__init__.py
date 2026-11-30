@@ -96,6 +96,14 @@ from .channels import (
     ChannelsResourceWithStreamingResponse,
     AsyncChannelsResourceWithStreamingResponse,
 )
+from .feedback import (
+    FeedbackResource,
+    AsyncFeedbackResource,
+    FeedbackResourceWithRawResponse,
+    AsyncFeedbackResourceWithRawResponse,
+    FeedbackResourceWithStreamingResponse,
+    AsyncFeedbackResourceWithStreamingResponse,
+)
 from .partials import (
     PartialsResource,
     AsyncPartialsResource,
@@ -450,4 +458,10 @@ __all__ = [
     "AsyncWarehousesResourceWithRawResponse",
     "WarehousesResourceWithStreamingResponse",
     "AsyncWarehousesResourceWithStreamingResponse",
+    "FeedbackResource",
+    "AsyncFeedbackResource",
+    "FeedbackResourceWithRawResponse",
+    "AsyncFeedbackResourceWithRawResponse",
+    "FeedbackResourceWithStreamingResponse",
+    "AsyncFeedbackResourceWithStreamingResponse",
 ]

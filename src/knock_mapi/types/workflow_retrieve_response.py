@@ -9,6 +9,7 @@ from typing_extensions import Literal
 from .._models import BaseModel
 from .member_user import MemberUser
 from .condition_group import ConditionGroup
+from .exit_criteria_items import ExitCriteriaItems
 from .workflow_trigger_events import WorkflowTriggerEvents
 
 __all__ = ["WorkflowRetrieveResponse", "Settings"]
@@ -90,6 +91,12 @@ class WorkflowRetrieveResponse(BaseModel):
 
     Useful for adding notes about the workflow for internal purposes. Maximum of 280
     characters allowed.
+    """
+
+    exit_criteria: Optional[List[ExitCriteriaItems]] = None
+    """Exits in-flight workflow runs when any entry matches.
+
+    Each entry is a goal condition. At most five entries.
     """
 
     settings: Optional[Settings] = None

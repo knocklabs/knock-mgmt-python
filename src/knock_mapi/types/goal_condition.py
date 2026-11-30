@@ -5,13 +5,9 @@ from typing_extensions import Literal, TypeAlias
 
 from .._models import BaseModel
 from .condition_group import ConditionGroup
+from .workflow_wait_for_event_audience_event import WorkflowWaitForEventAudienceEvent
 
-__all__ = [
-    "GoalCondition",
-    "Event",
-    "EventWorkflowWaitForEventIntegrationSourceEvent",
-    "EventWorkflowWaitForEventAudienceEvent",
-]
+__all__ = ["GoalCondition", "Event", "EventWorkflowWaitForEventIntegrationSourceEvent"]
 
 
 class EventWorkflowWaitForEventIntegrationSourceEvent(BaseModel):
@@ -34,22 +30,7 @@ class EventWorkflowWaitForEventIntegrationSourceEvent(BaseModel):
     """
 
 
-class EventWorkflowWaitForEventAudienceEvent(BaseModel):
-    """
-    An audience membership event to wait for when a recipient enters or exits an audience.
-    """
-
-    audience_key: str
-    """The key of the audience to wait for membership changes."""
-
-    event_key: Literal["enter", "exit"]
-    """The audience membership transition to wait for."""
-
-    event_type: Literal["audience"]
-    """The type of event to wait for."""
-
-
-Event: TypeAlias = Union[EventWorkflowWaitForEventIntegrationSourceEvent, EventWorkflowWaitForEventAudienceEvent]
+Event: TypeAlias = Union[EventWorkflowWaitForEventIntegrationSourceEvent, WorkflowWaitForEventAudienceEvent]
 
 
 class GoalCondition(BaseModel):

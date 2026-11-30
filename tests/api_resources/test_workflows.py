@@ -12,10 +12,13 @@ from tests.utils import assert_matches_type
 from knock_mapi.types import (
     Workflow,
     WorkflowRunResponse,
+    WorkflowDeleteResponse,
     WorkflowUpsertResponse,
+    WorkflowDiscardResponse,
     WorkflowActivateResponse,
     WorkflowRetrieveResponse,
     WorkflowValidateResponse,
+    WorkflowUnarchiveResponse,
 )
 from knock_mapi.pagination import SyncEntriesCursor, AsyncEntriesCursor
 
@@ -123,6 +126,57 @@ class TestWorkflows:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
+    def test_method_delete(self, client: KnockMgmt) -> None:
+        workflow = client.workflows.delete(
+            workflow_key="workflow_key",
+        )
+        assert_matches_type(WorkflowDeleteResponse, workflow, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_delete_with_all_params(self, client: KnockMgmt) -> None:
+        workflow = client.workflows.delete(
+            workflow_key="workflow_key",
+            environment="development",
+        )
+        assert_matches_type(WorkflowDeleteResponse, workflow, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_delete(self, client: KnockMgmt) -> None:
+        response = client.workflows.with_raw_response.delete(
+            workflow_key="workflow_key",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        workflow = response.parse()
+        assert_matches_type(WorkflowDeleteResponse, workflow, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_delete(self, client: KnockMgmt) -> None:
+        with client.workflows.with_streaming_response.delete(
+            workflow_key="workflow_key",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            workflow = response.parse()
+            assert_matches_type(WorkflowDeleteResponse, workflow, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_delete(self, client: KnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `workflow_key` but received ''"):
+            client.workflows.with_raw_response.delete(
+                workflow_key="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
     def test_method_activate(self, client: KnockMgmt) -> None:
         workflow = client.workflows.activate(
             workflow_key="workflow_key",
@@ -176,6 +230,58 @@ class TestWorkflows:
             client.workflows.with_raw_response.activate(
                 workflow_key="",
                 status=True,
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_discard(self, client: KnockMgmt) -> None:
+        workflow = client.workflows.discard(
+            workflow_key="workflow_key",
+        )
+        assert_matches_type(WorkflowDiscardResponse, workflow, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_discard_with_all_params(self, client: KnockMgmt) -> None:
+        workflow = client.workflows.discard(
+            workflow_key="workflow_key",
+            branch="feature-branch",
+            environment="development",
+        )
+        assert_matches_type(WorkflowDiscardResponse, workflow, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_discard(self, client: KnockMgmt) -> None:
+        response = client.workflows.with_raw_response.discard(
+            workflow_key="workflow_key",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        workflow = response.parse()
+        assert_matches_type(WorkflowDiscardResponse, workflow, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_discard(self, client: KnockMgmt) -> None:
+        with client.workflows.with_streaming_response.discard(
+            workflow_key="workflow_key",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            workflow = response.parse()
+            assert_matches_type(WorkflowDiscardResponse, workflow, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_discard(self, client: KnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `workflow_key` but received ''"):
+            client.workflows.with_raw_response.discard(
+                workflow_key="",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
@@ -244,6 +350,57 @@ class TestWorkflows:
             client.workflows.with_raw_response.run(
                 workflow_key="",
                 recipients=[{"id": "user_1"}],
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_unarchive(self, client: KnockMgmt) -> None:
+        workflow = client.workflows.unarchive(
+            workflow_key="workflow_key",
+        )
+        assert_matches_type(WorkflowUnarchiveResponse, workflow, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_unarchive_with_all_params(self, client: KnockMgmt) -> None:
+        workflow = client.workflows.unarchive(
+            workflow_key="workflow_key",
+            environment="development",
+        )
+        assert_matches_type(WorkflowUnarchiveResponse, workflow, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_unarchive(self, client: KnockMgmt) -> None:
+        response = client.workflows.with_raw_response.unarchive(
+            workflow_key="workflow_key",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        workflow = response.parse()
+        assert_matches_type(WorkflowUnarchiveResponse, workflow, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_unarchive(self, client: KnockMgmt) -> None:
+        with client.workflows.with_streaming_response.unarchive(
+            workflow_key="workflow_key",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            workflow = response.parse()
+            assert_matches_type(WorkflowUnarchiveResponse, workflow, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_unarchive(self, client: KnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `workflow_key` but received ''"):
+            client.workflows.with_raw_response.unarchive(
+                workflow_key="",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
@@ -321,6 +478,41 @@ class TestWorkflows:
                     ]
                 },
                 "description": "description",
+                "exit_criteria": [
+                    {
+                        "event": {"event_type": "goal_completed"},
+                        "match_conditions": [
+                            {
+                                "all": [
+                                    {
+                                        "operator": "equal_to",
+                                        "variable": "recipient.property",
+                                        "argument": "some_property",
+                                    }
+                                ]
+                            }
+                        ],
+                    },
+                    {
+                        "event": {
+                            "event_key": "payment.failed",
+                            "event_type": "integration_source",
+                            "integration_source_key": "shopify",
+                            "recipient_path": "body.userId",
+                        },
+                        "match_conditions": [
+                            {
+                                "all": [
+                                    {
+                                        "operator": "equal_to",
+                                        "variable": "recipient.property",
+                                        "argument": "some_property",
+                                    }
+                                ]
+                            }
+                        ],
+                    },
+                ],
                 "settings": {
                     "is_commercial": False,
                     "override_preferences": False,
@@ -485,6 +677,41 @@ class TestWorkflows:
                     ]
                 },
                 "description": "description",
+                "exit_criteria": [
+                    {
+                        "event": {"event_type": "goal_completed"},
+                        "match_conditions": [
+                            {
+                                "all": [
+                                    {
+                                        "operator": "equal_to",
+                                        "variable": "recipient.property",
+                                        "argument": "some_property",
+                                    }
+                                ]
+                            }
+                        ],
+                    },
+                    {
+                        "event": {
+                            "event_key": "payment.failed",
+                            "event_type": "integration_source",
+                            "integration_source_key": "shopify",
+                            "recipient_path": "body.userId",
+                        },
+                        "match_conditions": [
+                            {
+                                "all": [
+                                    {
+                                        "operator": "equal_to",
+                                        "variable": "recipient.property",
+                                        "argument": "some_property",
+                                    }
+                                ]
+                            }
+                        ],
+                    },
+                ],
                 "settings": {
                     "is_commercial": False,
                     "override_preferences": False,
@@ -673,6 +900,57 @@ class TestAsyncWorkflows:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
+    async def test_method_delete(self, async_client: AsyncKnockMgmt) -> None:
+        workflow = await async_client.workflows.delete(
+            workflow_key="workflow_key",
+        )
+        assert_matches_type(WorkflowDeleteResponse, workflow, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_delete_with_all_params(self, async_client: AsyncKnockMgmt) -> None:
+        workflow = await async_client.workflows.delete(
+            workflow_key="workflow_key",
+            environment="development",
+        )
+        assert_matches_type(WorkflowDeleteResponse, workflow, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_delete(self, async_client: AsyncKnockMgmt) -> None:
+        response = await async_client.workflows.with_raw_response.delete(
+            workflow_key="workflow_key",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        workflow = await response.parse()
+        assert_matches_type(WorkflowDeleteResponse, workflow, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_delete(self, async_client: AsyncKnockMgmt) -> None:
+        async with async_client.workflows.with_streaming_response.delete(
+            workflow_key="workflow_key",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            workflow = await response.parse()
+            assert_matches_type(WorkflowDeleteResponse, workflow, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_delete(self, async_client: AsyncKnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `workflow_key` but received ''"):
+            await async_client.workflows.with_raw_response.delete(
+                workflow_key="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
     async def test_method_activate(self, async_client: AsyncKnockMgmt) -> None:
         workflow = await async_client.workflows.activate(
             workflow_key="workflow_key",
@@ -726,6 +1004,58 @@ class TestAsyncWorkflows:
             await async_client.workflows.with_raw_response.activate(
                 workflow_key="",
                 status=True,
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_discard(self, async_client: AsyncKnockMgmt) -> None:
+        workflow = await async_client.workflows.discard(
+            workflow_key="workflow_key",
+        )
+        assert_matches_type(WorkflowDiscardResponse, workflow, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_discard_with_all_params(self, async_client: AsyncKnockMgmt) -> None:
+        workflow = await async_client.workflows.discard(
+            workflow_key="workflow_key",
+            branch="feature-branch",
+            environment="development",
+        )
+        assert_matches_type(WorkflowDiscardResponse, workflow, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_discard(self, async_client: AsyncKnockMgmt) -> None:
+        response = await async_client.workflows.with_raw_response.discard(
+            workflow_key="workflow_key",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        workflow = await response.parse()
+        assert_matches_type(WorkflowDiscardResponse, workflow, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_discard(self, async_client: AsyncKnockMgmt) -> None:
+        async with async_client.workflows.with_streaming_response.discard(
+            workflow_key="workflow_key",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            workflow = await response.parse()
+            assert_matches_type(WorkflowDiscardResponse, workflow, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_discard(self, async_client: AsyncKnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `workflow_key` but received ''"):
+            await async_client.workflows.with_raw_response.discard(
+                workflow_key="",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
@@ -794,6 +1124,57 @@ class TestAsyncWorkflows:
             await async_client.workflows.with_raw_response.run(
                 workflow_key="",
                 recipients=[{"id": "user_1"}],
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_unarchive(self, async_client: AsyncKnockMgmt) -> None:
+        workflow = await async_client.workflows.unarchive(
+            workflow_key="workflow_key",
+        )
+        assert_matches_type(WorkflowUnarchiveResponse, workflow, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_unarchive_with_all_params(self, async_client: AsyncKnockMgmt) -> None:
+        workflow = await async_client.workflows.unarchive(
+            workflow_key="workflow_key",
+            environment="development",
+        )
+        assert_matches_type(WorkflowUnarchiveResponse, workflow, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_unarchive(self, async_client: AsyncKnockMgmt) -> None:
+        response = await async_client.workflows.with_raw_response.unarchive(
+            workflow_key="workflow_key",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        workflow = await response.parse()
+        assert_matches_type(WorkflowUnarchiveResponse, workflow, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_unarchive(self, async_client: AsyncKnockMgmt) -> None:
+        async with async_client.workflows.with_streaming_response.unarchive(
+            workflow_key="workflow_key",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            workflow = await response.parse()
+            assert_matches_type(WorkflowUnarchiveResponse, workflow, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_unarchive(self, async_client: AsyncKnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `workflow_key` but received ''"):
+            await async_client.workflows.with_raw_response.unarchive(
+                workflow_key="",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
@@ -871,6 +1252,41 @@ class TestAsyncWorkflows:
                     ]
                 },
                 "description": "description",
+                "exit_criteria": [
+                    {
+                        "event": {"event_type": "goal_completed"},
+                        "match_conditions": [
+                            {
+                                "all": [
+                                    {
+                                        "operator": "equal_to",
+                                        "variable": "recipient.property",
+                                        "argument": "some_property",
+                                    }
+                                ]
+                            }
+                        ],
+                    },
+                    {
+                        "event": {
+                            "event_key": "payment.failed",
+                            "event_type": "integration_source",
+                            "integration_source_key": "shopify",
+                            "recipient_path": "body.userId",
+                        },
+                        "match_conditions": [
+                            {
+                                "all": [
+                                    {
+                                        "operator": "equal_to",
+                                        "variable": "recipient.property",
+                                        "argument": "some_property",
+                                    }
+                                ]
+                            }
+                        ],
+                    },
+                ],
                 "settings": {
                     "is_commercial": False,
                     "override_preferences": False,
@@ -1035,6 +1451,41 @@ class TestAsyncWorkflows:
                     ]
                 },
                 "description": "description",
+                "exit_criteria": [
+                    {
+                        "event": {"event_type": "goal_completed"},
+                        "match_conditions": [
+                            {
+                                "all": [
+                                    {
+                                        "operator": "equal_to",
+                                        "variable": "recipient.property",
+                                        "argument": "some_property",
+                                    }
+                                ]
+                            }
+                        ],
+                    },
+                    {
+                        "event": {
+                            "event_key": "payment.failed",
+                            "event_type": "integration_source",
+                            "integration_source_key": "shopify",
+                            "recipient_path": "body.userId",
+                        },
+                        "match_conditions": [
+                            {
+                                "all": [
+                                    {
+                                        "operator": "equal_to",
+                                        "variable": "recipient.property",
+                                        "argument": "some_property",
+                                    }
+                                ]
+                            }
+                        ],
+                    },
+                ],
                 "settings": {
                     "is_commercial": False,
                     "override_preferences": False,
