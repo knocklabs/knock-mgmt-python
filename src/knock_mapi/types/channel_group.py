@@ -29,9 +29,10 @@ class ChannelGroup(BaseModel):
     """The human-readable name of the channel group."""
 
     operator: Literal["any", "all"]
-    """
-    Determines how the channel rules are applied ('any' means any rule can match,
-    'all' means all rules must match).
+    """How many matching rules send.
+
+    `any` sends through the first matching rule's channel only. `all` sends through
+    every matching rule's channel.
     """
 
     source: Literal["system", "user"]

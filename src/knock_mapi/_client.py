@@ -65,6 +65,7 @@ if TYPE_CHECKING:
         message_types,
         channel_groups,
         warehouse_syncs,
+        channel_providers,
         headless_accounts,
         preference_center,
         reusable_requests,
@@ -97,6 +98,7 @@ if TYPE_CHECKING:
     from .resources.message_types import MessageTypesResource, AsyncMessageTypesResource
     from .resources.channel_groups import ChannelGroupsResource, AsyncChannelGroupsResource
     from .resources.warehouse_syncs import WarehouseSyncsResource, AsyncWarehouseSyncsResource
+    from .resources.channel_providers import ChannelProvidersResource, AsyncChannelProvidersResource
     from .resources.headless_accounts import HeadlessAccountsResource, AsyncHeadlessAccountsResource
     from .resources.preference_center import PreferenceCenterResource, AsyncPreferenceCenterResource
     from .resources.reusable_requests import ReusableRequestsResource, AsyncReusableRequestsResource
@@ -417,6 +419,12 @@ class KnockMgmt(SyncAPIClient):
         from .resources.feedback import FeedbackResource
 
         return FeedbackResource(self)
+
+    @cached_property
+    def channel_providers(self) -> ChannelProvidersResource:
+        from .resources.channel_providers import ChannelProvidersResource
+
+        return ChannelProvidersResource(self)
 
     @cached_property
     def with_raw_response(self) -> KnockMgmtWithRawResponse:
@@ -834,6 +842,12 @@ class AsyncKnockMgmt(AsyncAPIClient):
         return AsyncFeedbackResource(self)
 
     @cached_property
+    def channel_providers(self) -> AsyncChannelProvidersResource:
+        from .resources.channel_providers import AsyncChannelProvidersResource
+
+        return AsyncChannelProvidersResource(self)
+
+    @cached_property
     def with_raw_response(self) -> AsyncKnockMgmtWithRawResponse:
         return AsyncKnockMgmtWithRawResponse(self)
 
@@ -1190,6 +1204,12 @@ class KnockMgmtWithRawResponse:
 
         return FeedbackResourceWithRawResponse(self._client.feedback)
 
+    @cached_property
+    def channel_providers(self) -> channel_providers.ChannelProvidersResourceWithRawResponse:
+        from .resources.channel_providers import ChannelProvidersResourceWithRawResponse
+
+        return ChannelProvidersResourceWithRawResponse(self._client.channel_providers)
+
 
 class AsyncKnockMgmtWithRawResponse:
     _client: AsyncKnockMgmt
@@ -1434,6 +1454,12 @@ class AsyncKnockMgmtWithRawResponse:
         from .resources.feedback import AsyncFeedbackResourceWithRawResponse
 
         return AsyncFeedbackResourceWithRawResponse(self._client.feedback)
+
+    @cached_property
+    def channel_providers(self) -> channel_providers.AsyncChannelProvidersResourceWithRawResponse:
+        from .resources.channel_providers import AsyncChannelProvidersResourceWithRawResponse
+
+        return AsyncChannelProvidersResourceWithRawResponse(self._client.channel_providers)
 
 
 class KnockMgmtWithStreamedResponse:
@@ -1680,6 +1706,12 @@ class KnockMgmtWithStreamedResponse:
 
         return FeedbackResourceWithStreamingResponse(self._client.feedback)
 
+    @cached_property
+    def channel_providers(self) -> channel_providers.ChannelProvidersResourceWithStreamingResponse:
+        from .resources.channel_providers import ChannelProvidersResourceWithStreamingResponse
+
+        return ChannelProvidersResourceWithStreamingResponse(self._client.channel_providers)
+
 
 class AsyncKnockMgmtWithStreamedResponse:
     _client: AsyncKnockMgmt
@@ -1924,6 +1956,12 @@ class AsyncKnockMgmtWithStreamedResponse:
         from .resources.feedback import AsyncFeedbackResourceWithStreamingResponse
 
         return AsyncFeedbackResourceWithStreamingResponse(self._client.feedback)
+
+    @cached_property
+    def channel_providers(self) -> channel_providers.AsyncChannelProvidersResourceWithStreamingResponse:
+        from .resources.channel_providers import AsyncChannelProvidersResourceWithStreamingResponse
+
+        return AsyncChannelProvidersResourceWithStreamingResponse(self._client.channel_providers)
 
 
 Client = KnockMgmt

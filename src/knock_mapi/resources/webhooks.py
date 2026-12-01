@@ -56,7 +56,6 @@ class WebhooksResource(SyncAPIResource):
         self,
         *,
         webhook: WebhookRequestParam,
-        branch: str | Omit = omit,
         environment: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -72,10 +71,6 @@ class WebhooksResource(SyncAPIResource):
 
         Args:
           webhook: The request body for creating or updating an outbound webhook.
-
-          branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -95,13 +90,7 @@ class WebhooksResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
-                query=maybe_transform(
-                    {
-                        "branch": branch,
-                        "environment": environment,
-                    },
-                    webhook_create_params.WebhookCreateParams,
-                ),
+                query=maybe_transform({"environment": environment}, webhook_create_params.WebhookCreateParams),
             ),
             cast_to=WebhookCreateResponse,
         )
@@ -110,7 +99,6 @@ class WebhooksResource(SyncAPIResource):
         self,
         id: str,
         *,
-        branch: str | Omit = omit,
         environment: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -123,10 +111,6 @@ class WebhooksResource(SyncAPIResource):
         Retrieves a single outbound webhook by its ID.
 
         Args:
-          branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
-
           environment: The environment slug. When omitted, the account's default environment is used.
 
           extra_headers: Send extra headers
@@ -146,13 +130,7 @@ class WebhooksResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
-                query=maybe_transform(
-                    {
-                        "branch": branch,
-                        "environment": environment,
-                    },
-                    webhook_retrieve_params.WebhookRetrieveParams,
-                ),
+                query=maybe_transform({"environment": environment}, webhook_retrieve_params.WebhookRetrieveParams),
             ),
             cast_to=Webhook,
         )
@@ -162,7 +140,6 @@ class WebhooksResource(SyncAPIResource):
         id: str,
         *,
         webhook: WebhookRequestParam,
-        branch: str | Omit = omit,
         environment: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -176,10 +153,6 @@ class WebhooksResource(SyncAPIResource):
 
         Args:
           webhook: The request body for creating or updating an outbound webhook.
-
-          branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -201,13 +174,7 @@ class WebhooksResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
-                query=maybe_transform(
-                    {
-                        "branch": branch,
-                        "environment": environment,
-                    },
-                    webhook_update_params.WebhookUpdateParams,
-                ),
+                query=maybe_transform({"environment": environment}, webhook_update_params.WebhookUpdateParams),
             ),
             cast_to=WebhookUpdateResponse,
         )
@@ -218,7 +185,6 @@ class WebhooksResource(SyncAPIResource):
         active: bool | Omit = omit,
         after: str | Omit = omit,
         before: str | Omit = omit,
-        branch: str | Omit = omit,
         environment: str | Omit = omit,
         event_type: str | Omit = omit,
         limit: int | Omit = omit,
@@ -238,10 +204,6 @@ class WebhooksResource(SyncAPIResource):
           after: The cursor to fetch entries after.
 
           before: The cursor to fetch entries before.
-
-          branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -270,7 +232,6 @@ class WebhooksResource(SyncAPIResource):
                         "active": active,
                         "after": after,
                         "before": before,
-                        "branch": branch,
                         "environment": environment,
                         "event_type": event_type,
                         "limit": limit,
@@ -285,7 +246,6 @@ class WebhooksResource(SyncAPIResource):
         self,
         id: str,
         *,
-        branch: str | Omit = omit,
         environment: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -297,13 +257,9 @@ class WebhooksResource(SyncAPIResource):
         """Archives an outbound webhook.
 
         Args:
-          branch: The slug of a branch to use.
+          environment: The environment slug.
 
-        When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
-
-          environment: The environment slug. When omitted, the account's default environment is used.
+        When omitted, the account's default environment is used.
 
           extra_headers: Send extra headers
 
@@ -322,13 +278,7 @@ class WebhooksResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
-                query=maybe_transform(
-                    {
-                        "branch": branch,
-                        "environment": environment,
-                    },
-                    webhook_delete_params.WebhookDeleteParams,
-                ),
+                query=maybe_transform({"environment": environment}, webhook_delete_params.WebhookDeleteParams),
             ),
             cast_to=WebhookDeleteResponse,
         )
@@ -358,7 +308,6 @@ class AsyncWebhooksResource(AsyncAPIResource):
         self,
         *,
         webhook: WebhookRequestParam,
-        branch: str | Omit = omit,
         environment: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -374,10 +323,6 @@ class AsyncWebhooksResource(AsyncAPIResource):
 
         Args:
           webhook: The request body for creating or updating an outbound webhook.
-
-          branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -398,11 +343,7 @@ class AsyncWebhooksResource(AsyncAPIResource):
                 extra_body=extra_body,
                 timeout=timeout,
                 query=await async_maybe_transform(
-                    {
-                        "branch": branch,
-                        "environment": environment,
-                    },
-                    webhook_create_params.WebhookCreateParams,
+                    {"environment": environment}, webhook_create_params.WebhookCreateParams
                 ),
             ),
             cast_to=WebhookCreateResponse,
@@ -412,7 +353,6 @@ class AsyncWebhooksResource(AsyncAPIResource):
         self,
         id: str,
         *,
-        branch: str | Omit = omit,
         environment: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -425,10 +365,6 @@ class AsyncWebhooksResource(AsyncAPIResource):
         Retrieves a single outbound webhook by its ID.
 
         Args:
-          branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
-
           environment: The environment slug. When omitted, the account's default environment is used.
 
           extra_headers: Send extra headers
@@ -449,11 +385,7 @@ class AsyncWebhooksResource(AsyncAPIResource):
                 extra_body=extra_body,
                 timeout=timeout,
                 query=await async_maybe_transform(
-                    {
-                        "branch": branch,
-                        "environment": environment,
-                    },
-                    webhook_retrieve_params.WebhookRetrieveParams,
+                    {"environment": environment}, webhook_retrieve_params.WebhookRetrieveParams
                 ),
             ),
             cast_to=Webhook,
@@ -464,7 +396,6 @@ class AsyncWebhooksResource(AsyncAPIResource):
         id: str,
         *,
         webhook: WebhookRequestParam,
-        branch: str | Omit = omit,
         environment: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -478,10 +409,6 @@ class AsyncWebhooksResource(AsyncAPIResource):
 
         Args:
           webhook: The request body for creating or updating an outbound webhook.
-
-          branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -504,11 +431,7 @@ class AsyncWebhooksResource(AsyncAPIResource):
                 extra_body=extra_body,
                 timeout=timeout,
                 query=await async_maybe_transform(
-                    {
-                        "branch": branch,
-                        "environment": environment,
-                    },
-                    webhook_update_params.WebhookUpdateParams,
+                    {"environment": environment}, webhook_update_params.WebhookUpdateParams
                 ),
             ),
             cast_to=WebhookUpdateResponse,
@@ -520,7 +443,6 @@ class AsyncWebhooksResource(AsyncAPIResource):
         active: bool | Omit = omit,
         after: str | Omit = omit,
         before: str | Omit = omit,
-        branch: str | Omit = omit,
         environment: str | Omit = omit,
         event_type: str | Omit = omit,
         limit: int | Omit = omit,
@@ -540,10 +462,6 @@ class AsyncWebhooksResource(AsyncAPIResource):
           after: The cursor to fetch entries after.
 
           before: The cursor to fetch entries before.
-
-          branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -572,7 +490,6 @@ class AsyncWebhooksResource(AsyncAPIResource):
                         "active": active,
                         "after": after,
                         "before": before,
-                        "branch": branch,
                         "environment": environment,
                         "event_type": event_type,
                         "limit": limit,
@@ -587,7 +504,6 @@ class AsyncWebhooksResource(AsyncAPIResource):
         self,
         id: str,
         *,
-        branch: str | Omit = omit,
         environment: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -599,13 +515,9 @@ class AsyncWebhooksResource(AsyncAPIResource):
         """Archives an outbound webhook.
 
         Args:
-          branch: The slug of a branch to use.
+          environment: The environment slug.
 
-        When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
-
-          environment: The environment slug. When omitted, the account's default environment is used.
+        When omitted, the account's default environment is used.
 
           extra_headers: Send extra headers
 
@@ -625,11 +537,7 @@ class AsyncWebhooksResource(AsyncAPIResource):
                 extra_body=extra_body,
                 timeout=timeout,
                 query=await async_maybe_transform(
-                    {
-                        "branch": branch,
-                        "environment": environment,
-                    },
-                    webhook_delete_params.WebhookDeleteParams,
+                    {"environment": environment}, webhook_delete_params.WebhookDeleteParams
                 ),
             ),
             cast_to=WebhookDeleteResponse,

@@ -762,3 +762,16 @@ from knock_mapi.types import FeedbackCreateResponse
 Methods:
 
 - <code title="post /v1/feedback">client.feedback.<a href="./src/knock_mapi/resources/feedback.py">create</a>(\*\*<a href="src/knock_mapi/types/feedback_create_params.py">params</a>) -> <a href="./src/knock_mapi/types/feedback_create_response.py">FeedbackCreateResponse</a></code>
+
+# ChannelProviders
+
+Types:
+
+```python
+from knock_mapi.types import ChannelProvider, ChannelProviderListResponse
+```
+
+Methods:
+
+- <code title="get /v1/channel_providers/{provider_id}">client.channel_providers.<a href="./src/knock_mapi/resources/channel_providers.py">retrieve</a>(provider_id) -> <a href="./src/knock_mapi/types/channel_provider.py">ChannelProvider</a></code>
+- <code title="get /v1/channel_providers">client.channel_providers.<a href="./src/knock_mapi/resources/channel_providers.py">list</a>() -> <a href="./src/knock_mapi/types/channel_provider_list_response.py">ChannelProviderListResponse</a></code>

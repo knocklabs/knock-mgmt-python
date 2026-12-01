@@ -232,6 +232,14 @@ from .warehouse_syncs import (
     WarehouseSyncsResourceWithStreamingResponse,
     AsyncWarehouseSyncsResourceWithStreamingResponse,
 )
+from .channel_providers import (
+    ChannelProvidersResource,
+    AsyncChannelProvidersResource,
+    ChannelProvidersResourceWithRawResponse,
+    AsyncChannelProvidersResourceWithRawResponse,
+    ChannelProvidersResourceWithStreamingResponse,
+    AsyncChannelProvidersResourceWithStreamingResponse,
+)
 from .headless_accounts import (
     HeadlessAccountsResource,
     AsyncHeadlessAccountsResource,
@@ -464,4 +472,10 @@ __all__ = [
     "AsyncFeedbackResourceWithRawResponse",
     "FeedbackResourceWithStreamingResponse",
     "AsyncFeedbackResourceWithStreamingResponse",
+    "ChannelProvidersResource",
+    "AsyncChannelProvidersResource",
+    "ChannelProvidersResourceWithRawResponse",
+    "AsyncChannelProvidersResourceWithRawResponse",
+    "ChannelProvidersResourceWithStreamingResponse",
+    "AsyncChannelProvidersResourceWithStreamingResponse",
 ]

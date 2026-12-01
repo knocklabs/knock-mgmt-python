@@ -44,7 +44,6 @@ class TestWebhooks:
                 "active": True,
                 "description": "My webhook endpoint",
             },
-            branch="feature-branch",
             environment="development",
         )
         assert_matches_type(WebhookCreateResponse, webhook, path=["response"])
@@ -94,7 +93,6 @@ class TestWebhooks:
     def test_method_retrieve_with_all_params(self, client: KnockMgmt) -> None:
         webhook = client.webhooks.retrieve(
             id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            branch="feature-branch",
             environment="development",
         )
         assert_matches_type(Webhook, webhook, path=["response"])
@@ -156,7 +154,6 @@ class TestWebhooks:
                 "active": True,
                 "description": "My webhook endpoint",
             },
-            branch="feature-branch",
             environment="development",
         )
         assert_matches_type(WebhookUpdateResponse, webhook, path=["response"])
@@ -220,7 +217,6 @@ class TestWebhooks:
             active=True,
             after="after",
             before="before",
-            branch="feature-branch",
             environment="development",
             event_type="event_type",
             limit=0,
@@ -262,7 +258,6 @@ class TestWebhooks:
     def test_method_delete_with_all_params(self, client: KnockMgmt) -> None:
         webhook = client.webhooks.delete(
             id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            branch="feature-branch",
             environment="development",
         )
         assert_matches_type(WebhookDeleteResponse, webhook, path=["response"])
@@ -328,7 +323,6 @@ class TestAsyncWebhooks:
                 "active": True,
                 "description": "My webhook endpoint",
             },
-            branch="feature-branch",
             environment="development",
         )
         assert_matches_type(WebhookCreateResponse, webhook, path=["response"])
@@ -378,7 +372,6 @@ class TestAsyncWebhooks:
     async def test_method_retrieve_with_all_params(self, async_client: AsyncKnockMgmt) -> None:
         webhook = await async_client.webhooks.retrieve(
             id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            branch="feature-branch",
             environment="development",
         )
         assert_matches_type(Webhook, webhook, path=["response"])
@@ -440,7 +433,6 @@ class TestAsyncWebhooks:
                 "active": True,
                 "description": "My webhook endpoint",
             },
-            branch="feature-branch",
             environment="development",
         )
         assert_matches_type(WebhookUpdateResponse, webhook, path=["response"])
@@ -504,7 +496,6 @@ class TestAsyncWebhooks:
             active=True,
             after="after",
             before="before",
-            branch="feature-branch",
             environment="development",
             event_type="event_type",
             limit=0,
@@ -546,7 +537,6 @@ class TestAsyncWebhooks:
     async def test_method_delete_with_all_params(self, async_client: AsyncKnockMgmt) -> None:
         webhook = await async_client.webhooks.delete(
             id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            branch="feature-branch",
             environment="development",
         )
         assert_matches_type(WebhookDeleteResponse, webhook, path=["response"])

@@ -81,6 +81,7 @@ from .billing_summary import BillingSummary as BillingSummary
 from .condition_group import ConditionGroup as ConditionGroup
 from .condition_param import ConditionParam as ConditionParam
 from .static_audience import StaticAudience as StaticAudience
+from .channel_provider import ChannelProvider as ChannelProvider
 from .dynamic_audience import DynamicAudience as DynamicAudience
 from .goal_list_params import GoalListParams as GoalListParams
 from .guide_step_param import GuideStepParam as GuideStepParam
@@ -350,6 +351,7 @@ from .headless_account_claim_params import HeadlessAccountClaimParams as Headles
 from .translation_retrieve_response import TranslationRetrieveResponse as TranslationRetrieveResponse
 from .translation_validate_response import TranslationValidateResponse as TranslationValidateResponse
 from .workflow_trigger_events_param import WorkflowTriggerEventsParam as WorkflowTriggerEventsParam
+from .channel_provider_list_response import ChannelProviderListResponse as ChannelProviderListResponse
 from .data_source_list_events_params import DataSourceListEventsParams as DataSourceListEventsParams
 from .email_layout_validate_response import EmailLayoutValidateResponse as EmailLayoutValidateResponse
 from .headless_account_create_params import HeadlessAccountCreateParams as HeadlessAccountCreateParams

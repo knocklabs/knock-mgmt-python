@@ -13,13 +13,5 @@ class WebhookUpdateParams(TypedDict, total=False):
     webhook: Required[WebhookRequestParam]
     """The request body for creating or updating an outbound webhook."""
 
-    branch: str
-    """The slug of a branch to use.
-
-    When `environment` is omitted, the branch is resolved from Development after the
-    account default is injected. When `environment` is supplied, it must be
-    `"development"`.
-    """
-
     environment: str
     """The environment slug. When omitted, the account's default environment is used."""
