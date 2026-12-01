@@ -25,7 +25,7 @@ class StaticAudienceRequest(TypedDict, total=False):
 
 class DynamicAudienceRequestSegment(TypedDict, total=False):
     conditions: Required[Iterable[AudienceConditionParam]]
-    """A list of conditions within this segment, joined by AND."""
+    """A list of conditions within this segment, joined by AND. At most 10 conditions."""
 
 
 class DynamicAudienceRequest(TypedDict, total=False):
@@ -44,7 +44,7 @@ class DynamicAudienceRequest(TypedDict, total=False):
     """A list of segments that define the dynamic audience membership criteria.
 
     Each segment contains one or more conditions joined by AND. Multiple segments
-    are joined by OR.
+    are joined by OR. At most 10 segments.
     """
 
 

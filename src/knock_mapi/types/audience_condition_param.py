@@ -38,7 +38,11 @@ class AudienceConditionParam(TypedDict, total=False):
             "is_not_audience_member",
         ]
     ]
-    """The operator to use when evaluating the condition."""
+    """The operator to use when evaluating the condition.
+
+    `is_audience_member` and `is_not_audience_member` can't be used when creating or
+    updating an audience.
+    """
 
     property: Required[str]
     """The property to be evaluated.
@@ -51,4 +55,6 @@ class AudienceConditionParam(TypedDict, total=False):
     """The argument to compare against.
 
     Can be a static value (string, number, boolean) or a dynamic path expression.
+    For `is_timestamp_between`, a JSON object with ISO 8601 `start` and `end`
+    datetimes, where `start` is before `end`.
     """
