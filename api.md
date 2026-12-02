@@ -700,7 +700,9 @@ from knock_mapi.types import (
     WarehouseSyncRequest,
     WarehouseSyncSource,
     WarehouseSyncTarget,
+    WarehouseSyncDeleteResponse,
     WarehouseSyncListRunsResponse,
+    WarehouseSyncRetryDeliveryResponse,
     WarehouseSyncRunResponse,
     WarehouseSyncUpdateSettingsResponse,
     WarehouseSyncUpsertResponse,
@@ -712,7 +714,9 @@ Methods:
 
 - <code title="get /v1/warehouse_syncs/{warehouse_sync_key}">client.warehouse_syncs.<a href="./src/knock_mapi/resources/warehouse_syncs.py">retrieve</a>(warehouse_sync_key, \*\*<a href="src/knock_mapi/types/warehouse_sync_retrieve_params.py">params</a>) -> <a href="./src/knock_mapi/types/warehouse_sync.py">WarehouseSync</a></code>
 - <code title="get /v1/warehouse_syncs">client.warehouse_syncs.<a href="./src/knock_mapi/resources/warehouse_syncs.py">list</a>(\*\*<a href="src/knock_mapi/types/warehouse_sync_list_params.py">params</a>) -> <a href="./src/knock_mapi/types/warehouse_sync.py">SyncEntriesCursor[WarehouseSync]</a></code>
+- <code title="delete /v1/warehouse_syncs/{warehouse_sync_key}">client.warehouse_syncs.<a href="./src/knock_mapi/resources/warehouse_syncs.py">delete</a>(warehouse_sync_key, \*\*<a href="src/knock_mapi/types/warehouse_sync_delete_params.py">params</a>) -> <a href="./src/knock_mapi/types/warehouse_sync_delete_response.py">WarehouseSyncDeleteResponse</a></code>
 - <code title="get /v1/warehouse_syncs/{warehouse_sync_key}/runs">client.warehouse_syncs.<a href="./src/knock_mapi/resources/warehouse_syncs.py">list_runs</a>(warehouse_sync_key, \*\*<a href="src/knock_mapi/types/warehouse_sync_list_runs_params.py">params</a>) -> <a href="./src/knock_mapi/types/warehouse_sync_list_runs_response.py">WarehouseSyncListRunsResponse</a></code>
+- <code title="put /v1/warehouse_syncs/{warehouse_sync_key}/retry_delivery">client.warehouse_syncs.<a href="./src/knock_mapi/resources/warehouse_syncs.py">retry_delivery</a>(warehouse_sync_key, \*\*<a href="src/knock_mapi/types/warehouse_sync_retry_delivery_params.py">params</a>) -> <a href="./src/knock_mapi/types/warehouse_sync_retry_delivery_response.py">WarehouseSyncRetryDeliveryResponse</a></code>
 - <code title="put /v1/warehouse_syncs/{warehouse_sync_key}/run">client.warehouse_syncs.<a href="./src/knock_mapi/resources/warehouse_syncs.py">run</a>(warehouse_sync_key, \*\*<a href="src/knock_mapi/types/warehouse_sync_run_params.py">params</a>) -> <a href="./src/knock_mapi/types/warehouse_sync_run_response.py">WarehouseSyncRunResponse</a></code>
 - <code title="put /v1/warehouse_syncs/{warehouse_sync_key}/settings">client.warehouse_syncs.<a href="./src/knock_mapi/resources/warehouse_syncs.py">update_settings</a>(warehouse_sync_key, \*\*<a href="src/knock_mapi/types/warehouse_sync_update_settings_params.py">params</a>) -> <a href="./src/knock_mapi/types/warehouse_sync_update_settings_response.py">WarehouseSyncUpdateSettingsResponse</a></code>
 - <code title="put /v1/warehouse_syncs/{warehouse_sync_key}">client.warehouse_syncs.<a href="./src/knock_mapi/resources/warehouse_syncs.py">upsert</a>(warehouse_sync_key, \*\*<a href="src/knock_mapi/types/warehouse_sync_upsert_params.py">params</a>) -> <a href="./src/knock_mapi/types/warehouse_sync_upsert_response.py">WarehouseSyncUpsertResponse</a></code>
@@ -743,13 +747,21 @@ Methods:
 Types:
 
 ```python
-from knock_mapi.types import Warehouse
+from knock_mapi.types import (
+    Warehouse,
+    WarehouseUpdateResponse,
+    WarehouseDeleteResponse,
+    WarehouseTestResponse,
+)
 ```
 
 Methods:
 
 - <code title="get /v1/warehouses/{warehouse_key}">client.warehouses.<a href="./src/knock_mapi/resources/warehouses.py">retrieve</a>(warehouse_key, \*\*<a href="src/knock_mapi/types/warehouse_retrieve_params.py">params</a>) -> <a href="./src/knock_mapi/types/warehouse.py">Warehouse</a></code>
+- <code title="put /v1/warehouses/{warehouse_key}">client.warehouses.<a href="./src/knock_mapi/resources/warehouses.py">update</a>(warehouse_key, \*\*<a href="src/knock_mapi/types/warehouse_update_params.py">params</a>) -> <a href="./src/knock_mapi/types/warehouse_update_response.py">WarehouseUpdateResponse</a></code>
 - <code title="get /v1/warehouses">client.warehouses.<a href="./src/knock_mapi/resources/warehouses.py">list</a>(\*\*<a href="src/knock_mapi/types/warehouse_list_params.py">params</a>) -> <a href="./src/knock_mapi/types/warehouse.py">SyncEntriesCursor[Warehouse]</a></code>
+- <code title="delete /v1/warehouses/{warehouse_key}">client.warehouses.<a href="./src/knock_mapi/resources/warehouses.py">delete</a>(warehouse_key, \*\*<a href="src/knock_mapi/types/warehouse_delete_params.py">params</a>) -> <a href="./src/knock_mapi/types/warehouse_delete_response.py">WarehouseDeleteResponse</a></code>
+- <code title="put /v1/warehouses/{warehouse_key}/test">client.warehouses.<a href="./src/knock_mapi/resources/warehouses.py">test</a>(warehouse_key, \*\*<a href="src/knock_mapi/types/warehouse_test_params.py">params</a>) -> <a href="./src/knock_mapi/types/warehouse_test_response.py">WarehouseTestResponse</a></code>
 
 # Feedback
 
@@ -775,3 +787,23 @@ Methods:
 
 - <code title="get /v1/channel_providers/{provider_id}">client.channel_providers.<a href="./src/knock_mapi/resources/channel_providers.py">retrieve</a>(provider_id) -> <a href="./src/knock_mapi/types/channel_provider.py">ChannelProvider</a></code>
 - <code title="get /v1/channel_providers">client.channel_providers.<a href="./src/knock_mapi/resources/channel_providers.py">list</a>() -> <a href="./src/knock_mapi/types/channel_provider_list_response.py">ChannelProviderListResponse</a></code>
+
+# GuideGroups
+
+Types:
+
+```python
+from knock_mapi.types import (
+    GuideGroup,
+    GuideGroupDisplayInterval,
+    GuideGroupDisplaySequence,
+    GuideGroupUpdateResponse,
+    GuideGroupListResponse,
+)
+```
+
+Methods:
+
+- <code title="get /v1/guide_groups/{guide_group_key}">client.guide_groups.<a href="./src/knock_mapi/resources/guide_groups.py">retrieve</a>(guide_group_key, \*\*<a href="src/knock_mapi/types/guide_group_retrieve_params.py">params</a>) -> <a href="./src/knock_mapi/types/guide_group.py">GuideGroup</a></code>
+- <code title="put /v1/guide_groups/{guide_group_key}">client.guide_groups.<a href="./src/knock_mapi/resources/guide_groups.py">update</a>(guide_group_key, \*\*<a href="src/knock_mapi/types/guide_group_update_params.py">params</a>) -> <a href="./src/knock_mapi/types/guide_group_update_response.py">GuideGroupUpdateResponse</a></code>
+- <code title="get /v1/guide_groups">client.guide_groups.<a href="./src/knock_mapi/resources/guide_groups.py">list</a>(\*\*<a href="src/knock_mapi/types/guide_group_list_params.py">params</a>) -> <a href="./src/knock_mapi/types/guide_group_list_response.py">GuideGroupListResponse</a></code>

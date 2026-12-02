@@ -192,6 +192,14 @@ from .environments import (
     EnvironmentsResourceWithStreamingResponse,
     AsyncEnvironmentsResourceWithStreamingResponse,
 )
+from .guide_groups import (
+    GuideGroupsResource,
+    AsyncGuideGroupsResource,
+    GuideGroupsResourceWithRawResponse,
+    AsyncGuideGroupsResourceWithRawResponse,
+    GuideGroupsResourceWithStreamingResponse,
+    AsyncGuideGroupsResourceWithStreamingResponse,
+)
 from .translations import (
     TranslationsResource,
     AsyncTranslationsResource,
@@ -478,4 +486,10 @@ __all__ = [
     "AsyncChannelProvidersResourceWithRawResponse",
     "ChannelProvidersResourceWithStreamingResponse",
     "AsyncChannelProvidersResourceWithStreamingResponse",
+    "GuideGroupsResource",
+    "AsyncGuideGroupsResource",
+    "GuideGroupsResourceWithRawResponse",
+    "AsyncGuideGroupsResourceWithRawResponse",
+    "GuideGroupsResourceWithStreamingResponse",
+    "AsyncGuideGroupsResourceWithStreamingResponse",
 ]

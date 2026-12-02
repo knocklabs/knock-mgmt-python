@@ -27,7 +27,7 @@ class Warehouse(BaseModel):
     name: str
     """The name of the warehouse."""
 
-    type: Literal["redshift", "snowflake", "postgres", "bigquery"]
+    type: Literal["redshift", "snowflake", "postgres", "bigquery", "databricks"]
     """The type of data warehouse."""
 
     updated_at: datetime
@@ -44,7 +44,9 @@ class Warehouse(BaseModel):
 
     The fields depend on the warehouse type, such as `host`, `port`, `database`, and
     `username`, or `project_id`, `region`, and `service_account_email` for BigQuery.
-    Credentials such as passwords are never returned.
+    Secrets are never returned: a Postgres warehouse has `password_set` and a
+    Databricks warehouse has `client_secret_set` instead, true once Knock has the
+    secret for the saved connection.
     """
 
     last_tested_at: Optional[datetime] = None

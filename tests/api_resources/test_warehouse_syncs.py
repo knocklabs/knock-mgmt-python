@@ -12,9 +12,11 @@ from tests.utils import assert_matches_type
 from knock_mapi.types import (
     WarehouseSync,
     WarehouseSyncRunResponse,
+    WarehouseSyncDeleteResponse,
     WarehouseSyncUpsertResponse,
     WarehouseSyncListRunsResponse,
     WarehouseSyncValidateResponse,
+    WarehouseSyncRetryDeliveryResponse,
     WarehouseSyncUpdateSettingsResponse,
 )
 from knock_mapi.pagination import SyncEntriesCursor, AsyncEntriesCursor
@@ -119,6 +121,57 @@ class TestWarehouseSyncs:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
+    def test_method_delete(self, client: KnockMgmt) -> None:
+        warehouse_sync = client.warehouse_syncs.delete(
+            warehouse_sync_key="warehouse_sync_key",
+        )
+        assert_matches_type(WarehouseSyncDeleteResponse, warehouse_sync, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_delete_with_all_params(self, client: KnockMgmt) -> None:
+        warehouse_sync = client.warehouse_syncs.delete(
+            warehouse_sync_key="warehouse_sync_key",
+            environment="development",
+        )
+        assert_matches_type(WarehouseSyncDeleteResponse, warehouse_sync, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_delete(self, client: KnockMgmt) -> None:
+        response = client.warehouse_syncs.with_raw_response.delete(
+            warehouse_sync_key="warehouse_sync_key",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        warehouse_sync = response.parse()
+        assert_matches_type(WarehouseSyncDeleteResponse, warehouse_sync, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_delete(self, client: KnockMgmt) -> None:
+        with client.warehouse_syncs.with_streaming_response.delete(
+            warehouse_sync_key="warehouse_sync_key",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            warehouse_sync = response.parse()
+            assert_matches_type(WarehouseSyncDeleteResponse, warehouse_sync, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_delete(self, client: KnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `warehouse_sync_key` but received ''"):
+            client.warehouse_syncs.with_raw_response.delete(
+                warehouse_sync_key="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
     def test_method_list_runs(self, client: KnockMgmt) -> None:
         warehouse_sync = client.warehouse_syncs.list_runs(
             warehouse_sync_key="warehouse_sync_key",
@@ -165,6 +218,57 @@ class TestWarehouseSyncs:
     def test_path_params_list_runs(self, client: KnockMgmt) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `warehouse_sync_key` but received ''"):
             client.warehouse_syncs.with_raw_response.list_runs(
+                warehouse_sync_key="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_retry_delivery(self, client: KnockMgmt) -> None:
+        warehouse_sync = client.warehouse_syncs.retry_delivery(
+            warehouse_sync_key="warehouse_sync_key",
+        )
+        assert_matches_type(WarehouseSyncRetryDeliveryResponse, warehouse_sync, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_retry_delivery_with_all_params(self, client: KnockMgmt) -> None:
+        warehouse_sync = client.warehouse_syncs.retry_delivery(
+            warehouse_sync_key="warehouse_sync_key",
+            environment="development",
+        )
+        assert_matches_type(WarehouseSyncRetryDeliveryResponse, warehouse_sync, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_retry_delivery(self, client: KnockMgmt) -> None:
+        response = client.warehouse_syncs.with_raw_response.retry_delivery(
+            warehouse_sync_key="warehouse_sync_key",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        warehouse_sync = response.parse()
+        assert_matches_type(WarehouseSyncRetryDeliveryResponse, warehouse_sync, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_retry_delivery(self, client: KnockMgmt) -> None:
+        with client.warehouse_syncs.with_streaming_response.retry_delivery(
+            warehouse_sync_key="warehouse_sync_key",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            warehouse_sync = response.parse()
+            assert_matches_type(WarehouseSyncRetryDeliveryResponse, warehouse_sync, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_retry_delivery(self, client: KnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `warehouse_sync_key` but received ''"):
+            client.warehouse_syncs.with_raw_response.retry_delivery(
                 warehouse_sync_key="",
             )
 
@@ -552,6 +656,57 @@ class TestAsyncWarehouseSyncs:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
+    async def test_method_delete(self, async_client: AsyncKnockMgmt) -> None:
+        warehouse_sync = await async_client.warehouse_syncs.delete(
+            warehouse_sync_key="warehouse_sync_key",
+        )
+        assert_matches_type(WarehouseSyncDeleteResponse, warehouse_sync, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_delete_with_all_params(self, async_client: AsyncKnockMgmt) -> None:
+        warehouse_sync = await async_client.warehouse_syncs.delete(
+            warehouse_sync_key="warehouse_sync_key",
+            environment="development",
+        )
+        assert_matches_type(WarehouseSyncDeleteResponse, warehouse_sync, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_delete(self, async_client: AsyncKnockMgmt) -> None:
+        response = await async_client.warehouse_syncs.with_raw_response.delete(
+            warehouse_sync_key="warehouse_sync_key",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        warehouse_sync = await response.parse()
+        assert_matches_type(WarehouseSyncDeleteResponse, warehouse_sync, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_delete(self, async_client: AsyncKnockMgmt) -> None:
+        async with async_client.warehouse_syncs.with_streaming_response.delete(
+            warehouse_sync_key="warehouse_sync_key",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            warehouse_sync = await response.parse()
+            assert_matches_type(WarehouseSyncDeleteResponse, warehouse_sync, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_delete(self, async_client: AsyncKnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `warehouse_sync_key` but received ''"):
+            await async_client.warehouse_syncs.with_raw_response.delete(
+                warehouse_sync_key="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
     async def test_method_list_runs(self, async_client: AsyncKnockMgmt) -> None:
         warehouse_sync = await async_client.warehouse_syncs.list_runs(
             warehouse_sync_key="warehouse_sync_key",
@@ -598,6 +753,57 @@ class TestAsyncWarehouseSyncs:
     async def test_path_params_list_runs(self, async_client: AsyncKnockMgmt) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `warehouse_sync_key` but received ''"):
             await async_client.warehouse_syncs.with_raw_response.list_runs(
+                warehouse_sync_key="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_retry_delivery(self, async_client: AsyncKnockMgmt) -> None:
+        warehouse_sync = await async_client.warehouse_syncs.retry_delivery(
+            warehouse_sync_key="warehouse_sync_key",
+        )
+        assert_matches_type(WarehouseSyncRetryDeliveryResponse, warehouse_sync, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_retry_delivery_with_all_params(self, async_client: AsyncKnockMgmt) -> None:
+        warehouse_sync = await async_client.warehouse_syncs.retry_delivery(
+            warehouse_sync_key="warehouse_sync_key",
+            environment="development",
+        )
+        assert_matches_type(WarehouseSyncRetryDeliveryResponse, warehouse_sync, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_retry_delivery(self, async_client: AsyncKnockMgmt) -> None:
+        response = await async_client.warehouse_syncs.with_raw_response.retry_delivery(
+            warehouse_sync_key="warehouse_sync_key",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        warehouse_sync = await response.parse()
+        assert_matches_type(WarehouseSyncRetryDeliveryResponse, warehouse_sync, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_retry_delivery(self, async_client: AsyncKnockMgmt) -> None:
+        async with async_client.warehouse_syncs.with_streaming_response.retry_delivery(
+            warehouse_sync_key="warehouse_sync_key",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            warehouse_sync = await response.parse()
+            assert_matches_type(WarehouseSyncRetryDeliveryResponse, warehouse_sync, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_retry_delivery(self, async_client: AsyncKnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `warehouse_sync_key` but received ''"):
+            await async_client.warehouse_syncs.with_raw_response.retry_delivery(
                 warehouse_sync_key="",
             )
 

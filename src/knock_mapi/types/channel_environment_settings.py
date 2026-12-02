@@ -3,6 +3,7 @@
 from typing import Dict, Optional
 
 from .._models import BaseModel
+from .condition_group import ConditionGroup
 
 __all__ = ["ChannelEnvironmentSettings"]
 
@@ -30,6 +31,9 @@ class ChannelEnvironmentSettings(BaseModel):
 
     Structure varies by channel type.
     """
+
+    conditions: Optional[ConditionGroup] = None
+    """A group of conditions to be evaluated."""
 
     provider_settings: Optional[Dict[str, object]] = None
     """Provider-specific settings (e.g., API keys, credentials).

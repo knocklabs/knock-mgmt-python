@@ -9,10 +9,12 @@ import httpx
 from ..types import (
     warehouse_sync_run_params,
     warehouse_sync_list_params,
+    warehouse_sync_delete_params,
     warehouse_sync_upsert_params,
     warehouse_sync_retrieve_params,
     warehouse_sync_validate_params,
     warehouse_sync_list_runs_params,
+    warehouse_sync_retry_delivery_params,
     warehouse_sync_update_settings_params,
 )
 from .._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
@@ -30,9 +32,11 @@ from .._base_client import AsyncPaginator, make_request_options
 from ..types.warehouse_sync import WarehouseSync
 from ..types.warehouse_sync_run_response import WarehouseSyncRunResponse
 from ..types.warehouse_sync_request_param import WarehouseSyncRequestParam
+from ..types.warehouse_sync_delete_response import WarehouseSyncDeleteResponse
 from ..types.warehouse_sync_upsert_response import WarehouseSyncUpsertResponse
 from ..types.warehouse_sync_validate_response import WarehouseSyncValidateResponse
 from ..types.warehouse_sync_list_runs_response import WarehouseSyncListRunsResponse
+from ..types.warehouse_sync_retry_delivery_response import WarehouseSyncRetryDeliveryResponse
 from ..types.warehouse_sync_update_settings_response import WarehouseSyncUpdateSettingsResponse
 
 __all__ = ["WarehouseSyncsResource", "AsyncWarehouseSyncsResource"]
@@ -172,6 +176,55 @@ class WarehouseSyncsResource(SyncAPIResource):
             model=WarehouseSync,
         )
 
+    def delete(
+        self,
+        warehouse_sync_key: str,
+        *,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> WarehouseSyncDeleteResponse:
+        """Archives a warehouse sync in a given environment and stops it from running.
+
+        A
+        sync lives in one environment, so no other environment is changed. Records it
+        already imported stay in Knock, and its key can be used for a new sync.
+        Archiving can't be undone.
+
+        Returns a 404 when no live sync has the key, including when it's already
+        archived.
+
+        Args:
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not warehouse_sync_key:
+            raise ValueError(f"Expected a non-empty value for `warehouse_sync_key` but received {warehouse_sync_key!r}")
+        return self._delete(
+            path_template("/v1/warehouse_syncs/{warehouse_sync_key}", warehouse_sync_key=warehouse_sync_key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {"environment": environment}, warehouse_sync_delete_params.WarehouseSyncDeleteParams
+                ),
+            ),
+            cast_to=WarehouseSyncDeleteResponse,
+        )
+
     def list_runs(
         self,
         warehouse_sync_key: str,
@@ -212,6 +265,52 @@ class WarehouseSyncsResource(SyncAPIResource):
                 ),
             ),
             cast_to=WarehouseSyncListRunsResponse,
+        )
+
+    def retry_delivery(
+        self,
+        warehouse_sync_key: str,
+        *,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> WarehouseSyncRetryDeliveryResponse:
+        """
+        Delivers the published warehouse sync again after its delivery failed, when its
+        `status` is `delivery_failed`. The last version that delivered keeps running
+        until this succeeds. Refused for any other status.
+
+        Args:
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not warehouse_sync_key:
+            raise ValueError(f"Expected a non-empty value for `warehouse_sync_key` but received {warehouse_sync_key!r}")
+        return self._put(
+            path_template(
+                "/v1/warehouse_syncs/{warehouse_sync_key}/retry_delivery", warehouse_sync_key=warehouse_sync_key
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {"environment": environment}, warehouse_sync_retry_delivery_params.WarehouseSyncRetryDeliveryParams
+                ),
+            ),
+            cast_to=WarehouseSyncRetryDeliveryResponse,
         )
 
     def run(
@@ -565,6 +664,55 @@ class AsyncWarehouseSyncsResource(AsyncAPIResource):
             model=WarehouseSync,
         )
 
+    async def delete(
+        self,
+        warehouse_sync_key: str,
+        *,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> WarehouseSyncDeleteResponse:
+        """Archives a warehouse sync in a given environment and stops it from running.
+
+        A
+        sync lives in one environment, so no other environment is changed. Records it
+        already imported stay in Knock, and its key can be used for a new sync.
+        Archiving can't be undone.
+
+        Returns a 404 when no live sync has the key, including when it's already
+        archived.
+
+        Args:
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not warehouse_sync_key:
+            raise ValueError(f"Expected a non-empty value for `warehouse_sync_key` but received {warehouse_sync_key!r}")
+        return await self._delete(
+            path_template("/v1/warehouse_syncs/{warehouse_sync_key}", warehouse_sync_key=warehouse_sync_key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {"environment": environment}, warehouse_sync_delete_params.WarehouseSyncDeleteParams
+                ),
+            ),
+            cast_to=WarehouseSyncDeleteResponse,
+        )
+
     async def list_runs(
         self,
         warehouse_sync_key: str,
@@ -605,6 +753,52 @@ class AsyncWarehouseSyncsResource(AsyncAPIResource):
                 ),
             ),
             cast_to=WarehouseSyncListRunsResponse,
+        )
+
+    async def retry_delivery(
+        self,
+        warehouse_sync_key: str,
+        *,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> WarehouseSyncRetryDeliveryResponse:
+        """
+        Delivers the published warehouse sync again after its delivery failed, when its
+        `status` is `delivery_failed`. The last version that delivered keeps running
+        until this succeeds. Refused for any other status.
+
+        Args:
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not warehouse_sync_key:
+            raise ValueError(f"Expected a non-empty value for `warehouse_sync_key` but received {warehouse_sync_key!r}")
+        return await self._put(
+            path_template(
+                "/v1/warehouse_syncs/{warehouse_sync_key}/retry_delivery", warehouse_sync_key=warehouse_sync_key
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {"environment": environment}, warehouse_sync_retry_delivery_params.WarehouseSyncRetryDeliveryParams
+                ),
+            ),
+            cast_to=WarehouseSyncRetryDeliveryResponse,
         )
 
     async def run(
@@ -836,8 +1030,14 @@ class WarehouseSyncsResourceWithRawResponse:
         self.list = to_raw_response_wrapper(
             warehouse_syncs.list,
         )
+        self.delete = to_raw_response_wrapper(
+            warehouse_syncs.delete,
+        )
         self.list_runs = to_raw_response_wrapper(
             warehouse_syncs.list_runs,
+        )
+        self.retry_delivery = to_raw_response_wrapper(
+            warehouse_syncs.retry_delivery,
         )
         self.run = to_raw_response_wrapper(
             warehouse_syncs.run,
@@ -863,8 +1063,14 @@ class AsyncWarehouseSyncsResourceWithRawResponse:
         self.list = async_to_raw_response_wrapper(
             warehouse_syncs.list,
         )
+        self.delete = async_to_raw_response_wrapper(
+            warehouse_syncs.delete,
+        )
         self.list_runs = async_to_raw_response_wrapper(
             warehouse_syncs.list_runs,
+        )
+        self.retry_delivery = async_to_raw_response_wrapper(
+            warehouse_syncs.retry_delivery,
         )
         self.run = async_to_raw_response_wrapper(
             warehouse_syncs.run,
@@ -890,8 +1096,14 @@ class WarehouseSyncsResourceWithStreamingResponse:
         self.list = to_streamed_response_wrapper(
             warehouse_syncs.list,
         )
+        self.delete = to_streamed_response_wrapper(
+            warehouse_syncs.delete,
+        )
         self.list_runs = to_streamed_response_wrapper(
             warehouse_syncs.list_runs,
+        )
+        self.retry_delivery = to_streamed_response_wrapper(
+            warehouse_syncs.retry_delivery,
         )
         self.run = to_streamed_response_wrapper(
             warehouse_syncs.run,
@@ -917,8 +1129,14 @@ class AsyncWarehouseSyncsResourceWithStreamingResponse:
         self.list = async_to_streamed_response_wrapper(
             warehouse_syncs.list,
         )
+        self.delete = async_to_streamed_response_wrapper(
+            warehouse_syncs.delete,
+        )
         self.list_runs = async_to_streamed_response_wrapper(
             warehouse_syncs.list_runs,
+        )
+        self.retry_delivery = async_to_streamed_response_wrapper(
+            warehouse_syncs.retry_delivery,
         )
         self.run = async_to_streamed_response_wrapper(
             warehouse_syncs.run,

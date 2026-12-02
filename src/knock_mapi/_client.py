@@ -60,6 +60,7 @@ if TYPE_CHECKING:
         warehouses,
         data_sources,
         environments,
+        guide_groups,
         translations,
         email_layouts,
         message_types,
@@ -93,6 +94,7 @@ if TYPE_CHECKING:
     from .resources.warehouses import WarehousesResource, AsyncWarehousesResource
     from .resources.goals.goals import GoalsResource, AsyncGoalsResource
     from .resources.data_sources import DataSourcesResource, AsyncDataSourcesResource
+    from .resources.guide_groups import GuideGroupsResource, AsyncGuideGroupsResource
     from .resources.translations import TranslationsResource, AsyncTranslationsResource
     from .resources.email_layouts import EmailLayoutsResource, AsyncEmailLayoutsResource
     from .resources.message_types import MessageTypesResource, AsyncMessageTypesResource
@@ -425,6 +427,15 @@ class KnockMgmt(SyncAPIClient):
         from .resources.channel_providers import ChannelProvidersResource
 
         return ChannelProvidersResource(self)
+
+    @cached_property
+    def guide_groups(self) -> GuideGroupsResource:
+        """
+        Guides let you define in-app guides that can be displayed to users based on priority and other conditions.
+        """
+        from .resources.guide_groups import GuideGroupsResource
+
+        return GuideGroupsResource(self)
 
     @cached_property
     def with_raw_response(self) -> KnockMgmtWithRawResponse:
@@ -848,6 +859,15 @@ class AsyncKnockMgmt(AsyncAPIClient):
         return AsyncChannelProvidersResource(self)
 
     @cached_property
+    def guide_groups(self) -> AsyncGuideGroupsResource:
+        """
+        Guides let you define in-app guides that can be displayed to users based on priority and other conditions.
+        """
+        from .resources.guide_groups import AsyncGuideGroupsResource
+
+        return AsyncGuideGroupsResource(self)
+
+    @cached_property
     def with_raw_response(self) -> AsyncKnockMgmtWithRawResponse:
         return AsyncKnockMgmtWithRawResponse(self)
 
@@ -1210,6 +1230,15 @@ class KnockMgmtWithRawResponse:
 
         return ChannelProvidersResourceWithRawResponse(self._client.channel_providers)
 
+    @cached_property
+    def guide_groups(self) -> guide_groups.GuideGroupsResourceWithRawResponse:
+        """
+        Guides let you define in-app guides that can be displayed to users based on priority and other conditions.
+        """
+        from .resources.guide_groups import GuideGroupsResourceWithRawResponse
+
+        return GuideGroupsResourceWithRawResponse(self._client.guide_groups)
+
 
 class AsyncKnockMgmtWithRawResponse:
     _client: AsyncKnockMgmt
@@ -1460,6 +1489,15 @@ class AsyncKnockMgmtWithRawResponse:
         from .resources.channel_providers import AsyncChannelProvidersResourceWithRawResponse
 
         return AsyncChannelProvidersResourceWithRawResponse(self._client.channel_providers)
+
+    @cached_property
+    def guide_groups(self) -> guide_groups.AsyncGuideGroupsResourceWithRawResponse:
+        """
+        Guides let you define in-app guides that can be displayed to users based on priority and other conditions.
+        """
+        from .resources.guide_groups import AsyncGuideGroupsResourceWithRawResponse
+
+        return AsyncGuideGroupsResourceWithRawResponse(self._client.guide_groups)
 
 
 class KnockMgmtWithStreamedResponse:
@@ -1712,6 +1750,15 @@ class KnockMgmtWithStreamedResponse:
 
         return ChannelProvidersResourceWithStreamingResponse(self._client.channel_providers)
 
+    @cached_property
+    def guide_groups(self) -> guide_groups.GuideGroupsResourceWithStreamingResponse:
+        """
+        Guides let you define in-app guides that can be displayed to users based on priority and other conditions.
+        """
+        from .resources.guide_groups import GuideGroupsResourceWithStreamingResponse
+
+        return GuideGroupsResourceWithStreamingResponse(self._client.guide_groups)
+
 
 class AsyncKnockMgmtWithStreamedResponse:
     _client: AsyncKnockMgmt
@@ -1962,6 +2009,15 @@ class AsyncKnockMgmtWithStreamedResponse:
         from .resources.channel_providers import AsyncChannelProvidersResourceWithStreamingResponse
 
         return AsyncChannelProvidersResourceWithStreamingResponse(self._client.channel_providers)
+
+    @cached_property
+    def guide_groups(self) -> guide_groups.AsyncGuideGroupsResourceWithStreamingResponse:
+        """
+        Guides let you define in-app guides that can be displayed to users based on priority and other conditions.
+        """
+        from .resources.guide_groups import AsyncGuideGroupsResourceWithStreamingResponse
+
+        return AsyncGuideGroupsResourceWithStreamingResponse(self._client.guide_groups)
 
 
 Client = KnockMgmt
