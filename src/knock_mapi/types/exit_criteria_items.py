@@ -42,7 +42,7 @@ Event: TypeAlias = Union[
 
 
 class ExitCriteriaItems(BaseModel):
-    """A goal condition: an event plus optional match conditions."""
+    """A goal condition: an event plus, for a source event, optional match conditions."""
 
     event: Event
     """The event to track. Supports goal_completed, integration_source, and audience."""
@@ -51,5 +51,6 @@ class ExitCriteriaItems(BaseModel):
     """Optional list of condition groups.
 
     The rule matches when any group matches, and a group matches when all of its
-    conditions match. Must be empty for goal_completed.
+    conditions match. Only for integration_source. Must be empty for goal_completed
+    and audience.
     """
