@@ -57,11 +57,23 @@ class SourceEventTrigger(BaseModel):
     event_type: Literal["track"]
     """The type of event. Currently only 'track' is supported."""
 
-    integration_source_id: str
-    """The ID of the integration source that emits the event."""
-
     type: Literal["source_event"]
     """The trigger event type."""
+
+    integration_source_id: Optional[str] = None
+    """The ID of the integration source that emits the event.
+
+    One of `integration_source_id` or `integration_source_key` is required. Ignored
+    when `integration_source_key` is also given and resolves.
+    """
+
+    integration_source_key: Optional[str] = None
+    """The key of the integration source that emits the event.
+
+    One of `integration_source_id` or `integration_source_key` is required. Takes
+    precedence over `integration_source_id` when both are given. Prefer this field,
+    since keys are portable across accounts.
+    """
 
     trigger_parameters: Optional[SourceEventTriggerTriggerParameters] = None
     """Optional parameters to customize the triggered workflow run."""

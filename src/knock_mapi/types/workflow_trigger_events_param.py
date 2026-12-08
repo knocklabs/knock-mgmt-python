@@ -56,11 +56,23 @@ class SourceEventTrigger(TypedDict, total=False):
     event_type: Required[Literal["track"]]
     """The type of event. Currently only 'track' is supported."""
 
-    integration_source_id: Required[str]
-    """The ID of the integration source that emits the event."""
-
     type: Required[Literal["source_event"]]
     """The trigger event type."""
+
+    integration_source_id: str
+    """The ID of the integration source that emits the event.
+
+    One of `integration_source_id` or `integration_source_key` is required. Ignored
+    when `integration_source_key` is also given and resolves.
+    """
+
+    integration_source_key: str
+    """The key of the integration source that emits the event.
+
+    One of `integration_source_id` or `integration_source_key` is required. Takes
+    precedence over `integration_source_id` when both are given. Prefer this field,
+    since keys are portable across accounts.
+    """
 
     trigger_parameters: Optional[SourceEventTriggerTriggerParameters]
     """Optional parameters to customize the triggered workflow run."""
