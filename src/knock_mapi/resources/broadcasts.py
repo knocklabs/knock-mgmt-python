@@ -318,6 +318,7 @@ class BroadcastsResource(SyncAPIResource):
         environment: str | Omit = omit,
         settings: broadcast_run_params.Settings | Omit = omit,
         step_id: Optional[str] | Omit = omit,
+        step_ref: Optional[str] | Omit = omit,
         tenant: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -341,8 +342,13 @@ class BroadcastsResource(SyncAPIResource):
 
           settings: Settings that control how the broadcast run executes.
 
-          step_id: When set, runs only this message-sending channel step. Guide steps, legacy
-              in-app steps, and unknown ids are rejected.
+          step_id: The id of a message-sending channel step to run on its own. Prefer `step_ref`,
+              which takes priority when both are set. Guide steps, legacy in-app steps, and
+              unknown ids are rejected.
+
+          step_ref: When set, runs only the message-sending channel step with this `ref`. Takes
+              priority over `step_id`. Guide steps, legacy in-app steps, and unknown refs are
+              rejected.
 
           tenant: The tenant to associate the broadcast run with. Must not contain whitespace.
 
@@ -363,6 +369,7 @@ class BroadcastsResource(SyncAPIResource):
                     "recipient": recipient,
                     "settings": settings,
                     "step_id": step_id,
+                    "step_ref": step_ref,
                     "tenant": tenant,
                 },
                 broadcast_run_params.BroadcastRunParams,
@@ -891,6 +898,7 @@ class AsyncBroadcastsResource(AsyncAPIResource):
         environment: str | Omit = omit,
         settings: broadcast_run_params.Settings | Omit = omit,
         step_id: Optional[str] | Omit = omit,
+        step_ref: Optional[str] | Omit = omit,
         tenant: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -914,8 +922,13 @@ class AsyncBroadcastsResource(AsyncAPIResource):
 
           settings: Settings that control how the broadcast run executes.
 
-          step_id: When set, runs only this message-sending channel step. Guide steps, legacy
-              in-app steps, and unknown ids are rejected.
+          step_id: The id of a message-sending channel step to run on its own. Prefer `step_ref`,
+              which takes priority when both are set. Guide steps, legacy in-app steps, and
+              unknown ids are rejected.
+
+          step_ref: When set, runs only the message-sending channel step with this `ref`. Takes
+              priority over `step_id`. Guide steps, legacy in-app steps, and unknown refs are
+              rejected.
 
           tenant: The tenant to associate the broadcast run with. Must not contain whitespace.
 
@@ -936,6 +949,7 @@ class AsyncBroadcastsResource(AsyncAPIResource):
                     "recipient": recipient,
                     "settings": settings,
                     "step_id": step_id,
+                    "step_ref": step_ref,
                     "tenant": tenant,
                 },
                 broadcast_run_params.BroadcastRunParams,

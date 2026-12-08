@@ -250,6 +250,7 @@ class TestBroadcasts:
                 "skip_delay": True,
             },
             step_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            step_ref="step_ref",
             tenant="tenant_1",
         )
         assert_matches_type(BroadcastRunResponse, broadcast, path=["response"])
@@ -911,6 +912,7 @@ class TestAsyncBroadcasts:
                 "skip_delay": True,
             },
             step_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            step_ref="step_ref",
             tenant="tenant_1",
         )
         assert_matches_type(BroadcastRunResponse, broadcast, path=["response"])

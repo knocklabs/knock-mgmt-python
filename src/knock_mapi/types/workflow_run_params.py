@@ -51,9 +51,17 @@ class WorkflowRunParams(TypedDict, total=False):
     """
 
     step_id: Optional[str]
-    """When set, runs only this message-sending channel step.
+    """The id of a message-sending channel step to run on its own.
 
-    Guide steps, legacy in-app steps, and unknown ids are rejected.
+    Prefer `step_ref`, which takes priority when both are set. Guide steps, legacy
+    in-app steps, and unknown ids are rejected.
+    """
+
+    step_ref: Optional[str]
+    """When set, runs only the message-sending channel step with this `ref`.
+
+    Takes priority over `step_id`. Guide steps, legacy in-app steps, and unknown
+    refs are rejected.
     """
 
     tenant: str

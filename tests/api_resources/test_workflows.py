@@ -311,6 +311,7 @@ class TestWorkflows:
             cancellation_key="cancellation_key",
             data={"park_id": "bar"},
             step_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            step_ref="step_ref",
             tenant="tenant",
         )
         assert_matches_type(WorkflowRunResponse, workflow, path=["response"])
@@ -1085,6 +1086,7 @@ class TestAsyncWorkflows:
             cancellation_key="cancellation_key",
             data={"park_id": "bar"},
             step_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            step_ref="step_ref",
             tenant="tenant",
         )
         assert_matches_type(WorkflowRunResponse, workflow, path=["response"])
