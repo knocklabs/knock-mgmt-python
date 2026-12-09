@@ -200,6 +200,7 @@ class MessageTypesResource(SyncAPIResource):
         commit_message: str | Omit = omit,
         environment: str | Omit = omit,
         force: bool | Omit = omit,
+        preserve_semver: bool | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -236,6 +237,12 @@ class MessageTypesResource(SyncAPIResource):
               environment restrictions. This bypasses the development-only environment check
               and origin environment checks.
 
+          preserve_semver: When set to true with `commit`, publishes the message type at the `semver` given
+              in the request body instead of the next computed semver. The semver must not be
+              lower than the last published one, and can only equal it when the variants are
+              unchanged. Useful for keeping message types in step across accounts. Not
+              supported on branches.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -263,6 +270,7 @@ class MessageTypesResource(SyncAPIResource):
                         "commit_message": commit_message,
                         "environment": environment,
                         "force": force,
+                        "preserve_semver": preserve_semver,
                     },
                     message_type_upsert_params.MessageTypeUpsertParams,
                 ),
@@ -501,6 +509,7 @@ class AsyncMessageTypesResource(AsyncAPIResource):
         commit_message: str | Omit = omit,
         environment: str | Omit = omit,
         force: bool | Omit = omit,
+        preserve_semver: bool | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -537,6 +546,12 @@ class AsyncMessageTypesResource(AsyncAPIResource):
               environment restrictions. This bypasses the development-only environment check
               and origin environment checks.
 
+          preserve_semver: When set to true with `commit`, publishes the message type at the `semver` given
+              in the request body instead of the next computed semver. The semver must not be
+              lower than the last published one, and can only equal it when the variants are
+              unchanged. Useful for keeping message types in step across accounts. Not
+              supported on branches.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -566,6 +581,7 @@ class AsyncMessageTypesResource(AsyncAPIResource):
                         "commit_message": commit_message,
                         "environment": environment,
                         "force": force,
+                        "preserve_semver": preserve_semver,
                     },
                     message_type_upsert_params.MessageTypeUpsertParams,
                 ),

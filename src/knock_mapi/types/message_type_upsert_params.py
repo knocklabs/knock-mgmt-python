@@ -45,3 +45,12 @@ class MessageTypeUpsertParams(TypedDict, total=False):
     environment restrictions. This bypasses the development-only environment check
     and origin environment checks.
     """
+
+    preserve_semver: bool
+    """
+    When set to true with `commit`, publishes the message type at the `semver` given
+    in the request body instead of the next computed semver. The semver must not be
+    lower than the last published one, and can only equal it when the variants are
+    unchanged. Useful for keeping message types in step across accounts. Not
+    supported on branches.
+    """

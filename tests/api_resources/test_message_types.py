@@ -171,6 +171,7 @@ class TestMessageTypes:
             commit_message="commit_message",
             environment="development",
             force=True,
+            preserve_semver=True,
         )
         assert_matches_type(MessageTypeUpsertResponse, message_type, path=["response"])
 
@@ -478,6 +479,7 @@ class TestAsyncMessageTypes:
             commit_message="commit_message",
             environment="development",
             force=True,
+            preserve_semver=True,
         )
         assert_matches_type(MessageTypeUpsertResponse, message_type, path=["response"])
 
