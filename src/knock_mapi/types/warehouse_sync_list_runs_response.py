@@ -28,8 +28,12 @@ class Entry(BaseModel):
     id: str
     """The ID of the run."""
 
-    status: Literal["running", "completed", "completed_with_errors", "failed"]
-    """The status of the run."""
+    status: Literal["running", "completed", "completed_with_errors", "failed", "did_not_finish"]
+    """The status of the run.
+
+    A run is `did_not_finish` when it never reported an end and a later run has
+    started since. That status changes if the run ends later.
+    """
 
     ended_at: Optional[datetime] = None
     """When the run ended."""

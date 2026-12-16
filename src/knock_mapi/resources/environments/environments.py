@@ -287,9 +287,10 @@ class EnvironmentsResource(SyncAPIResource):
 
         Every API key in the
         environment is revoked first, so any integration still using those keys stops
-        working. A deleted environment can't be restored from the API or the dashboard.
+        working. All of the environment's branches will be deleted. A deleted
+        environment and its branches can't be restored from the API or the dashboard.
         Knock-defined environments, such as Development and Production, can't be
-        deleted. To delete a branch, use the delete branch endpoint.
+        deleted. To delete an individual branch, use the delete branch endpoint.
 
         Args:
           extra_headers: Send extra headers
@@ -567,9 +568,10 @@ class AsyncEnvironmentsResource(AsyncAPIResource):
 
         Every API key in the
         environment is revoked first, so any integration still using those keys stops
-        working. A deleted environment can't be restored from the API or the dashboard.
+        working. All of the environment's branches will be deleted. A deleted
+        environment and its branches can't be restored from the API or the dashboard.
         Knock-defined environments, such as Development and Production, can't be
-        deleted. To delete a branch, use the delete branch endpoint.
+        deleted. To delete an individual branch, use the delete branch endpoint.
 
         Args:
           extra_headers: Send extra headers

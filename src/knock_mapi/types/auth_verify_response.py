@@ -65,6 +65,9 @@ class AccountFeatures(BaseModel):
     tenant_preferences_allowed: Optional[bool] = None
     """Whether tenant-level preferences are supported."""
 
+    translation_integrations_allowed: Optional[bool] = None
+    """Whether translation management system integrations are available."""
+
     translations_allowed: Optional[bool] = None
     """Whether multi-language translations are supported."""
 
