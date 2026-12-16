@@ -40,7 +40,7 @@ class WarehouseSync(BaseModel):
     environment: str
     """The slug of the environment the sync belongs to. (read-only)."""
 
-    frequency_minutes: Literal[10, 15, 60, 360, 720, 1440]
+    frequency_minutes: Literal[15, 60, 360, 720, 1440]
     """How often the sync runs, in minutes."""
 
     has_unpublished_changes: bool

@@ -15,7 +15,12 @@ from .workflow_delay_step_param import WorkflowDelayStepParam
 from .workflow_email_step_param import WorkflowEmailStepParam
 from .workflow_webhook_step_param import WorkflowWebhookStepParam
 from .workflow_in_app_feed_step_param import WorkflowInAppFeedStepParam
+from .workflow_update_data_step_param import WorkflowUpdateDataStepParam
+from .workflow_update_user_step_param import WorkflowUpdateUserStepParam
 from .workflow_in_app_guide_step_param import WorkflowInAppGuideStepParam
+from .workflow_update_object_step_param import WorkflowUpdateObjectStepParam
+from .workflow_update_tenant_step_param import WorkflowUpdateTenantStepParam
+from .workflow_wait_for_event_step_param import WorkflowWaitForEventStepParam
 
 __all__ = ["BroadcastRequestParam", "Step", "Settings"]
 
@@ -30,6 +35,11 @@ Step: TypeAlias = Union[
     "WorkflowBranchStepParam",
     WorkflowDelayStepParam,
     "WorkflowRandomCohortStepParam",
+    WorkflowUpdateDataStepParam,
+    WorkflowUpdateObjectStepParam,
+    WorkflowUpdateTenantStepParam,
+    WorkflowUpdateUserStepParam,
+    WorkflowWaitForEventStepParam,
 ]
 
 
@@ -56,7 +66,8 @@ class BroadcastRequestParam(TypedDict, total=False):
     steps: Required[Iterable[Step]]
     """A list of broadcast step objects in the broadcast.
 
-    Broadcasts only support channel, branch, and delay steps.
+    Broadcasts support channel, delay, branch, random cohort, update data, update
+    object, update tenant, update user, and wait for event steps.
     """
 
     categories: SequenceNotStr[str]

@@ -2,36 +2,16 @@
 
 from __future__ import annotations
 
-from typing import Union, Iterable, Optional
-from typing_extensions import Literal, Required, TypeAlias, TypedDict
+from typing import Union, Iterable
+from typing_extensions import Required, TypeAlias, TypedDict
 
 from .condition_group_param import ConditionGroupParam
 from .workflow_wait_for_event_audience_event_param import WorkflowWaitForEventAudienceEventParam
+from .workflow_wait_for_event_integration_source_event_param import WorkflowWaitForEventIntegrationSourceEventParam
 
-__all__ = ["GoalConditionParam", "Event", "EventWorkflowWaitForEventIntegrationSourceEvent"]
+__all__ = ["GoalConditionParam", "Event"]
 
-
-class EventWorkflowWaitForEventIntegrationSourceEvent(TypedDict, total=False):
-    """An integration source event to wait for."""
-
-    event_key: Required[str]
-    """The name of the event to wait for."""
-
-    event_type: Required[Literal["integration_source"]]
-    """The type of event to wait for."""
-
-    integration_source_key: Required[str]
-    """The key of the integration source that emits the event to wait for."""
-
-    recipient_path: Optional[str]
-    """
-    JSON path into the source event that yields the recipient user ID, for example,
-    body.userId. For legacy sources, use the field name without prefixing body. When
-    omitted, a default will be automatically set.
-    """
-
-
-Event: TypeAlias = Union[EventWorkflowWaitForEventIntegrationSourceEvent, WorkflowWaitForEventAudienceEventParam]
+Event: TypeAlias = Union[WorkflowWaitForEventIntegrationSourceEventParam, WorkflowWaitForEventAudienceEventParam]
 
 
 class GoalConditionParam(TypedDict, total=False):

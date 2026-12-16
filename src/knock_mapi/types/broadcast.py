@@ -14,7 +14,12 @@ from .workflow_delay_step import WorkflowDelayStep
 from .workflow_email_step import WorkflowEmailStep
 from .workflow_webhook_step import WorkflowWebhookStep
 from .workflow_in_app_feed_step import WorkflowInAppFeedStep
+from .workflow_update_data_step import WorkflowUpdateDataStep
+from .workflow_update_user_step import WorkflowUpdateUserStep
 from .workflow_in_app_guide_step import WorkflowInAppGuideStep
+from .workflow_update_object_step import WorkflowUpdateObjectStep
+from .workflow_update_tenant_step import WorkflowUpdateTenantStep
+from .workflow_wait_for_event_step import WorkflowWaitForEventStep
 
 __all__ = ["Broadcast", "Step", "Settings"]
 
@@ -29,6 +34,11 @@ Step: TypeAlias = Union[
     "WorkflowBranchStep",
     WorkflowDelayStep,
     "WorkflowRandomCohortStep",
+    WorkflowUpdateDataStep,
+    WorkflowUpdateObjectStep,
+    WorkflowUpdateTenantStep,
+    WorkflowUpdateUserStep,
+    WorkflowWaitForEventStep,
 ]
 
 
@@ -74,7 +84,8 @@ class Broadcast(BaseModel):
     steps: List[Step]
     """A list of broadcast step objects in the broadcast.
 
-    Broadcasts only support channel, branch, and delay steps.
+    Broadcasts support channel, delay, branch, random cohort, update data, update
+    object, update tenant, update user, and wait for event steps.
     """
 
     updated_at: datetime

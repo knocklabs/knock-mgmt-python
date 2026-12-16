@@ -360,6 +360,7 @@ from .warehouse_sync_request_param import WarehouseSyncRequestParam as Warehouse
 from .warehouse_sync_upsert_params import WarehouseSyncUpsertParams as WarehouseSyncUpsertParams
 from .workflow_ai_agent_step_param import WorkflowAIAgentStepParam as WorkflowAIAgentStepParam
 from .workflow_throttle_step_param import WorkflowThrottleStepParam as WorkflowThrottleStepParam
+from .workflow_wait_for_event_step import WorkflowWaitForEventStep as WorkflowWaitForEventStep
 from .channel_group_upsert_response import ChannelGroupUpsertResponse as ChannelGroupUpsertResponse
 from .email_layout_preview_response import EmailLayoutPreviewResponse as EmailLayoutPreviewResponse
 from .headless_account_claim_params import HeadlessAccountClaimParams as HeadlessAccountClaimParams
@@ -417,6 +418,7 @@ from .in_app_feed_channel_settings_param import InAppFeedChannelSettingsParam as
 from .inline_identify_user_request_param import InlineIdentifyUserRequestParam as InlineIdentifyUserRequestParam
 from .reusable_request_validate_response import ReusableRequestValidateResponse as ReusableRequestValidateResponse
 from .workflow_random_cohort_step_branch import WorkflowRandomCohortStepBranch as WorkflowRandomCohortStepBranch
+from .workflow_wait_for_event_step_param import WorkflowWaitForEventStepParam as WorkflowWaitForEventStepParam
 from .headless_account_challenge_response import HeadlessAccountChallengeResponse as HeadlessAccountChallengeResponse
 from .preference_category_upsert_response import PreferenceCategoryUpsertResponse as PreferenceCategoryUpsertResponse
 from .preference_center_retrieve_response import PreferenceCenterRetrieveResponse as PreferenceCenterRetrieveResponse
@@ -445,6 +447,12 @@ from .headless_account_retrieve_status_response import (
 )
 from .workflow_wait_for_event_audience_event_param import (
     WorkflowWaitForEventAudienceEventParam as WorkflowWaitForEventAudienceEventParam,
+)
+from .workflow_wait_for_event_integration_source_event import (
+    WorkflowWaitForEventIntegrationSourceEvent as WorkflowWaitForEventIntegrationSourceEvent,
+)
+from .workflow_wait_for_event_integration_source_event_param import (
+    WorkflowWaitForEventIntegrationSourceEventParam as WorkflowWaitForEventIntegrationSourceEventParam,
 )
 
 # Rebuild cyclical models only after all modules are imported.

@@ -441,6 +441,7 @@ Types:
 from knock_mapi.types import (
     Broadcast,
     BroadcastRequest,
+    WorkflowWaitForEventStep,
     BroadcastDeleteResponse,
     BroadcastCancelResponse,
     BroadcastRunResponse,
@@ -500,6 +501,7 @@ from knock_mapi.types import (
     GoalCondition,
     GoalRequest,
     WorkflowWaitForEventAudienceEvent,
+    WorkflowWaitForEventIntegrationSourceEvent,
     GoalArchiveResponse,
     GoalCloneResponse,
     GoalUpsertResponse,

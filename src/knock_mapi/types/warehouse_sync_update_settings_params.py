@@ -14,5 +14,5 @@ class WarehouseSyncUpdateSettingsParams(TypedDict, total=False):
     enabled: bool
     """Whether the sync runs on its schedule."""
 
-    frequency_minutes: Literal[10, 15, 60, 360, 720, 1440]
+    frequency_minutes: Literal[15, 60, 360, 720, 1440]
     """How often the sync runs, in minutes."""
