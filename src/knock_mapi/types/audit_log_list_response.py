@@ -132,7 +132,7 @@ class AuditLogListResponse(BaseModel):
     request_id: Optional[str] = None
     """The id of the request that performed the action."""
 
-    request_source: Optional[Literal["dashboard", "mapi", "agent"]] = None
+    request_source: Optional[Literal["dashboard", "mapi", "agent", "integration"]] = None
     """Where the action originated."""
 
     resource: Resource
