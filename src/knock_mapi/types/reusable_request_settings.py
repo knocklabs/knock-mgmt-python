@@ -29,7 +29,10 @@ class QueryParamsRequestTemplateQueryParamsArray(BaseModel):
 
 
 class ReusableRequestSettings(BaseModel):
-    """The HTTP request a reusable request runs."""
+    """The HTTP request a fetch step or reusable request runs.
+
+    A fetch step linked to a reusable request takes its request from the reusable request.
+    """
 
     method: Literal["get", "post", "put", "delete", "patch"]
     """The HTTP method of the request."""

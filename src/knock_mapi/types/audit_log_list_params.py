@@ -76,6 +76,7 @@ class AuditLogListParams(TypedDict, total=False):
             "user",
             "variable",
             "view",
+            "warehouse",
             "webhook",
             "workflow",
         ],
@@ -116,6 +117,7 @@ class AuditLogListParams(TypedDict, total=False):
                 "user",
                 "variable",
                 "view",
+                "warehouse",
                 "webhook",
                 "workflow",
             ]

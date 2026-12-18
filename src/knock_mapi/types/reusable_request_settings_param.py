@@ -29,7 +29,10 @@ class QueryParamsRequestTemplateQueryParamsArray(TypedDict, total=False):
 
 
 class ReusableRequestSettingsParam(TypedDict, total=False):
-    """The HTTP request a reusable request runs."""
+    """The HTTP request a fetch step or reusable request runs.
+
+    A fetch step linked to a reusable request takes its request from the reusable request.
+    """
 
     method: Required[Literal["get", "post", "put", "delete", "patch"]]
     """The HTTP method of the request."""

@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Union
-from typing_extensions import TypeAlias, TypeAliasType
+from typing import TYPE_CHECKING, Union, Optional
+from typing_extensions import Literal, TypeAlias, TypeAliasType
 
 from .._compat import PYDANTIC_V1
+from .._models import BaseModel
+from .condition_group import ConditionGroup
 from .workflow_sms_step import WorkflowSMSStep
 from .workflow_chat_step import WorkflowChatStep
 from .workflow_push_step import WorkflowPushStep
@@ -25,7 +27,52 @@ from .workflow_update_tenant_step import WorkflowUpdateTenantStep
 from .workflow_wait_for_event_step import WorkflowWaitForEventStep
 from .workflow_trigger_workflow_step import WorkflowTriggerWorkflowStep
 
-__all__ = ["WorkflowStep"]
+__all__ = ["WorkflowStep", "WorkflowUpdateAudienceStep", "WorkflowUpdateAudienceStepSettings"]
+
+
+class WorkflowUpdateAudienceStepSettings(BaseModel):
+    """The settings for the update audience step."""
+
+    action: Optional[Literal["add_to", "remove_from"]] = None
+    """
+    Whether to add the recipient to the audience (`add_to`) or remove them from it
+    (`remove_from`). Omitted or null on a draft step.
+    """
+
+    audience_key: Optional[str] = None
+    """The key of the static audience to update.
+
+    Omitted or null on a draft step that has no audience yet.
+    """
+
+
+class WorkflowUpdateAudienceStep(BaseModel):
+    """An update audience function step.
+
+    Adds the workflow recipient to a static audience, or removes them from one.
+    """
+
+    ref: str
+    """The reference key of the workflow step. Must be unique per workflow."""
+
+    settings: WorkflowUpdateAudienceStepSettings
+    """The settings for the update audience step."""
+
+    type: Literal["update_audience"]
+    """The type of the workflow step."""
+
+    conditions: Optional[ConditionGroup] = None
+    """A group of conditions to be evaluated."""
+
+    description: Optional[str] = None
+    """An arbitrary string attached to a workflow step.
+
+    Useful for adding notes about the workflow for internal purposes.
+    """
+
+    name: Optional[str] = None
+    """A name for the workflow step."""
+
 
 if TYPE_CHECKING or not PYDANTIC_V1:
     WorkflowStep = TypeAliasType(
@@ -43,6 +90,7 @@ if TYPE_CHECKING or not PYDANTIC_V1:
             WorkflowWaitForEventStep,
             WorkflowBatchStep,
             WorkflowFetchStep,
+            WorkflowUpdateAudienceStep,
             WorkflowUpdateDataStep,
             WorkflowUpdateObjectStep,
             WorkflowUpdateTenantStep,
@@ -67,6 +115,7 @@ else:
         WorkflowWaitForEventStep,
         WorkflowBatchStep,
         WorkflowFetchStep,
+        WorkflowUpdateAudienceStep,
         WorkflowUpdateDataStep,
         WorkflowUpdateObjectStep,
         WorkflowUpdateTenantStep,

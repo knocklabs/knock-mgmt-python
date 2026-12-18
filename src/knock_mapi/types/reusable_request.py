@@ -27,7 +27,11 @@ class ReusableRequest(BaseModel):
     """
 
     settings: ReusableRequestSettings
-    """The HTTP request a reusable request runs."""
+    """The HTTP request a fetch step or reusable request runs.
+
+    A fetch step linked to a reusable request takes its request from the reusable
+    request.
+    """
 
     type: Literal["http_fetch"]
     """The reusable request type. Only http_fetch is supported."""

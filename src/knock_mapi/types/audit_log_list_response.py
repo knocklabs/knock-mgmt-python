@@ -80,6 +80,7 @@ class Resource(BaseModel):
         "user",
         "variable",
         "view",
+        "warehouse",
         "webhook",
         "workflow",
         "unknown",

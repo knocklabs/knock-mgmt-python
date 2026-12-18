@@ -193,7 +193,6 @@ from .guide_discard_response import GuideDiscardResponse as GuideDiscardResponse
 from .guide_unarchive_params import GuideUnarchiveParams as GuideUnarchiveParams
 from .partial_discard_params import PartialDiscardParams as PartialDiscardParams
 from .partial_preview_params import PartialPreviewParams as PartialPreviewParams
-from .request_template_param import RequestTemplateParam as RequestTemplateParam
 from .schema_retrieve_params import SchemaRetrieveParams as SchemaRetrieveParams
 from .schema_validate_params import SchemaValidateParams as SchemaValidateParams
 from .source_events_response import SourceEventsResponse as SourceEventsResponse

@@ -92,6 +92,7 @@ class AuditLogsResource(SyncAPIResource):
                 "user",
                 "variable",
                 "view",
+                "warehouse",
                 "webhook",
                 "workflow",
             ],
@@ -132,6 +133,7 @@ class AuditLogsResource(SyncAPIResource):
                     "user",
                     "variable",
                     "view",
+                    "warehouse",
                     "webhook",
                     "workflow",
                 ]
@@ -281,6 +283,7 @@ class AsyncAuditLogsResource(AsyncAPIResource):
                 "user",
                 "variable",
                 "view",
+                "warehouse",
                 "webhook",
                 "workflow",
             ],
@@ -321,6 +324,7 @@ class AsyncAuditLogsResource(AsyncAPIResource):
                     "user",
                     "variable",
                     "view",
+                    "warehouse",
                     "webhook",
                     "workflow",
                 ]

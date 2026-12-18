@@ -5,7 +5,7 @@ from typing_extensions import Literal
 
 from .._models import BaseModel
 from .condition_group import ConditionGroup
-from .request_template import RequestTemplate
+from .reusable_request_settings import ReusableRequestSettings
 
 __all__ = ["WorkflowFetchStep"]
 
@@ -13,14 +13,18 @@ __all__ = ["WorkflowFetchStep"]
 class WorkflowFetchStep(BaseModel):
     """A fetch function step.
 
-    Retrieves data from an external source and merges it into the workflow's `data` scope for use in later steps. Read more in the [docs](https://docs.knock.app/designing-workflows/fetch-function).
+    Retrieves data from an external source and merges it into the workflow's `data` scope for use in later steps. A fetch step can define its own request in `settings`, or link to a reusable request with `reusable_step_key`. Read more in the [docs](https://docs.knock.app/designing-workflows/fetch-function).
     """
 
     ref: str
     """The reference key of the workflow step. Must be unique per workflow."""
 
-    settings: RequestTemplate
-    """A request template for a fetch function step."""
+    settings: ReusableRequestSettings
+    """The HTTP request a fetch step or reusable request runs.
+
+    A fetch step linked to a reusable request takes its request from the reusable
+    request.
+    """
 
     type: Literal["http_fetch"]
     """The type of the workflow step."""
@@ -36,3 +40,12 @@ class WorkflowFetchStep(BaseModel):
 
     name: Optional[str] = None
     """A name for the workflow step."""
+
+    reusable_step_key: Optional[str] = None
+    """The key of a reusable request in this environment for the step to link to.
+
+    A linked step runs the reusable request's published request, so on write
+    `settings.method` is still required but only `settings.data_input_values_str` is
+    saved. On read, `settings` holds the reusable request's request. Omit for a
+    fetch step that defines its own request.
+    """
