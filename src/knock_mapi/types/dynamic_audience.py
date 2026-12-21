@@ -32,13 +32,6 @@ class DynamicAudience(BaseModel):
     name: str
     """The name of the audience."""
 
-    segments: List[Segment]
-    """A list of segments that define the dynamic audience membership criteria.
-
-    Each segment contains one or more conditions joined by AND. Multiple segments
-    are joined by OR.
-    """
-
     type: Literal["dynamic"]
     """The type of audience. Always `dynamic` for dynamic audiences."""
 
@@ -47,6 +40,13 @@ class DynamicAudience(BaseModel):
 
     description: Optional[str] = None
     """A description of the audience."""
+
+    segments: Optional[List[Segment]] = None
+    """A list of segments that define the dynamic audience membership criteria.
+
+    Each segment contains one or more conditions joined by AND. Multiple segments
+    are joined by OR.
+    """
 
     sha: Optional[str] = None
     """The SHA hash of the audience data."""

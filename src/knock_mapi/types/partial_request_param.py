@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Union, Iterable
 from typing_extensions import Literal, Required, TypeAlias, TypedDict
 
+from .._types import SequenceNotStr
 from .shared_params.message_type_url_field import MessageTypeURLField
 from .shared_params.message_type_json_field import MessageTypeJsonField
 from .shared_params.message_type_list_field import MessageTypeListField
@@ -62,6 +63,12 @@ class PartialRequestParam(TypedDict, total=False):
 
     input_schema: Iterable[InputSchema]
     """The field types available for the partial."""
+
+    tags: SequenceNotStr[str]
+    """
+    Tags to organize the partial internally within your account, for example by team
+    or product area.
+    """
 
     visual_block_enabled: bool
     """Indicates whether the partial can be used in the visual editor.

@@ -74,6 +74,7 @@ class GuidesResource(SyncAPIResource):
         branch: str | Omit = omit,
         environment: str | Omit = omit,
         hide_uncommitted_changes: bool | Omit = omit,
+        include_json_schema: bool | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -96,6 +97,9 @@ class GuidesResource(SyncAPIResource):
 
           hide_uncommitted_changes: Whether to hide uncommitted changes. When true, only committed changes will be
               returned. When false, both committed and uncommitted changes will be returned.
+
+          include_json_schema: Whether to include a `json_schema` for each step's `values`, built from its
+              message type variant.
 
           extra_headers: Send extra headers
 
@@ -120,6 +124,7 @@ class GuidesResource(SyncAPIResource):
                         "branch": branch,
                         "environment": environment,
                         "hide_uncommitted_changes": hide_uncommitted_changes,
+                        "include_json_schema": include_json_schema,
                     },
                     guide_retrieve_params.GuideRetrieveParams,
                 ),
@@ -136,6 +141,7 @@ class GuidesResource(SyncAPIResource):
         branch: str | Omit = omit,
         environment: str | Omit = omit,
         hide_uncommitted_changes: bool | Omit = omit,
+        include_json_schema: bool | Omit = omit,
         limit: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -163,6 +169,9 @@ class GuidesResource(SyncAPIResource):
           hide_uncommitted_changes: Whether to hide uncommitted changes. When true, only committed changes will be
               returned. When false, both committed and uncommitted changes will be returned.
 
+          include_json_schema: Whether to include a `json_schema` for each step's `values`, built from its
+              message type variant.
+
           limit: The number of entries to fetch per-page.
 
           extra_headers: Send extra headers
@@ -189,6 +198,7 @@ class GuidesResource(SyncAPIResource):
                         "branch": branch,
                         "environment": environment,
                         "hide_uncommitted_changes": hide_uncommitted_changes,
+                        "include_json_schema": include_json_schema,
                         "limit": limit,
                     },
                     guide_list_params.GuideListParams,
@@ -646,6 +656,7 @@ class AsyncGuidesResource(AsyncAPIResource):
         branch: str | Omit = omit,
         environment: str | Omit = omit,
         hide_uncommitted_changes: bool | Omit = omit,
+        include_json_schema: bool | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -668,6 +679,9 @@ class AsyncGuidesResource(AsyncAPIResource):
 
           hide_uncommitted_changes: Whether to hide uncommitted changes. When true, only committed changes will be
               returned. When false, both committed and uncommitted changes will be returned.
+
+          include_json_schema: Whether to include a `json_schema` for each step's `values`, built from its
+              message type variant.
 
           extra_headers: Send extra headers
 
@@ -692,6 +706,7 @@ class AsyncGuidesResource(AsyncAPIResource):
                         "branch": branch,
                         "environment": environment,
                         "hide_uncommitted_changes": hide_uncommitted_changes,
+                        "include_json_schema": include_json_schema,
                     },
                     guide_retrieve_params.GuideRetrieveParams,
                 ),
@@ -708,6 +723,7 @@ class AsyncGuidesResource(AsyncAPIResource):
         branch: str | Omit = omit,
         environment: str | Omit = omit,
         hide_uncommitted_changes: bool | Omit = omit,
+        include_json_schema: bool | Omit = omit,
         limit: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -735,6 +751,9 @@ class AsyncGuidesResource(AsyncAPIResource):
           hide_uncommitted_changes: Whether to hide uncommitted changes. When true, only committed changes will be
               returned. When false, both committed and uncommitted changes will be returned.
 
+          include_json_schema: Whether to include a `json_schema` for each step's `values`, built from its
+              message type variant.
+
           limit: The number of entries to fetch per-page.
 
           extra_headers: Send extra headers
@@ -761,6 +780,7 @@ class AsyncGuidesResource(AsyncAPIResource):
                         "branch": branch,
                         "environment": environment,
                         "hide_uncommitted_changes": hide_uncommitted_changes,
+                        "include_json_schema": include_json_schema,
                         "limit": limit,
                     },
                     guide_list_params.GuideListParams,

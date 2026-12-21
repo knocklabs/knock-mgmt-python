@@ -75,8 +75,11 @@ class ReusableRequestsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ReusableRequest:
-        """
-        Retrieves a reusable request by its key.
+        """Retrieves a reusable request by its key.
+
+        Settings omit `url`, `body`, `headers`,
+        `query_params` and `signing_key` unless the token has the `workflows:manage`
+        permission in the environment.
 
         Args:
           annotate: Whether to annotate the resource. Only used in the Knock CLI.
@@ -139,8 +142,11 @@ class ReusableRequestsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SyncEntriesCursor[ReusableRequest]:
-        """
-        Returns a paginated list of reusable requests for an environment.
+        """Returns a paginated list of reusable requests for an environment.
+
+        Settings omit
+        `url`, `body`, `headers`, `query_params` and `signing_key` unless the token has
+        the `workflows:manage` permission in the environment.
 
         Args:
           after: The cursor to fetch entries after.
@@ -543,8 +549,11 @@ class AsyncReusableRequestsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ReusableRequest:
-        """
-        Retrieves a reusable request by its key.
+        """Retrieves a reusable request by its key.
+
+        Settings omit `url`, `body`, `headers`,
+        `query_params` and `signing_key` unless the token has the `workflows:manage`
+        permission in the environment.
 
         Args:
           annotate: Whether to annotate the resource. Only used in the Knock CLI.
@@ -607,8 +616,11 @@ class AsyncReusableRequestsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncPaginator[ReusableRequest, AsyncEntriesCursor[ReusableRequest]]:
-        """
-        Returns a paginated list of reusable requests for an environment.
+        """Returns a paginated list of reusable requests for an environment.
+
+        Settings omit
+        `url`, `body`, `headers`, `query_params` and `signing_key` unless the token has
+        the `workflows:manage` permission in the environment.
 
         Args:
           after: The cursor to fetch entries after.

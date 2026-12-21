@@ -4,7 +4,12 @@ from __future__ import annotations
 
 import httpx
 
-from ..types import schema_list_params, schema_upsert_params, schema_retrieve_params, schema_validate_params
+from ..types import (
+    schema_list_params,
+    schema_upsert_params,
+    schema_retrieve_params,
+    schema_validate_params,
+)
 from .._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
 from .._utils import path_template, maybe_transform, async_maybe_transform
 from .._compat import cached_property
@@ -17,6 +22,10 @@ from .._response import (
 )
 from .._base_client import make_request_options
 from ..types.schema_list_response import SchemaListResponse
+from ..types.schema_upsert_response import SchemaUpsertResponse
+from ..types.schema_retrieve_response import SchemaRetrieveResponse
+from ..types.schema_validate_response import SchemaValidateResponse
+from ..types.item_schema_request_param import ItemSchemaRequestParam
 
 __all__ = ["SchemasResource", "AsyncSchemasResource"]
 
@@ -54,7 +63,7 @@ class SchemasResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> object:
+    ) -> SchemaRetrieveResponse:
         """
         Retrieve the configuration for an item schema (`user`, `tenant`, or `object`) in
         a given environment, including all of its configured properties.
@@ -94,7 +103,7 @@ class SchemasResource(SyncAPIResource):
                     schema_retrieve_params.SchemaRetrieveParams,
                 ),
             ),
-            cast_to=object,
+            cast_to=SchemaRetrieveResponse,
         )
 
     def list(
@@ -155,17 +164,17 @@ class SchemasResource(SyncAPIResource):
         self,
         item_type: str,
         *,
+        schema: ItemSchemaRequestParam,
         branch: str | Omit = omit,
         collection: str | Omit = omit,
         environment: str | Omit = omit,
-        body: object | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> object:
+    ) -> SchemaUpsertResponse:
         """Applies changes for the item schema properties in the request.
 
         Omitted
@@ -177,6 +186,9 @@ class SchemasResource(SyncAPIResource):
         or already has a description requires both.
 
         Args:
+          schema: The item schema properties to change. Properties that aren't listed are left
+              unchanged.
+
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
               resolved from Development after the account default is injected. When
               `environment` is supplied, it must be `"development"`.
@@ -197,7 +209,7 @@ class SchemasResource(SyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `item_type` but received {item_type!r}")
         return self._put(
             path_template("/v1/schemas/{item_type}", item_type=item_type),
-            body=maybe_transform(body, schema_upsert_params.SchemaUpsertParams),
+            body=maybe_transform({"schema": schema}, schema_upsert_params.SchemaUpsertParams),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -212,29 +224,32 @@ class SchemasResource(SyncAPIResource):
                     schema_upsert_params.SchemaUpsertParams,
                 ),
             ),
-            cast_to=object,
+            cast_to=SchemaUpsertResponse,
         )
 
     def validate(
         self,
         item_type: str,
         *,
+        schema: ItemSchemaRequestParam,
         branch: str | Omit = omit,
         collection: str | Omit = omit,
         environment: str | Omit = omit,
-        body: object | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> object:
+    ) -> SchemaValidateResponse:
         """
         Checks an item schema configuration payload and reports which permissions it
         would require, without saving any changes.
 
         Args:
+          schema: The item schema properties to change. Properties that aren't listed are left
+              unchanged.
+
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
               resolved from Development after the account default is injected. When
               `environment` is supplied, it must be `"development"`.
@@ -255,7 +270,7 @@ class SchemasResource(SyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `item_type` but received {item_type!r}")
         return self._put(
             path_template("/v1/schemas/{item_type}/validate", item_type=item_type),
-            body=maybe_transform(body, schema_validate_params.SchemaValidateParams),
+            body=maybe_transform({"schema": schema}, schema_validate_params.SchemaValidateParams),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -270,7 +285,7 @@ class SchemasResource(SyncAPIResource):
                     schema_validate_params.SchemaValidateParams,
                 ),
             ),
-            cast_to=object,
+            cast_to=SchemaValidateResponse,
         )
 
 
@@ -307,7 +322,7 @@ class AsyncSchemasResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> object:
+    ) -> SchemaRetrieveResponse:
         """
         Retrieve the configuration for an item schema (`user`, `tenant`, or `object`) in
         a given environment, including all of its configured properties.
@@ -347,7 +362,7 @@ class AsyncSchemasResource(AsyncAPIResource):
                     schema_retrieve_params.SchemaRetrieveParams,
                 ),
             ),
-            cast_to=object,
+            cast_to=SchemaRetrieveResponse,
         )
 
     async def list(
@@ -408,17 +423,17 @@ class AsyncSchemasResource(AsyncAPIResource):
         self,
         item_type: str,
         *,
+        schema: ItemSchemaRequestParam,
         branch: str | Omit = omit,
         collection: str | Omit = omit,
         environment: str | Omit = omit,
-        body: object | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> object:
+    ) -> SchemaUpsertResponse:
         """Applies changes for the item schema properties in the request.
 
         Omitted
@@ -430,6 +445,9 @@ class AsyncSchemasResource(AsyncAPIResource):
         or already has a description requires both.
 
         Args:
+          schema: The item schema properties to change. Properties that aren't listed are left
+              unchanged.
+
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
               resolved from Development after the account default is injected. When
               `environment` is supplied, it must be `"development"`.
@@ -450,7 +468,7 @@ class AsyncSchemasResource(AsyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `item_type` but received {item_type!r}")
         return await self._put(
             path_template("/v1/schemas/{item_type}", item_type=item_type),
-            body=await async_maybe_transform(body, schema_upsert_params.SchemaUpsertParams),
+            body=await async_maybe_transform({"schema": schema}, schema_upsert_params.SchemaUpsertParams),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -465,29 +483,32 @@ class AsyncSchemasResource(AsyncAPIResource):
                     schema_upsert_params.SchemaUpsertParams,
                 ),
             ),
-            cast_to=object,
+            cast_to=SchemaUpsertResponse,
         )
 
     async def validate(
         self,
         item_type: str,
         *,
+        schema: ItemSchemaRequestParam,
         branch: str | Omit = omit,
         collection: str | Omit = omit,
         environment: str | Omit = omit,
-        body: object | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> object:
+    ) -> SchemaValidateResponse:
         """
         Checks an item schema configuration payload and reports which permissions it
         would require, without saving any changes.
 
         Args:
+          schema: The item schema properties to change. Properties that aren't listed are left
+              unchanged.
+
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
               resolved from Development after the account default is injected. When
               `environment` is supplied, it must be `"development"`.
@@ -508,7 +529,7 @@ class AsyncSchemasResource(AsyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `item_type` but received {item_type!r}")
         return await self._put(
             path_template("/v1/schemas/{item_type}/validate", item_type=item_type),
-            body=await async_maybe_transform(body, schema_validate_params.SchemaValidateParams),
+            body=await async_maybe_transform({"schema": schema}, schema_validate_params.SchemaValidateParams),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -523,7 +544,7 @@ class AsyncSchemasResource(AsyncAPIResource):
                     schema_validate_params.SchemaValidateParams,
                 ),
             ),
-            cast_to=object,
+            cast_to=SchemaValidateResponse,
         )
 
 

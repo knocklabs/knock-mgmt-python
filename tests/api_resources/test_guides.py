@@ -44,6 +44,7 @@ class TestGuides:
             branch="feature-branch",
             environment="development",
             hide_uncommitted_changes=True,
+            include_json_schema=True,
         )
         assert_matches_type(Guide, guide, path=["response"])
 
@@ -97,6 +98,7 @@ class TestGuides:
             branch="feature-branch",
             environment="development",
             hide_uncommitted_changes=True,
+            include_json_schema=True,
             limit=0,
         )
         assert_matches_type(SyncEntriesCursor[Guide], guide, path=["response"])
@@ -422,6 +424,13 @@ class TestGuides:
                         "schema_key": "tooltip",
                         "schema_semver": "1.0.0",
                         "schema_variant_key": "default",
+                        "json_schema": {
+                            "additionalProperties": "bar",
+                            "properties": "bar",
+                            "required": "bar",
+                            "title": "bar",
+                            "type": "bar",
+                        },
                         "name": "Welcome to the App",
                         "values": {"text_field": "bar"},
                     }
@@ -433,8 +442,14 @@ class TestGuides:
                         "search": "tab=settings",
                     }
                 ],
-                "archived_at": parse_datetime("2019-12-27T18:11:19.117Z"),
-                "deleted_at": parse_datetime("2019-12-27T18:11:19.117Z"),
+                "activation_url_rules": [
+                    {
+                        "argument": "/dashboard",
+                        "directive": "allow",
+                        "operator": "contains",
+                        "variable": "pathname",
+                    }
+                ],
                 "description": "A guide to help users get started with the application",
                 "guide_audience_conditions": {
                     "all": [
@@ -445,8 +460,10 @@ class TestGuides:
                         }
                     ]
                 },
+                "scoped_per_tenant": True,
                 "tags": ["string"],
                 "target_audience_key": "target_audience_key",
+                "target_audience_strict_tenancy": True,
                 "target_property_conditions": {
                     "all": [
                         {
@@ -571,6 +588,13 @@ class TestGuides:
                         "schema_key": "tooltip",
                         "schema_semver": "1.0.0",
                         "schema_variant_key": "default",
+                        "json_schema": {
+                            "additionalProperties": "bar",
+                            "properties": "bar",
+                            "required": "bar",
+                            "title": "bar",
+                            "type": "bar",
+                        },
                         "name": "Welcome to the App",
                         "values": {"text_field": "bar"},
                     }
@@ -582,8 +606,14 @@ class TestGuides:
                         "search": "tab=settings",
                     }
                 ],
-                "archived_at": parse_datetime("2019-12-27T18:11:19.117Z"),
-                "deleted_at": parse_datetime("2019-12-27T18:11:19.117Z"),
+                "activation_url_rules": [
+                    {
+                        "argument": "/dashboard",
+                        "directive": "allow",
+                        "operator": "contains",
+                        "variable": "pathname",
+                    }
+                ],
                 "description": "A guide to help users get started with the application",
                 "guide_audience_conditions": {
                     "all": [
@@ -594,8 +624,10 @@ class TestGuides:
                         }
                     ]
                 },
+                "scoped_per_tenant": True,
                 "tags": ["string"],
                 "target_audience_key": "target_audience_key",
+                "target_audience_strict_tenancy": True,
                 "target_property_conditions": {
                     "all": [
                         {
@@ -704,6 +736,7 @@ class TestAsyncGuides:
             branch="feature-branch",
             environment="development",
             hide_uncommitted_changes=True,
+            include_json_schema=True,
         )
         assert_matches_type(Guide, guide, path=["response"])
 
@@ -757,6 +790,7 @@ class TestAsyncGuides:
             branch="feature-branch",
             environment="development",
             hide_uncommitted_changes=True,
+            include_json_schema=True,
             limit=0,
         )
         assert_matches_type(AsyncEntriesCursor[Guide], guide, path=["response"])
@@ -1082,6 +1116,13 @@ class TestAsyncGuides:
                         "schema_key": "tooltip",
                         "schema_semver": "1.0.0",
                         "schema_variant_key": "default",
+                        "json_schema": {
+                            "additionalProperties": "bar",
+                            "properties": "bar",
+                            "required": "bar",
+                            "title": "bar",
+                            "type": "bar",
+                        },
                         "name": "Welcome to the App",
                         "values": {"text_field": "bar"},
                     }
@@ -1093,8 +1134,14 @@ class TestAsyncGuides:
                         "search": "tab=settings",
                     }
                 ],
-                "archived_at": parse_datetime("2019-12-27T18:11:19.117Z"),
-                "deleted_at": parse_datetime("2019-12-27T18:11:19.117Z"),
+                "activation_url_rules": [
+                    {
+                        "argument": "/dashboard",
+                        "directive": "allow",
+                        "operator": "contains",
+                        "variable": "pathname",
+                    }
+                ],
                 "description": "A guide to help users get started with the application",
                 "guide_audience_conditions": {
                     "all": [
@@ -1105,8 +1152,10 @@ class TestAsyncGuides:
                         }
                     ]
                 },
+                "scoped_per_tenant": True,
                 "tags": ["string"],
                 "target_audience_key": "target_audience_key",
+                "target_audience_strict_tenancy": True,
                 "target_property_conditions": {
                     "all": [
                         {
@@ -1231,6 +1280,13 @@ class TestAsyncGuides:
                         "schema_key": "tooltip",
                         "schema_semver": "1.0.0",
                         "schema_variant_key": "default",
+                        "json_schema": {
+                            "additionalProperties": "bar",
+                            "properties": "bar",
+                            "required": "bar",
+                            "title": "bar",
+                            "type": "bar",
+                        },
                         "name": "Welcome to the App",
                         "values": {"text_field": "bar"},
                     }
@@ -1242,8 +1298,14 @@ class TestAsyncGuides:
                         "search": "tab=settings",
                     }
                 ],
-                "archived_at": parse_datetime("2019-12-27T18:11:19.117Z"),
-                "deleted_at": parse_datetime("2019-12-27T18:11:19.117Z"),
+                "activation_url_rules": [
+                    {
+                        "argument": "/dashboard",
+                        "directive": "allow",
+                        "operator": "contains",
+                        "variable": "pathname",
+                    }
+                ],
                 "description": "A guide to help users get started with the application",
                 "guide_audience_conditions": {
                     "all": [
@@ -1254,8 +1316,10 @@ class TestAsyncGuides:
                         }
                     ]
                 },
+                "scoped_per_tenant": True,
                 "tags": ["string"],
                 "target_audience_key": "target_audience_key",
+                "target_audience_strict_tenancy": True,
                 "target_property_conditions": {
                     "all": [
                         {

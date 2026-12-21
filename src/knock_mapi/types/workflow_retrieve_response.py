@@ -83,9 +83,6 @@ class WorkflowRetrieveResponse(BaseModel):
     Not to be confused with an external user (recipient) of a workflow.
     """
 
-    deleted_at: Optional[datetime] = None
-    """The timestamp of when the workflow was deleted. (read-only)."""
-
     description: Optional[str] = None
     """An arbitrary string attached to a workflow object.
 

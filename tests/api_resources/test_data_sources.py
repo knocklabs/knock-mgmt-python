@@ -281,9 +281,12 @@ class TestDataSources:
     @parametrize
     def test_method_list_sources_with_all_params(self, client: KnockMgmt) -> None:
         data_source = client.data_sources.list_sources(
+            after="after",
             annotate=True,
+            before="before",
             environment="development",
             include=["environment_settings"],
+            limit=0,
         )
         assert_matches_type(SourcesResponse, data_source, path=["response"])
 
@@ -825,9 +828,12 @@ class TestAsyncDataSources:
     @parametrize
     async def test_method_list_sources_with_all_params(self, async_client: AsyncKnockMgmt) -> None:
         data_source = await async_client.data_sources.list_sources(
+            after="after",
             annotate=True,
+            before="before",
             environment="development",
             include=["environment_settings"],
+            limit=0,
         )
         assert_matches_type(SourcesResponse, data_source, path=["response"])
 

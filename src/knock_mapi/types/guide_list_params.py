@@ -35,5 +35,11 @@ class GuideListParams(TypedDict, total=False):
     and uncommitted changes will be returned.
     """
 
+    include_json_schema: bool
+    """
+    Whether to include a `json_schema` for each step's `values`, built from its
+    message type variant.
+    """
+
     limit: int
     """The number of entries to fetch per-page."""

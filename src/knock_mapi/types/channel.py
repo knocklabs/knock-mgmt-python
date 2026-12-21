@@ -57,6 +57,9 @@ class Channel(BaseModel):
     parameter or when retrieving a single channel.
     """
 
+    visibility: Optional[Literal["user", "system"]] = None
+    """Whether the channel was created by a user or is managed by Knock (`system`)."""
+
     visible_in: Optional[List[Literal["workflow", "broadcast"]]] = None
     """The resources where this channel is visible as a step destination (e.g.
 

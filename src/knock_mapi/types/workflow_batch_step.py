@@ -5,6 +5,7 @@ from typing_extensions import Literal
 
 from .._models import BaseModel
 from .duration import Duration
+from .condition_group import ConditionGroup
 
 __all__ = ["WorkflowBatchStep", "Settings"]
 
@@ -80,6 +81,9 @@ class WorkflowBatchStep(BaseModel):
 
     type: Literal["batch"]
     """The type of the workflow step."""
+
+    conditions: Optional[ConditionGroup] = None
+    """A group of conditions to be evaluated."""
 
     description: Optional[str] = None
     """An arbitrary string attached to a workflow step.

@@ -46,5 +46,11 @@ class SourceEventActionMapping(BaseModel):
     updated_at: datetime
     """The timestamp of when the mapping was last updated."""
 
+    id: Optional[str] = None
+    """The ID of the mapping.
+
+    Pass it back in an upsert to update this mapping instead of adding a new one.
+    """
+
     action_parameters: Optional[Dict[str, object]] = None
     """The action-specific parameters for the mapping."""

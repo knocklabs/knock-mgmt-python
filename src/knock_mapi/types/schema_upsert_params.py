@@ -2,12 +2,20 @@
 
 from __future__ import annotations
 
-from typing_extensions import TypedDict
+from typing_extensions import Required, TypedDict
+
+from .item_schema_request_param import ItemSchemaRequestParam
 
 __all__ = ["SchemaUpsertParams"]
 
 
 class SchemaUpsertParams(TypedDict, total=False):
+    schema: Required[ItemSchemaRequestParam]
+    """The item schema properties to change.
+
+    Properties that aren't listed are left unchanged.
+    """
+
     branch: str
     """The slug of a branch to use.
 
@@ -21,5 +29,3 @@ class SchemaUpsertParams(TypedDict, total=False):
 
     environment: str
     """The environment slug. When omitted, the account's default environment is used."""
-
-    body: object

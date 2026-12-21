@@ -8,9 +8,12 @@ import httpx
 
 from ..types import (
     translation_list_params,
+    translation_delete_params,
     translation_upsert_params,
+    translation_discard_params,
     translation_retrieve_params,
     translation_validate_params,
+    translation_unarchive_params,
 )
 from .._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
 from .._utils import path_template, maybe_transform, async_maybe_transform
@@ -26,9 +29,12 @@ from ..pagination import SyncEntriesCursor, AsyncEntriesCursor
 from .._base_client import AsyncPaginator, make_request_options
 from ..types.translation import Translation
 from ..types.translation_request_param import TranslationRequestParam
+from ..types.translation_delete_response import TranslationDeleteResponse
 from ..types.translation_upsert_response import TranslationUpsertResponse
+from ..types.translation_discard_response import TranslationDiscardResponse
 from ..types.translation_retrieve_response import TranslationRetrieveResponse
 from ..types.translation_validate_response import TranslationValidateResponse
+from ..types.translation_unarchive_response import TranslationUnarchiveResponse
 
 __all__ = ["TranslationsResource", "AsyncTranslationsResource"]
 
@@ -215,6 +221,208 @@ class TranslationsResource(SyncAPIResource):
                 ),
             ),
             model=Translation,
+        )
+
+    def delete(
+        self,
+        locale_code: str,
+        *,
+        environment: str | Omit = omit,
+        namespace: str | Omit = omit,
+        tenant: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> TranslationDeleteResponse:
+        """
+        Archives a translation, identified by its locale code, namespace and tenant,
+        across all environments, not only the one in the request. The token needs the
+        `translations:manage` permission in every environment that holds a copy of the
+        translation.
+
+        Archiving renames the translation's locale code in every environment, so a new
+        translation can use it. Templates that use the translation's keys fall back to
+        the base language or default locale, when one exists. Restore it with the
+        unarchive endpoint, using its original locale code.
+
+        Returns a 404 when no live translation matches, including when it's already
+        archived.
+
+        Args:
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          namespace: The namespace of the translation. Omit it for a translation without one.
+
+          tenant: The tenant of the translation. Omit it for a translation without one.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not locale_code:
+            raise ValueError(f"Expected a non-empty value for `locale_code` but received {locale_code!r}")
+        return self._delete(
+            path_template("/v1/translations/{locale_code}", locale_code=locale_code),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "environment": environment,
+                        "namespace": namespace,
+                        "tenant": tenant,
+                    },
+                    translation_delete_params.TranslationDeleteParams,
+                ),
+            ),
+            cast_to=TranslationDeleteResponse,
+        )
+
+    def discard(
+        self,
+        locale_code: str,
+        *,
+        branch: str | Omit = omit,
+        environment: str | Omit = omit,
+        format: Literal["json", "po"] | Omit = omit,
+        namespace: str | Omit = omit,
+        tenant: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> TranslationDiscardResponse:
+        """
+        Discards the uncommitted changes to a translation in a given environment,
+        returning it to its last committed version. Other environments aren't changed.
+
+        Returns the translation unchanged when it has no uncommitted changes. Returns a
+        422 when the translation has never been committed, or can't be changed in the
+        environment.
+
+        Args:
+          branch: The slug of a branch to use. When `environment` is omitted, the branch is
+              resolved from Development after the account default is injected. When
+              `environment` is supplied, it must be `"development"`.
+
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          format: Optionally specify the returned content format. Supports 'json' and 'po'.
+              Defaults to 'json'.
+
+          namespace: The namespace of the translation. Omit it for a translation without one.
+
+          tenant: The tenant of the translation. Omit it for a translation without one.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not locale_code:
+            raise ValueError(f"Expected a non-empty value for `locale_code` but received {locale_code!r}")
+        return self._put(
+            path_template("/v1/translations/{locale_code}/discard", locale_code=locale_code),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "branch": branch,
+                        "environment": environment,
+                        "format": format,
+                        "namespace": namespace,
+                        "tenant": tenant,
+                    },
+                    translation_discard_params.TranslationDiscardParams,
+                ),
+            ),
+            cast_to=TranslationDiscardResponse,
+        )
+
+    def unarchive(
+        self,
+        locale_code: str,
+        *,
+        environment: str | Omit = omit,
+        format: Literal["json", "po"] | Omit = omit,
+        namespace: str | Omit = omit,
+        tenant: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> TranslationUnarchiveResponse:
+        """
+        Restores an archived translation by its original locale code, namespace and
+        tenant, with every copy archived alongside it in other environments. The token
+        needs the `translations:manage` permission in every environment that holds a
+        copy of the archived translation.
+
+        When the translation was archived more than once, the most recent archive in the
+        environment is restored.
+
+        Returns a 404 when the translation isn't archived in the environment, including
+        when an earlier or concurrent request already restored it. Returns a 422 with
+        the code `key_in_use` when a live translation in any environment uses the locale
+        code, namespace and tenant.
+
+        Args:
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          format: Optionally specify the returned content format. Supports 'json' and 'po'.
+              Defaults to 'json'.
+
+          namespace: The namespace of the translation. Omit it for a translation without one.
+
+          tenant: The tenant of the translation. Omit it for a translation without one.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not locale_code:
+            raise ValueError(f"Expected a non-empty value for `locale_code` but received {locale_code!r}")
+        return self._put(
+            path_template("/v1/translations/{locale_code}/unarchive", locale_code=locale_code),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "environment": environment,
+                        "format": format,
+                        "namespace": namespace,
+                        "tenant": tenant,
+                    },
+                    translation_unarchive_params.TranslationUnarchiveParams,
+                ),
+            ),
+            cast_to=TranslationUnarchiveResponse,
         )
 
     def upsert(
@@ -561,6 +769,208 @@ class AsyncTranslationsResource(AsyncAPIResource):
             model=Translation,
         )
 
+    async def delete(
+        self,
+        locale_code: str,
+        *,
+        environment: str | Omit = omit,
+        namespace: str | Omit = omit,
+        tenant: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> TranslationDeleteResponse:
+        """
+        Archives a translation, identified by its locale code, namespace and tenant,
+        across all environments, not only the one in the request. The token needs the
+        `translations:manage` permission in every environment that holds a copy of the
+        translation.
+
+        Archiving renames the translation's locale code in every environment, so a new
+        translation can use it. Templates that use the translation's keys fall back to
+        the base language or default locale, when one exists. Restore it with the
+        unarchive endpoint, using its original locale code.
+
+        Returns a 404 when no live translation matches, including when it's already
+        archived.
+
+        Args:
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          namespace: The namespace of the translation. Omit it for a translation without one.
+
+          tenant: The tenant of the translation. Omit it for a translation without one.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not locale_code:
+            raise ValueError(f"Expected a non-empty value for `locale_code` but received {locale_code!r}")
+        return await self._delete(
+            path_template("/v1/translations/{locale_code}", locale_code=locale_code),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "environment": environment,
+                        "namespace": namespace,
+                        "tenant": tenant,
+                    },
+                    translation_delete_params.TranslationDeleteParams,
+                ),
+            ),
+            cast_to=TranslationDeleteResponse,
+        )
+
+    async def discard(
+        self,
+        locale_code: str,
+        *,
+        branch: str | Omit = omit,
+        environment: str | Omit = omit,
+        format: Literal["json", "po"] | Omit = omit,
+        namespace: str | Omit = omit,
+        tenant: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> TranslationDiscardResponse:
+        """
+        Discards the uncommitted changes to a translation in a given environment,
+        returning it to its last committed version. Other environments aren't changed.
+
+        Returns the translation unchanged when it has no uncommitted changes. Returns a
+        422 when the translation has never been committed, or can't be changed in the
+        environment.
+
+        Args:
+          branch: The slug of a branch to use. When `environment` is omitted, the branch is
+              resolved from Development after the account default is injected. When
+              `environment` is supplied, it must be `"development"`.
+
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          format: Optionally specify the returned content format. Supports 'json' and 'po'.
+              Defaults to 'json'.
+
+          namespace: The namespace of the translation. Omit it for a translation without one.
+
+          tenant: The tenant of the translation. Omit it for a translation without one.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not locale_code:
+            raise ValueError(f"Expected a non-empty value for `locale_code` but received {locale_code!r}")
+        return await self._put(
+            path_template("/v1/translations/{locale_code}/discard", locale_code=locale_code),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "branch": branch,
+                        "environment": environment,
+                        "format": format,
+                        "namespace": namespace,
+                        "tenant": tenant,
+                    },
+                    translation_discard_params.TranslationDiscardParams,
+                ),
+            ),
+            cast_to=TranslationDiscardResponse,
+        )
+
+    async def unarchive(
+        self,
+        locale_code: str,
+        *,
+        environment: str | Omit = omit,
+        format: Literal["json", "po"] | Omit = omit,
+        namespace: str | Omit = omit,
+        tenant: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> TranslationUnarchiveResponse:
+        """
+        Restores an archived translation by its original locale code, namespace and
+        tenant, with every copy archived alongside it in other environments. The token
+        needs the `translations:manage` permission in every environment that holds a
+        copy of the archived translation.
+
+        When the translation was archived more than once, the most recent archive in the
+        environment is restored.
+
+        Returns a 404 when the translation isn't archived in the environment, including
+        when an earlier or concurrent request already restored it. Returns a 422 with
+        the code `key_in_use` when a live translation in any environment uses the locale
+        code, namespace and tenant.
+
+        Args:
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          format: Optionally specify the returned content format. Supports 'json' and 'po'.
+              Defaults to 'json'.
+
+          namespace: The namespace of the translation. Omit it for a translation without one.
+
+          tenant: The tenant of the translation. Omit it for a translation without one.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not locale_code:
+            raise ValueError(f"Expected a non-empty value for `locale_code` but received {locale_code!r}")
+        return await self._put(
+            path_template("/v1/translations/{locale_code}/unarchive", locale_code=locale_code),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "environment": environment,
+                        "format": format,
+                        "namespace": namespace,
+                        "tenant": tenant,
+                    },
+                    translation_unarchive_params.TranslationUnarchiveParams,
+                ),
+            ),
+            cast_to=TranslationUnarchiveResponse,
+        )
+
     async def upsert(
         self,
         locale_code: str,
@@ -735,6 +1145,15 @@ class TranslationsResourceWithRawResponse:
         self.list = to_raw_response_wrapper(
             translations.list,
         )
+        self.delete = to_raw_response_wrapper(
+            translations.delete,
+        )
+        self.discard = to_raw_response_wrapper(
+            translations.discard,
+        )
+        self.unarchive = to_raw_response_wrapper(
+            translations.unarchive,
+        )
         self.upsert = to_raw_response_wrapper(
             translations.upsert,
         )
@@ -752,6 +1171,15 @@ class AsyncTranslationsResourceWithRawResponse:
         )
         self.list = async_to_raw_response_wrapper(
             translations.list,
+        )
+        self.delete = async_to_raw_response_wrapper(
+            translations.delete,
+        )
+        self.discard = async_to_raw_response_wrapper(
+            translations.discard,
+        )
+        self.unarchive = async_to_raw_response_wrapper(
+            translations.unarchive,
         )
         self.upsert = async_to_raw_response_wrapper(
             translations.upsert,
@@ -771,6 +1199,15 @@ class TranslationsResourceWithStreamingResponse:
         self.list = to_streamed_response_wrapper(
             translations.list,
         )
+        self.delete = to_streamed_response_wrapper(
+            translations.delete,
+        )
+        self.discard = to_streamed_response_wrapper(
+            translations.discard,
+        )
+        self.unarchive = to_streamed_response_wrapper(
+            translations.unarchive,
+        )
         self.upsert = to_streamed_response_wrapper(
             translations.upsert,
         )
@@ -788,6 +1225,15 @@ class AsyncTranslationsResourceWithStreamingResponse:
         )
         self.list = async_to_streamed_response_wrapper(
             translations.list,
+        )
+        self.delete = async_to_streamed_response_wrapper(
+            translations.delete,
+        )
+        self.discard = async_to_streamed_response_wrapper(
+            translations.discard,
+        )
+        self.unarchive = async_to_streamed_response_wrapper(
+            translations.unarchive,
         )
         self.upsert = async_to_streamed_response_wrapper(
             translations.upsert,

@@ -93,8 +93,11 @@ class WorkflowsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> WorkflowRetrieveResponse:
-        """
-        Retrieve a workflow by its key in a given environment.
+        """Retrieve a workflow by its key in a given environment.
+
+        HTTP fetch steps omit
+        `url`, `body`, `headers`, `query_params` and `signing_key` from their settings
+        unless the token has the `workflows:manage` permission in the environment.
 
         Args:
           annotate: Whether to annotate the resource. Only used in the Knock CLI.
@@ -158,7 +161,9 @@ class WorkflowsResource(SyncAPIResource):
         """Returns a paginated list of workflows available in a given environment.
 
         The
-        workflows are returned alphabetically by `key`.
+        workflows are returned alphabetically by `key`. HTTP fetch steps omit `url`,
+        `body`, `headers`, `query_params` and `signing_key` from their settings unless
+        the token has the `workflows:manage` permission in the environment.
 
         Args:
           after: The cursor to fetch entries after.
@@ -709,8 +714,11 @@ class AsyncWorkflowsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> WorkflowRetrieveResponse:
-        """
-        Retrieve a workflow by its key in a given environment.
+        """Retrieve a workflow by its key in a given environment.
+
+        HTTP fetch steps omit
+        `url`, `body`, `headers`, `query_params` and `signing_key` from their settings
+        unless the token has the `workflows:manage` permission in the environment.
 
         Args:
           annotate: Whether to annotate the resource. Only used in the Knock CLI.
@@ -774,7 +782,9 @@ class AsyncWorkflowsResource(AsyncAPIResource):
         """Returns a paginated list of workflows available in a given environment.
 
         The
-        workflows are returned alphabetically by `key`.
+        workflows are returned alphabetically by `key`. HTTP fetch steps omit `url`,
+        `body`, `headers`, `query_params` and `signing_key` from their settings unless
+        the token has the `workflows:manage` permission in the environment.
 
         Args:
           after: The cursor to fetch entries after.

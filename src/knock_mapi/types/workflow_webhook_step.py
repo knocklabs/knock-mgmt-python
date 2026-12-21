@@ -50,6 +50,12 @@ class WorkflowWebhookStep(BaseModel):
     conditions: Optional[ConditionGroup] = None
     """A group of conditions to be evaluated."""
 
+    data_input_values_str: Optional[str] = None
+    """A JSON string of input values for this step.
+
+    Validated against the input schema of the step's channel.
+    """
+
     description: Optional[str] = None
     """An arbitrary string attached to a workflow step.
 

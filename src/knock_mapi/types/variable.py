@@ -27,10 +27,22 @@ class Variable(BaseModel):
     description: Optional[str] = None
     """The description of the variable."""
 
+    environment: Optional[str] = None
+    """The slug of the environment the value belongs to.
+
+    Only present for environment-scoped responses.
+    """
+
     environment_values: Optional[Dict[str, Optional[str]]] = None
     """A map of environment slugs to their override values.
 
     Only present for project-scoped responses.
+    """
+
+    owner: Optional[Literal["user", "system"]] = None
+    """Whether the variable was created by a user or is managed by Knock (`system`).
+
+    Only present for environment-scoped responses.
     """
 
     value: Optional[str] = None

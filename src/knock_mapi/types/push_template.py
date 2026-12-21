@@ -36,5 +36,5 @@ class PushTemplate(BaseModel):
     text_body: str
     """The body of the push notification."""
 
-    title: str
-    """The title of the push notification."""
+    title: Optional[str] = None
+    """The title of the push notification. Omitted when not set."""

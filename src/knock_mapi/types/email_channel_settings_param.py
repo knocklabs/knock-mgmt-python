@@ -20,6 +20,12 @@ class EmailChannelSettingsParam(TypedDict, total=False):
     cc_address: Optional[str]
     """The CC address on email notifications. Supports liquid."""
 
+    css_inlining_enabled: bool
+    """
+    Whether Knock inlines CSS styles into HTML elements for better email client
+    compatibility. Defaults to `true`.
+    """
+
     from_address: Optional[str]
     """The email address from which this channel will send. Supports liquid."""
 

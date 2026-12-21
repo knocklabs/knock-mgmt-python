@@ -2,14 +2,13 @@
 
 from __future__ import annotations
 
-from typing import Union, Iterable, Optional
-from datetime import datetime
-from typing_extensions import Required, Annotated, TypedDict
+from typing import Iterable, Optional
+from typing_extensions import Required, TypedDict
 
 from .._types import SequenceNotStr
-from .._utils import PropertyInfo
 from .guide_step_param import GuideStepParam
 from .condition_group_param import ConditionGroupParam
+from .guide_activation_url_rule_param import GuideActivationURLRuleParam
 from .guide_activation_url_pattern_param import GuideActivationURLPatternParam
 
 __all__ = ["GuideRequestParam"]
@@ -30,11 +29,11 @@ class GuideRequestParam(TypedDict, total=False):
     activation_url_patterns: Iterable[GuideActivationURLPatternParam]
     """A list of activation url patterns that describe when the guide should be shown."""
 
-    archived_at: Annotated[Union[str, datetime, None], PropertyInfo(format="iso8601")]
-    """The timestamp of when the guide was archived."""
-
-    deleted_at: Annotated[Union[str, datetime, None], PropertyInfo(format="iso8601")]
-    """The timestamp of when the guide was deleted."""
+    activation_url_rules: Iterable[GuideActivationURLRuleParam]
+    """
+    A list of rules on the current URL's pathname that describe when the guide
+    should be shown. Can't be combined with `activation_url_patterns`.
+    """
 
     description: Optional[str]
     """An arbitrary string attached to a guide object.
@@ -46,6 +45,13 @@ class GuideRequestParam(TypedDict, total=False):
     guide_audience_conditions: Optional[ConditionGroupParam]
     """A group of conditions to be evaluated."""
 
+    scoped_per_tenant: bool
+    """
+    Whether engagement with the guide (seen, interacted, archived) is tracked per
+    tenant rather than once per user. Only available when per-tenant guide scoping
+    is enabled for the account.
+    """
+
     tags: SequenceNotStr[str]
     """Use tags to organize resources internally within your account.
 
@@ -56,6 +62,12 @@ class GuideRequestParam(TypedDict, total=False):
     """The key of the target audience for the guide.
 
     When not set, will default to targeting all users.
+    """
+
+    target_audience_strict_tenancy: bool
+    """
+    Whether a user must be a member of the target audience within the current tenant
+    to see the guide. Only returned when `target_audience_key` is set.
     """
 
     target_property_conditions: Optional[ConditionGroupParam]

@@ -26,6 +26,12 @@ class GuideStep(BaseModel):
     schema_variant_key: str
     """The key of the template schema variant to use."""
 
+    json_schema: Optional[Dict[str, object]] = None
+    """A JSON Schema for the step's `values`, built from its message type variant.
+
+    Only returned when the request sets `include_json_schema=true`.
+    """
+
     name: Optional[str] = None
     """A name for the step."""
 

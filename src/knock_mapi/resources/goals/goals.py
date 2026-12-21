@@ -80,6 +80,7 @@ class GoalsResource(SyncAPIResource):
         annotate: bool | Omit = omit,
         branch: str | Omit = omit,
         environment: str | Omit = omit,
+        hide_uncommitted_changes: bool | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -98,6 +99,9 @@ class GoalsResource(SyncAPIResource):
               `environment` is supplied, it must be `"development"`.
 
           environment: The environment slug. When omitted, the account's default environment is used.
+
+          hide_uncommitted_changes: Whether to hide uncommitted changes. When true, only committed changes will be
+              returned. When false, both committed and uncommitted changes will be returned.
 
           extra_headers: Send extra headers
 
@@ -121,6 +125,7 @@ class GoalsResource(SyncAPIResource):
                         "annotate": annotate,
                         "branch": branch,
                         "environment": environment,
+                        "hide_uncommitted_changes": hide_uncommitted_changes,
                     },
                     goal_retrieve_params.GoalRetrieveParams,
                 ),
@@ -136,6 +141,7 @@ class GoalsResource(SyncAPIResource):
         before: str | Omit = omit,
         branch: str | Omit = omit,
         environment: str | Omit = omit,
+        hide_uncommitted_changes: bool | Omit = omit,
         limit: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -159,6 +165,9 @@ class GoalsResource(SyncAPIResource):
               `environment` is supplied, it must be `"development"`.
 
           environment: The environment slug. When omitted, the account's default environment is used.
+
+          hide_uncommitted_changes: Whether to hide uncommitted changes. When true, only committed changes will be
+              returned. When false, both committed and uncommitted changes will be returned.
 
           limit: The number of entries to fetch per-page.
 
@@ -185,6 +194,7 @@ class GoalsResource(SyncAPIResource):
                         "before": before,
                         "branch": branch,
                         "environment": environment,
+                        "hide_uncommitted_changes": hide_uncommitted_changes,
                         "limit": limit,
                     },
                     goal_list_params.GoalListParams,
@@ -428,6 +438,7 @@ class AsyncGoalsResource(AsyncAPIResource):
         annotate: bool | Omit = omit,
         branch: str | Omit = omit,
         environment: str | Omit = omit,
+        hide_uncommitted_changes: bool | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -446,6 +457,9 @@ class AsyncGoalsResource(AsyncAPIResource):
               `environment` is supplied, it must be `"development"`.
 
           environment: The environment slug. When omitted, the account's default environment is used.
+
+          hide_uncommitted_changes: Whether to hide uncommitted changes. When true, only committed changes will be
+              returned. When false, both committed and uncommitted changes will be returned.
 
           extra_headers: Send extra headers
 
@@ -469,6 +483,7 @@ class AsyncGoalsResource(AsyncAPIResource):
                         "annotate": annotate,
                         "branch": branch,
                         "environment": environment,
+                        "hide_uncommitted_changes": hide_uncommitted_changes,
                     },
                     goal_retrieve_params.GoalRetrieveParams,
                 ),
@@ -484,6 +499,7 @@ class AsyncGoalsResource(AsyncAPIResource):
         before: str | Omit = omit,
         branch: str | Omit = omit,
         environment: str | Omit = omit,
+        hide_uncommitted_changes: bool | Omit = omit,
         limit: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -507,6 +523,9 @@ class AsyncGoalsResource(AsyncAPIResource):
               `environment` is supplied, it must be `"development"`.
 
           environment: The environment slug. When omitted, the account's default environment is used.
+
+          hide_uncommitted_changes: Whether to hide uncommitted changes. When true, only committed changes will be
+              returned. When false, both committed and uncommitted changes will be returned.
 
           limit: The number of entries to fetch per-page.
 
@@ -533,6 +552,7 @@ class AsyncGoalsResource(AsyncAPIResource):
                         "before": before,
                         "branch": branch,
                         "environment": environment,
+                        "hide_uncommitted_changes": hide_uncommitted_changes,
                         "limit": limit,
                     },
                     goal_list_params.GoalListParams,

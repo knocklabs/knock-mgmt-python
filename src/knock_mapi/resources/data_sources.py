@@ -318,9 +318,12 @@ class DataSourcesResource(SyncAPIResource):
     def list_sources(
         self,
         *,
+        after: str | Omit = omit,
         annotate: bool | Omit = omit,
+        before: str | Omit = omit,
         environment: str | Omit = omit,
         include: List[Literal["environment_settings"]] | Omit = omit,
+        limit: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -329,14 +332,20 @@ class DataSourcesResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SourcesResponse:
         """
-        Returns connected sources for the project.
+        Returns a paginated list of connected sources for the project.
 
         Args:
+          after: The cursor to fetch entries after.
+
           annotate: Whether to annotate the resource. Only used in the Knock CLI.
+
+          before: The cursor to fetch entries before.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
           include: Associated resources to include in each source. Accepts `environment_settings`.
+
+          limit: The number of entries to fetch per-page.
 
           extra_headers: Send extra headers
 
@@ -355,9 +364,12 @@ class DataSourcesResource(SyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "after": after,
                         "annotate": annotate,
+                        "before": before,
                         "environment": environment,
                         "include": include,
+                        "limit": limit,
                     },
                     data_source_list_sources_params.DataSourceListSourcesParams,
                 ),
@@ -835,9 +847,12 @@ class AsyncDataSourcesResource(AsyncAPIResource):
     async def list_sources(
         self,
         *,
+        after: str | Omit = omit,
         annotate: bool | Omit = omit,
+        before: str | Omit = omit,
         environment: str | Omit = omit,
         include: List[Literal["environment_settings"]] | Omit = omit,
+        limit: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -846,14 +861,20 @@ class AsyncDataSourcesResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SourcesResponse:
         """
-        Returns connected sources for the project.
+        Returns a paginated list of connected sources for the project.
 
         Args:
+          after: The cursor to fetch entries after.
+
           annotate: Whether to annotate the resource. Only used in the Knock CLI.
+
+          before: The cursor to fetch entries before.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
           include: Associated resources to include in each source. Accepts `environment_settings`.
+
+          limit: The number of entries to fetch per-page.
 
           extra_headers: Send extra headers
 
@@ -872,9 +893,12 @@ class AsyncDataSourcesResource(AsyncAPIResource):
                 timeout=timeout,
                 query=await async_maybe_transform(
                     {
+                        "after": after,
                         "annotate": annotate,
+                        "before": before,
                         "environment": environment,
                         "include": include,
+                        "limit": limit,
                     },
                     data_source_list_sources_params.DataSourceListSourcesParams,
                 ),

@@ -96,9 +96,11 @@ class VariablesResource(SyncAPIResource):
     ) -> SyncEntriesCursor[Variable]:
         """Returns a list of variables.
 
-        When an environment is specified, returns
-        per-environment variables. Otherwise, returns project-scoped variables with
-        per-environment overrides.
+        When an environment is specified, returns a
+        paginated list of that environment's variables, each with its `owner` and
+        `environment`. Otherwise, returns every project-scoped variable with its
+        per-environment overrides in `environment_values`, in a single page that ignores
+        the pagination parameters.
 
         Args:
           after: The cursor to fetch entries after.
@@ -330,9 +332,11 @@ class AsyncVariablesResource(AsyncAPIResource):
     ) -> AsyncPaginator[Variable, AsyncEntriesCursor[Variable]]:
         """Returns a list of variables.
 
-        When an environment is specified, returns
-        per-environment variables. Otherwise, returns project-scoped variables with
-        per-environment overrides.
+        When an environment is specified, returns a
+        paginated list of that environment's variables, each with its `owner` and
+        `environment`. Otherwise, returns every project-scoped variable with its
+        per-environment overrides in `environment_values`, in a single page that ignores
+        the pagination parameters.
 
         Args:
           after: The cursor to fetch entries after.

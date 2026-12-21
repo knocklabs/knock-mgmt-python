@@ -79,9 +79,6 @@ class Workflow(BaseModel):
     conditions: Optional[ConditionGroup] = None
     """A group of conditions to be evaluated."""
 
-    deleted_at: Optional[datetime] = None
-    """The timestamp of when the workflow was deleted. (read-only)."""
-
     description: Optional[str] = None
     """An arbitrary string attached to a workflow object.
 

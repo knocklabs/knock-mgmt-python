@@ -28,3 +28,9 @@ class GuideRetrieveParams(TypedDict, total=False):
     When true, only committed changes will be returned. When false, both committed
     and uncommitted changes will be returned.
     """
+
+    include_json_schema: bool
+    """
+    Whether to include a `json_schema` for each step's `values`, built from its
+    message type variant.
+    """

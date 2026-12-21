@@ -34,9 +34,6 @@ class MessageType(BaseModel):
     owner: Literal["system", "user"]
     """The owner of the message type."""
 
-    preview: str
-    """An HTML/liquid template for the message type preview."""
-
     semver: str
     """The semantic version of the message type."""
 
@@ -52,12 +49,6 @@ class MessageType(BaseModel):
     variants: List[MessageTypeVariant]
     """The variants of the message type."""
 
-    archived_at: Optional[datetime] = None
-    """The timestamp of when the message type was deleted."""
-
-    deleted_at: Optional[datetime] = None
-    """The timestamp of when the message type was deleted."""
-
     description: Optional[str] = None
     """An arbitrary string attached to a message type object.
 
@@ -67,3 +58,6 @@ class MessageType(BaseModel):
 
     icon_name: Optional[str] = None
     """The icon name of the message type."""
+
+    preview: Optional[str] = None
+    """An HTML/liquid template for the message type preview."""

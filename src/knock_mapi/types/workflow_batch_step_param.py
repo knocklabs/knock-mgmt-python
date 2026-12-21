@@ -6,6 +6,7 @@ from typing import Optional
 from typing_extensions import Literal, Required, TypedDict
 
 from .duration_param import DurationParam
+from .condition_group_param import ConditionGroupParam
 
 __all__ = ["WorkflowBatchStepParam", "Settings"]
 
@@ -81,6 +82,9 @@ class WorkflowBatchStepParam(TypedDict, total=False):
 
     type: Required[Literal["batch"]]
     """The type of the workflow step."""
+
+    conditions: Optional[ConditionGroupParam]
+    """A group of conditions to be evaluated."""
 
     description: Optional[str]
     """An arbitrary string attached to a workflow step.

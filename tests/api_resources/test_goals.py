@@ -40,6 +40,7 @@ class TestGoals:
             annotate=True,
             branch="feature-branch",
             environment="development",
+            hide_uncommitted_changes=True,
         )
         assert_matches_type(Goal, goal, path=["response"])
 
@@ -92,6 +93,7 @@ class TestGoals:
             before="before",
             branch="feature-branch",
             environment="development",
+            hide_uncommitted_changes=True,
             limit=0,
         )
         assert_matches_type(SyncEntriesCursor[Goal], goal, path=["response"])
@@ -497,6 +499,7 @@ class TestAsyncGoals:
             annotate=True,
             branch="feature-branch",
             environment="development",
+            hide_uncommitted_changes=True,
         )
         assert_matches_type(Goal, goal, path=["response"])
 
@@ -549,6 +552,7 @@ class TestAsyncGoals:
             before="before",
             branch="feature-branch",
             environment="development",
+            hide_uncommitted_changes=True,
             limit=0,
         )
         assert_matches_type(AsyncEntriesCursor[Goal], goal, path=["response"])

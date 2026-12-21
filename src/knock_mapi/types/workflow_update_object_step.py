@@ -24,6 +24,9 @@ class Settings(BaseModel):
     the object.
     """
 
+    recipient_mode: Optional[Literal["reference"]] = None
+    """How the object to update is chosen. Always `reference` for update object steps."""
+
 
 class WorkflowUpdateObjectStep(BaseModel):
     """An update object step.

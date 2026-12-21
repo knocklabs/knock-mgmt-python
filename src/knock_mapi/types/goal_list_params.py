@@ -28,5 +28,12 @@ class GoalListParams(TypedDict, total=False):
     environment: str
     """The environment slug. When omitted, the account's default environment is used."""
 
+    hide_uncommitted_changes: bool
+    """Whether to hide uncommitted changes.
+
+    When true, only committed changes will be returned. When false, both committed
+    and uncommitted changes will be returned.
+    """
+
     limit: int
     """The number of entries to fetch per-page."""

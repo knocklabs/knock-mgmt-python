@@ -432,6 +432,12 @@ class EmailTemplate(BaseModel):
     when the selected layout is also MJML or when no layout is selected.
     """
 
+    preview_text: Optional[str] = None
+    """The preview text (preheader) that email clients show after the subject line.
+
+    Available to the email layout as `{{ preview_text }}`.
+    """
+
     text_body: Optional[str] = None
     """A text template for the email body.
 

@@ -125,6 +125,9 @@ from knock_mapi.types import (
     Translation,
     TranslationRequest,
     TranslationRetrieveResponse,
+    TranslationDeleteResponse,
+    TranslationDiscardResponse,
+    TranslationUnarchiveResponse,
     TranslationUpsertResponse,
     TranslationValidateResponse,
 )
@@ -134,6 +137,9 @@ Methods:
 
 - <code title="get /v1/translations/{locale_code}">client.translations.<a href="./src/knock_mapi/resources/translations.py">retrieve</a>(locale_code, \*\*<a href="src/knock_mapi/types/translation_retrieve_params.py">params</a>) -> <a href="./src/knock_mapi/types/translation_retrieve_response.py">TranslationRetrieveResponse</a></code>
 - <code title="get /v1/translations">client.translations.<a href="./src/knock_mapi/resources/translations.py">list</a>(\*\*<a href="src/knock_mapi/types/translation_list_params.py">params</a>) -> <a href="./src/knock_mapi/types/translation.py">SyncEntriesCursor[Translation]</a></code>
+- <code title="delete /v1/translations/{locale_code}">client.translations.<a href="./src/knock_mapi/resources/translations.py">delete</a>(locale_code, \*\*<a href="src/knock_mapi/types/translation_delete_params.py">params</a>) -> <a href="./src/knock_mapi/types/translation_delete_response.py">TranslationDeleteResponse</a></code>
+- <code title="put /v1/translations/{locale_code}/discard">client.translations.<a href="./src/knock_mapi/resources/translations.py">discard</a>(locale_code, \*\*<a href="src/knock_mapi/types/translation_discard_params.py">params</a>) -> <a href="./src/knock_mapi/types/translation_discard_response.py">TranslationDiscardResponse</a></code>
+- <code title="put /v1/translations/{locale_code}/unarchive">client.translations.<a href="./src/knock_mapi/resources/translations.py">unarchive</a>(locale_code, \*\*<a href="src/knock_mapi/types/translation_unarchive_params.py">params</a>) -> <a href="./src/knock_mapi/types/translation_unarchive_response.py">TranslationUnarchiveResponse</a></code>
 - <code title="put /v1/translations/{locale_code}">client.translations.<a href="./src/knock_mapi/resources/translations.py">upsert</a>(locale_code, \*\*<a href="src/knock_mapi/types/translation_upsert_params.py">params</a>) -> <a href="./src/knock_mapi/types/translation_upsert_response.py">TranslationUpsertResponse</a></code>
 - <code title="put /v1/translations/{locale_code}/validate">client.translations.<a href="./src/knock_mapi/resources/translations.py">validate</a>(locale_code, \*\*<a href="src/knock_mapi/types/translation_validate_params.py">params</a>) -> <a href="./src/knock_mapi/types/translation_validate_response.py">TranslationValidateResponse</a></code>
 
@@ -395,6 +401,7 @@ Types:
 from knock_mapi.types import (
     Guide,
     GuideActivationURLPattern,
+    GuideActivationURLRule,
     GuideRequest,
     GuideStep,
     GuideActivateResponse,
@@ -477,6 +484,7 @@ from knock_mapi.types import (
     StaticAudience,
     AudienceArchiveResponse,
     AudienceDiscardResponse,
+    AudienceUnarchiveResponse,
     AudienceUpsertResponse,
     AudienceValidateResponse,
 )
@@ -488,6 +496,7 @@ Methods:
 - <code title="get /v1/audiences">client.audiences.<a href="./src/knock_mapi/resources/audiences.py">list</a>(\*\*<a href="src/knock_mapi/types/audience_list_params.py">params</a>) -> <a href="./src/knock_mapi/types/audience.py">SyncEntriesCursor[Audience]</a></code>
 - <code title="delete /v1/audiences/{audience_key}">client.audiences.<a href="./src/knock_mapi/resources/audiences.py">archive</a>(audience_key, \*\*<a href="src/knock_mapi/types/audience_archive_params.py">params</a>) -> <a href="./src/knock_mapi/types/audience_archive_response.py">AudienceArchiveResponse</a></code>
 - <code title="put /v1/audiences/{audience_key}/discard">client.audiences.<a href="./src/knock_mapi/resources/audiences.py">discard</a>(audience_key, \*\*<a href="src/knock_mapi/types/audience_discard_params.py">params</a>) -> <a href="./src/knock_mapi/types/audience_discard_response.py">AudienceDiscardResponse</a></code>
+- <code title="put /v1/audiences/{audience_key}/unarchive">client.audiences.<a href="./src/knock_mapi/resources/audiences.py">unarchive</a>(audience_key, \*\*<a href="src/knock_mapi/types/audience_unarchive_params.py">params</a>) -> <a href="./src/knock_mapi/types/audience_unarchive_response.py">AudienceUnarchiveResponse</a></code>
 - <code title="put /v1/audiences/{audience_key}">client.audiences.<a href="./src/knock_mapi/resources/audiences.py">upsert</a>(audience_key, \*\*<a href="src/knock_mapi/types/audience_upsert_params.py">params</a>) -> <a href="./src/knock_mapi/types/audience_upsert_response.py">AudienceUpsertResponse</a></code>
 - <code title="put /v1/audiences/{audience_key}/validate">client.audiences.<a href="./src/knock_mapi/resources/audiences.py">validate</a>(audience_key, \*\*<a href="src/knock_mapi/types/audience_validate_params.py">params</a>) -> <a href="./src/knock_mapi/types/audience_validate_response.py">AudienceValidateResponse</a></code>
 
@@ -571,15 +580,23 @@ Methods:
 Types:
 
 ```python
-from knock_mapi.types import ItemSchema, SchemaListResponse
+from knock_mapi.types import (
+    ItemSchema,
+    ItemSchemaProperty,
+    ItemSchemaRequest,
+    SchemaRetrieveResponse,
+    SchemaListResponse,
+    SchemaUpsertResponse,
+    SchemaValidateResponse,
+)
 ```
 
 Methods:
 
-- <code title="get /v1/schemas/{item_type}">client.schemas.<a href="./src/knock_mapi/resources/schemas.py">retrieve</a>(item_type, \*\*<a href="src/knock_mapi/types/schema_retrieve_params.py">params</a>) -> object</code>
+- <code title="get /v1/schemas/{item_type}">client.schemas.<a href="./src/knock_mapi/resources/schemas.py">retrieve</a>(item_type, \*\*<a href="src/knock_mapi/types/schema_retrieve_params.py">params</a>) -> <a href="./src/knock_mapi/types/schema_retrieve_response.py">SchemaRetrieveResponse</a></code>
 - <code title="get /v1/schemas">client.schemas.<a href="./src/knock_mapi/resources/schemas.py">list</a>(\*\*<a href="src/knock_mapi/types/schema_list_params.py">params</a>) -> <a href="./src/knock_mapi/types/schema_list_response.py">SchemaListResponse</a></code>
-- <code title="put /v1/schemas/{item_type}">client.schemas.<a href="./src/knock_mapi/resources/schemas.py">upsert</a>(item_type, \*\*<a href="src/knock_mapi/types/schema_upsert_params.py">params</a>) -> object</code>
-- <code title="put /v1/schemas/{item_type}/validate">client.schemas.<a href="./src/knock_mapi/resources/schemas.py">validate</a>(item_type, \*\*<a href="src/knock_mapi/types/schema_validate_params.py">params</a>) -> object</code>
+- <code title="put /v1/schemas/{item_type}">client.schemas.<a href="./src/knock_mapi/resources/schemas.py">upsert</a>(item_type, \*\*<a href="src/knock_mapi/types/schema_upsert_params.py">params</a>) -> <a href="./src/knock_mapi/types/schema_upsert_response.py">SchemaUpsertResponse</a></code>
+- <code title="put /v1/schemas/{item_type}/validate">client.schemas.<a href="./src/knock_mapi/resources/schemas.py">validate</a>(item_type, \*\*<a href="src/knock_mapi/types/schema_validate_params.py">params</a>) -> <a href="./src/knock_mapi/types/schema_validate_response.py">SchemaValidateResponse</a></code>
 
 # PreferenceCenter
 

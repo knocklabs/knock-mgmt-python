@@ -18,23 +18,29 @@ class Translation(BaseModel):
     and translation strings.
     """
 
+    created_at: datetime
+    """The timestamp of when the translation was created."""
+
     format: Literal["json", "po"]
     """
     Indicates whether content is a JSON encoded object string or a string in the PO
     format.
     """
 
-    inserted_at: datetime
-    """The timestamp of when the translation was created."""
-
     locale_code: str
     """The locale code for the translation object."""
 
-    namespace: str
-    """An optional namespace for the translation to help categorize your translations."""
-
     updated_at: datetime
     """The timestamp of when the translation was last updated."""
+
+    environment: Optional[str] = None
+    """The slug of the environment in which the translation exists."""
+
+    namespace: Optional[str] = None
+    """An optional namespace for the translation to help categorize your translations."""
+
+    sha: Optional[str] = None
+    """The SHA hash of the translation data."""
 
     tenant: Optional[str] = None
     """An optional tenant identifier to scope the translation to a specific tenant."""

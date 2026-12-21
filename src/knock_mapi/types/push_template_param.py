@@ -35,5 +35,5 @@ class PushTemplateParam(TypedDict, total=False):
     text_body: Required[str]
     """The body of the push notification."""
 
-    title: Required[str]
-    """The title of the push notification."""
+    title: str
+    """The title of the push notification. Omitted when not set."""

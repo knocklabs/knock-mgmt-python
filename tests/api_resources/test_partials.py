@@ -262,6 +262,7 @@ class TestPartials:
                         },
                     }
                 ],
+                "tags": ["string"],
                 "visual_block_enabled": True,
             },
             branch="feature-branch",
@@ -395,6 +396,7 @@ class TestPartials:
                         },
                     }
                 ],
+                "tags": ["string"],
                 "visual_block_enabled": True,
             },
             allow_empty=True,
@@ -495,6 +497,7 @@ class TestPartials:
                         },
                     }
                 ],
+                "tags": ["string"],
                 "visual_block_enabled": True,
             },
             branch="feature-branch",
@@ -793,6 +796,7 @@ class TestAsyncPartials:
                         },
                     }
                 ],
+                "tags": ["string"],
                 "visual_block_enabled": True,
             },
             branch="feature-branch",
@@ -926,6 +930,7 @@ class TestAsyncPartials:
                         },
                     }
                 ],
+                "tags": ["string"],
                 "visual_block_enabled": True,
             },
             allow_empty=True,
@@ -1026,6 +1031,7 @@ class TestAsyncPartials:
                         },
                     }
                 ],
+                "tags": ["string"],
                 "visual_block_enabled": True,
             },
             branch="feature-branch",

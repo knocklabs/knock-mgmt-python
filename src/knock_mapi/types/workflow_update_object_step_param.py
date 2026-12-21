@@ -25,6 +25,9 @@ class Settings(TypedDict, total=False):
     the object.
     """
 
+    recipient_mode: Literal["reference"]
+    """How the object to update is chosen. Always `reference` for update object steps."""
+
 
 class WorkflowUpdateObjectStepParam(TypedDict, total=False):
     """An update object step.

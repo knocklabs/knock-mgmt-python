@@ -3,6 +3,7 @@
 from typing import Dict, List, Optional
 
 from .._models import BaseModel
+from .shared.page_info import PageInfo
 from .source_environment_settings import SourceEnvironmentSettings
 
 __all__ = ["SourcesResponse", "Entry"]
@@ -35,3 +36,6 @@ class SourcesResponse(BaseModel):
 
     entries: List[Entry]
     """Sources."""
+
+    page_info: PageInfo
+    """The information about a paginated result."""

@@ -44,7 +44,7 @@ class Partial(BaseModel):
     content: str
     """The partial content."""
 
-    inserted_at: datetime
+    created_at: datetime
     """The timestamp of when the partial was created."""
 
     key: str
@@ -81,6 +81,15 @@ class Partial(BaseModel):
 
     input_schema: Optional[List[InputSchema]] = None
     """The field types available for the partial."""
+
+    sha: Optional[str] = None
+    """The SHA hash of the partial data."""
+
+    tags: Optional[List[str]] = None
+    """
+    Tags to organize the partial internally within your account, for example by team
+    or product area.
+    """
 
     visual_block_enabled: Optional[bool] = None
     """Indicates whether the partial can be used in the visual editor.
