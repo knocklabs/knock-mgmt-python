@@ -50,7 +50,11 @@ from knock_mapi.types import (
     BrandingOverrides,
     EmailLayout,
     EmailLayoutRequest,
+    EmailLayoutDeleteResponse,
+    EmailLayoutDefaultResponse,
+    EmailLayoutDiscardResponse,
     EmailLayoutPreviewResponse,
+    EmailLayoutUnarchiveResponse,
     EmailLayoutUpsertResponse,
     EmailLayoutValidateResponse,
 )
@@ -60,7 +64,11 @@ Methods:
 
 - <code title="get /v1/email_layouts/{email_layout_key}">client.email_layouts.<a href="./src/knock_mapi/resources/email_layouts.py">retrieve</a>(email_layout_key, \*\*<a href="src/knock_mapi/types/email_layout_retrieve_params.py">params</a>) -> <a href="./src/knock_mapi/types/email_layout.py">EmailLayout</a></code>
 - <code title="get /v1/email_layouts">client.email_layouts.<a href="./src/knock_mapi/resources/email_layouts.py">list</a>(\*\*<a href="src/knock_mapi/types/email_layout_list_params.py">params</a>) -> <a href="./src/knock_mapi/types/email_layout.py">SyncEntriesCursor[EmailLayout]</a></code>
+- <code title="delete /v1/email_layouts/{email_layout_key}">client.email_layouts.<a href="./src/knock_mapi/resources/email_layouts.py">delete</a>(email_layout_key, \*\*<a href="src/knock_mapi/types/email_layout_delete_params.py">params</a>) -> <a href="./src/knock_mapi/types/email_layout_delete_response.py">EmailLayoutDeleteResponse</a></code>
+- <code title="put /v1/email_layouts/{email_layout_key}/default">client.email_layouts.<a href="./src/knock_mapi/resources/email_layouts.py">default</a>(email_layout_key, \*\*<a href="src/knock_mapi/types/email_layout_default_params.py">params</a>) -> <a href="./src/knock_mapi/types/email_layout_default_response.py">EmailLayoutDefaultResponse</a></code>
+- <code title="put /v1/email_layouts/{email_layout_key}/discard">client.email_layouts.<a href="./src/knock_mapi/resources/email_layouts.py">discard</a>(email_layout_key, \*\*<a href="src/knock_mapi/types/email_layout_discard_params.py">params</a>) -> <a href="./src/knock_mapi/types/email_layout_discard_response.py">EmailLayoutDiscardResponse</a></code>
 - <code title="post /v1/email_layouts/preview">client.email_layouts.<a href="./src/knock_mapi/resources/email_layouts.py">preview</a>(\*\*<a href="src/knock_mapi/types/email_layout_preview_params.py">params</a>) -> <a href="./src/knock_mapi/types/email_layout_preview_response.py">EmailLayoutPreviewResponse</a></code>
+- <code title="put /v1/email_layouts/{email_layout_key}/unarchive">client.email_layouts.<a href="./src/knock_mapi/resources/email_layouts.py">unarchive</a>(email_layout_key, \*\*<a href="src/knock_mapi/types/email_layout_unarchive_params.py">params</a>) -> <a href="./src/knock_mapi/types/email_layout_unarchive_response.py">EmailLayoutUnarchiveResponse</a></code>
 - <code title="put /v1/email_layouts/{email_layout_key}">client.email_layouts.<a href="./src/knock_mapi/resources/email_layouts.py">upsert</a>(email_layout_key, \*\*<a href="src/knock_mapi/types/email_layout_upsert_params.py">params</a>) -> <a href="./src/knock_mapi/types/email_layout_upsert_response.py">EmailLayoutUpsertResponse</a></code>
 - <code title="put /v1/email_layouts/{email_layout_key}/validate">client.email_layouts.<a href="./src/knock_mapi/resources/email_layouts.py">validate</a>(email_layout_key, \*\*<a href="src/knock_mapi/types/email_layout_validate_params.py">params</a>) -> <a href="./src/knock_mapi/types/email_layout_validate_response.py">EmailLayoutValidateResponse</a></code>
 

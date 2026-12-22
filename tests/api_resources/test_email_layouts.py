@@ -11,9 +11,13 @@ from knock_mapi import KnockMgmt, AsyncKnockMgmt
 from tests.utils import assert_matches_type
 from knock_mapi.types import (
     EmailLayout,
+    EmailLayoutDeleteResponse,
     EmailLayoutUpsertResponse,
+    EmailLayoutDefaultResponse,
+    EmailLayoutDiscardResponse,
     EmailLayoutPreviewResponse,
     EmailLayoutValidateResponse,
+    EmailLayoutUnarchiveResponse,
 )
 from knock_mapi.pagination import SyncEntriesCursor, AsyncEntriesCursor
 
@@ -121,6 +125,161 @@ class TestEmailLayouts:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
+    def test_method_delete(self, client: KnockMgmt) -> None:
+        email_layout = client.email_layouts.delete(
+            email_layout_key="email_layout_key",
+        )
+        assert_matches_type(EmailLayoutDeleteResponse, email_layout, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_delete_with_all_params(self, client: KnockMgmt) -> None:
+        email_layout = client.email_layouts.delete(
+            email_layout_key="email_layout_key",
+            environment="development",
+        )
+        assert_matches_type(EmailLayoutDeleteResponse, email_layout, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_delete(self, client: KnockMgmt) -> None:
+        response = client.email_layouts.with_raw_response.delete(
+            email_layout_key="email_layout_key",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        email_layout = response.parse()
+        assert_matches_type(EmailLayoutDeleteResponse, email_layout, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_delete(self, client: KnockMgmt) -> None:
+        with client.email_layouts.with_streaming_response.delete(
+            email_layout_key="email_layout_key",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            email_layout = response.parse()
+            assert_matches_type(EmailLayoutDeleteResponse, email_layout, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_delete(self, client: KnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `email_layout_key` but received ''"):
+            client.email_layouts.with_raw_response.delete(
+                email_layout_key="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_default(self, client: KnockMgmt) -> None:
+        email_layout = client.email_layouts.default(
+            email_layout_key="email_layout_key",
+        )
+        assert_matches_type(EmailLayoutDefaultResponse, email_layout, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_default_with_all_params(self, client: KnockMgmt) -> None:
+        email_layout = client.email_layouts.default(
+            email_layout_key="email_layout_key",
+            branch="feature-branch",
+            environment="development",
+        )
+        assert_matches_type(EmailLayoutDefaultResponse, email_layout, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_default(self, client: KnockMgmt) -> None:
+        response = client.email_layouts.with_raw_response.default(
+            email_layout_key="email_layout_key",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        email_layout = response.parse()
+        assert_matches_type(EmailLayoutDefaultResponse, email_layout, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_default(self, client: KnockMgmt) -> None:
+        with client.email_layouts.with_streaming_response.default(
+            email_layout_key="email_layout_key",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            email_layout = response.parse()
+            assert_matches_type(EmailLayoutDefaultResponse, email_layout, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_default(self, client: KnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `email_layout_key` but received ''"):
+            client.email_layouts.with_raw_response.default(
+                email_layout_key="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_discard(self, client: KnockMgmt) -> None:
+        email_layout = client.email_layouts.discard(
+            email_layout_key="email_layout_key",
+        )
+        assert_matches_type(EmailLayoutDiscardResponse, email_layout, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_discard_with_all_params(self, client: KnockMgmt) -> None:
+        email_layout = client.email_layouts.discard(
+            email_layout_key="email_layout_key",
+            branch="feature-branch",
+            environment="development",
+        )
+        assert_matches_type(EmailLayoutDiscardResponse, email_layout, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_discard(self, client: KnockMgmt) -> None:
+        response = client.email_layouts.with_raw_response.discard(
+            email_layout_key="email_layout_key",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        email_layout = response.parse()
+        assert_matches_type(EmailLayoutDiscardResponse, email_layout, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_discard(self, client: KnockMgmt) -> None:
+        with client.email_layouts.with_streaming_response.discard(
+            email_layout_key="email_layout_key",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            email_layout = response.parse()
+            assert_matches_type(EmailLayoutDiscardResponse, email_layout, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_discard(self, client: KnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `email_layout_key` but received ''"):
+            client.email_layouts.with_raw_response.discard(
+                email_layout_key="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
     def test_method_preview(self, client: KnockMgmt) -> None:
         email_layout = client.email_layouts.preview(
             email_layout={
@@ -211,6 +370,57 @@ class TestEmailLayouts:
             assert_matches_type(EmailLayoutPreviewResponse, email_layout, path=["response"])
 
         assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_unarchive(self, client: KnockMgmt) -> None:
+        email_layout = client.email_layouts.unarchive(
+            email_layout_key="email_layout_key",
+        )
+        assert_matches_type(EmailLayoutUnarchiveResponse, email_layout, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_unarchive_with_all_params(self, client: KnockMgmt) -> None:
+        email_layout = client.email_layouts.unarchive(
+            email_layout_key="email_layout_key",
+            environment="development",
+        )
+        assert_matches_type(EmailLayoutUnarchiveResponse, email_layout, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_unarchive(self, client: KnockMgmt) -> None:
+        response = client.email_layouts.with_raw_response.unarchive(
+            email_layout_key="email_layout_key",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        email_layout = response.parse()
+        assert_matches_type(EmailLayoutUnarchiveResponse, email_layout, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_unarchive(self, client: KnockMgmt) -> None:
+        with client.email_layouts.with_streaming_response.unarchive(
+            email_layout_key="email_layout_key",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            email_layout = response.parse()
+            assert_matches_type(EmailLayoutUnarchiveResponse, email_layout, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_unarchive(self, client: KnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `email_layout_key` but received ''"):
+            client.email_layouts.with_raw_response.unarchive(
+                email_layout_key="",
+            )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -513,6 +723,161 @@ class TestAsyncEmailLayouts:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
+    async def test_method_delete(self, async_client: AsyncKnockMgmt) -> None:
+        email_layout = await async_client.email_layouts.delete(
+            email_layout_key="email_layout_key",
+        )
+        assert_matches_type(EmailLayoutDeleteResponse, email_layout, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_delete_with_all_params(self, async_client: AsyncKnockMgmt) -> None:
+        email_layout = await async_client.email_layouts.delete(
+            email_layout_key="email_layout_key",
+            environment="development",
+        )
+        assert_matches_type(EmailLayoutDeleteResponse, email_layout, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_delete(self, async_client: AsyncKnockMgmt) -> None:
+        response = await async_client.email_layouts.with_raw_response.delete(
+            email_layout_key="email_layout_key",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        email_layout = await response.parse()
+        assert_matches_type(EmailLayoutDeleteResponse, email_layout, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_delete(self, async_client: AsyncKnockMgmt) -> None:
+        async with async_client.email_layouts.with_streaming_response.delete(
+            email_layout_key="email_layout_key",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            email_layout = await response.parse()
+            assert_matches_type(EmailLayoutDeleteResponse, email_layout, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_delete(self, async_client: AsyncKnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `email_layout_key` but received ''"):
+            await async_client.email_layouts.with_raw_response.delete(
+                email_layout_key="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_default(self, async_client: AsyncKnockMgmt) -> None:
+        email_layout = await async_client.email_layouts.default(
+            email_layout_key="email_layout_key",
+        )
+        assert_matches_type(EmailLayoutDefaultResponse, email_layout, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_default_with_all_params(self, async_client: AsyncKnockMgmt) -> None:
+        email_layout = await async_client.email_layouts.default(
+            email_layout_key="email_layout_key",
+            branch="feature-branch",
+            environment="development",
+        )
+        assert_matches_type(EmailLayoutDefaultResponse, email_layout, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_default(self, async_client: AsyncKnockMgmt) -> None:
+        response = await async_client.email_layouts.with_raw_response.default(
+            email_layout_key="email_layout_key",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        email_layout = await response.parse()
+        assert_matches_type(EmailLayoutDefaultResponse, email_layout, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_default(self, async_client: AsyncKnockMgmt) -> None:
+        async with async_client.email_layouts.with_streaming_response.default(
+            email_layout_key="email_layout_key",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            email_layout = await response.parse()
+            assert_matches_type(EmailLayoutDefaultResponse, email_layout, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_default(self, async_client: AsyncKnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `email_layout_key` but received ''"):
+            await async_client.email_layouts.with_raw_response.default(
+                email_layout_key="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_discard(self, async_client: AsyncKnockMgmt) -> None:
+        email_layout = await async_client.email_layouts.discard(
+            email_layout_key="email_layout_key",
+        )
+        assert_matches_type(EmailLayoutDiscardResponse, email_layout, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_discard_with_all_params(self, async_client: AsyncKnockMgmt) -> None:
+        email_layout = await async_client.email_layouts.discard(
+            email_layout_key="email_layout_key",
+            branch="feature-branch",
+            environment="development",
+        )
+        assert_matches_type(EmailLayoutDiscardResponse, email_layout, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_discard(self, async_client: AsyncKnockMgmt) -> None:
+        response = await async_client.email_layouts.with_raw_response.discard(
+            email_layout_key="email_layout_key",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        email_layout = await response.parse()
+        assert_matches_type(EmailLayoutDiscardResponse, email_layout, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_discard(self, async_client: AsyncKnockMgmt) -> None:
+        async with async_client.email_layouts.with_streaming_response.discard(
+            email_layout_key="email_layout_key",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            email_layout = await response.parse()
+            assert_matches_type(EmailLayoutDiscardResponse, email_layout, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_discard(self, async_client: AsyncKnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `email_layout_key` but received ''"):
+            await async_client.email_layouts.with_raw_response.discard(
+                email_layout_key="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
     async def test_method_preview(self, async_client: AsyncKnockMgmt) -> None:
         email_layout = await async_client.email_layouts.preview(
             email_layout={
@@ -603,6 +968,57 @@ class TestAsyncEmailLayouts:
             assert_matches_type(EmailLayoutPreviewResponse, email_layout, path=["response"])
 
         assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_unarchive(self, async_client: AsyncKnockMgmt) -> None:
+        email_layout = await async_client.email_layouts.unarchive(
+            email_layout_key="email_layout_key",
+        )
+        assert_matches_type(EmailLayoutUnarchiveResponse, email_layout, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_unarchive_with_all_params(self, async_client: AsyncKnockMgmt) -> None:
+        email_layout = await async_client.email_layouts.unarchive(
+            email_layout_key="email_layout_key",
+            environment="development",
+        )
+        assert_matches_type(EmailLayoutUnarchiveResponse, email_layout, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_unarchive(self, async_client: AsyncKnockMgmt) -> None:
+        response = await async_client.email_layouts.with_raw_response.unarchive(
+            email_layout_key="email_layout_key",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        email_layout = await response.parse()
+        assert_matches_type(EmailLayoutUnarchiveResponse, email_layout, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_unarchive(self, async_client: AsyncKnockMgmt) -> None:
+        async with async_client.email_layouts.with_streaming_response.unarchive(
+            email_layout_key="email_layout_key",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            email_layout = await response.parse()
+            assert_matches_type(EmailLayoutUnarchiveResponse, email_layout, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_unarchive(self, async_client: AsyncKnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `email_layout_key` but received ''"):
+            await async_client.email_layouts.with_raw_response.unarchive(
+                email_layout_key="",
+            )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
