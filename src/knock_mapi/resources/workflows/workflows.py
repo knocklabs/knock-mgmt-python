@@ -418,7 +418,10 @@ class WorkflowsResource(SyncAPIResource):
 
           actor: The actor to reference in the the workflow run.
 
-          cancellation_key: A key to cancel the workflow run.
+          cancellation_key: A key to cancel the workflow run while it is paused. Cancelling uses the
+              committed workflow, so the workflow must be committed and active in the
+              environment. See
+              [canceling workflows](https://docs.knock.app/send-notifications/canceling-workflows).
 
           data: A map of data to be used in the workflow run. The structure should conform to
               the workflow's `trigger_data_json_schema` if one is defined. Available in
@@ -1041,7 +1044,10 @@ class AsyncWorkflowsResource(AsyncAPIResource):
 
           actor: The actor to reference in the the workflow run.
 
-          cancellation_key: A key to cancel the workflow run.
+          cancellation_key: A key to cancel the workflow run while it is paused. Cancelling uses the
+              committed workflow, so the workflow must be committed and active in the
+              environment. See
+              [canceling workflows](https://docs.knock.app/send-notifications/canceling-workflows).
 
           data: A map of data to be used in the workflow run. The structure should conform to
               the workflow's `trigger_data_json_schema` if one is defined. Available in

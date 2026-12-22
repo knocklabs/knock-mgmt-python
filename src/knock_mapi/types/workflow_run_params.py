@@ -40,7 +40,12 @@ class WorkflowRunParams(TypedDict, total=False):
     """The actor to reference in the the workflow run."""
 
     cancellation_key: Optional[str]
-    """A key to cancel the workflow run."""
+    """A key to cancel the workflow run while it is paused.
+
+    Cancelling uses the committed workflow, so the workflow must be committed and
+    active in the environment. See
+    [canceling workflows](https://docs.knock.app/send-notifications/canceling-workflows).
+    """
 
     data: Dict[str, object]
     """A map of data to be used in the workflow run.
