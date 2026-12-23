@@ -28,11 +28,13 @@ class Entry(BaseModel):
     id: str
     """The ID of the run."""
 
-    status: Literal["running", "completed", "completed_with_errors", "failed", "did_not_finish"]
+    status: Literal["running", "completed", "completed_with_errors", "failed", "did_not_finish", "system_issue"]
     """The status of the run.
 
     A run is `did_not_finish` when it never reported an end and a later run has
-    started since. That status changes if the run ends later.
+    started since. That status changes if the run ends later. A run is
+    `system_issue` when a problem on Knock's side stopped it. The next run picks up
+    the changes it missed.
     """
 
     ended_at: Optional[datetime] = None
