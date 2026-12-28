@@ -261,11 +261,14 @@ Methods:
 Types:
 
 ```python
-from knock_mapi.types import APIKeyExchangeResponse
+from knock_mapi.types import APIKey, APIKeyExchangeResponse
 ```
 
 Methods:
 
+- <code title="post /v1/api_keys">client.api_keys.<a href="./src/knock_mapi/resources/api_keys.py">create</a>(\*\*<a href="src/knock_mapi/types/api_key_create_params.py">params</a>) -> <a href="./src/knock_mapi/types/api_key.py">APIKey</a></code>
+- <code title="get /v1/api_keys">client.api_keys.<a href="./src/knock_mapi/resources/api_keys.py">list</a>(\*\*<a href="src/knock_mapi/types/api_key_list_params.py">params</a>) -> <a href="./src/knock_mapi/types/api_key.py">SyncEntriesCursor[APIKey]</a></code>
+- <code title="delete /v1/api_keys/{id}">client.api_keys.<a href="./src/knock_mapi/resources/api_keys.py">delete</a>(id, \*\*<a href="src/knock_mapi/types/api_key_delete_params.py">params</a>) -> None</code>
 - <code title="post /v1/api_keys/exchange">client.api_keys.<a href="./src/knock_mapi/resources/api_keys.py">exchange</a>(\*\*<a href="src/knock_mapi/types/api_key_exchange_params.py">params</a>) -> <a href="./src/knock_mapi/types/api_key_exchange_response.py">APIKeyExchangeResponse</a></code>
 
 # ChannelGroups
@@ -834,3 +837,32 @@ Methods:
 - <code title="get /v1/guide_groups/{guide_group_key}">client.guide_groups.<a href="./src/knock_mapi/resources/guide_groups.py">retrieve</a>(guide_group_key, \*\*<a href="src/knock_mapi/types/guide_group_retrieve_params.py">params</a>) -> <a href="./src/knock_mapi/types/guide_group.py">GuideGroup</a></code>
 - <code title="put /v1/guide_groups/{guide_group_key}">client.guide_groups.<a href="./src/knock_mapi/resources/guide_groups.py">update</a>(guide_group_key, \*\*<a href="src/knock_mapi/types/guide_group_update_params.py">params</a>) -> <a href="./src/knock_mapi/types/guide_group_update_response.py">GuideGroupUpdateResponse</a></code>
 - <code title="get /v1/guide_groups">client.guide_groups.<a href="./src/knock_mapi/resources/guide_groups.py">list</a>(\*\*<a href="src/knock_mapi/types/guide_group_list_params.py">params</a>) -> <a href="./src/knock_mapi/types/guide_group_list_response.py">GuideGroupListResponse</a></code>
+
+# Domains
+
+Types:
+
+```python
+from knock_mapi.types import Domain, DomainUpdateResponse, DomainVerifyResponse
+```
+
+Methods:
+
+- <code title="get /v1/domains/{hostname}">client.domains.<a href="./src/knock_mapi/resources/domains.py">retrieve</a>(hostname) -> <a href="./src/knock_mapi/types/domain.py">Domain</a></code>
+- <code title="put /v1/domains/{hostname}">client.domains.<a href="./src/knock_mapi/resources/domains.py">update</a>(hostname, \*\*<a href="src/knock_mapi/types/domain_update_params.py">params</a>) -> <a href="./src/knock_mapi/types/domain_update_response.py">DomainUpdateResponse</a></code>
+- <code title="get /v1/domains">client.domains.<a href="./src/knock_mapi/resources/domains.py">list</a>(\*\*<a href="src/knock_mapi/types/domain_list_params.py">params</a>) -> <a href="./src/knock_mapi/types/domain.py">SyncEntriesCursor[Domain]</a></code>
+- <code title="delete /v1/domains/{hostname}">client.domains.<a href="./src/knock_mapi/resources/domains.py">delete</a>(hostname) -> None</code>
+- <code title="put /v1/domains/{hostname}/verify">client.domains.<a href="./src/knock_mapi/resources/domains.py">verify</a>(hostname) -> <a href="./src/knock_mapi/types/domain_verify_response.py">DomainVerifyResponse</a></code>
+
+# SigningKeys
+
+Types:
+
+```python
+from knock_mapi.types import SigningKey
+```
+
+Methods:
+
+- <code title="post /v1/signing_keys">client.signing_keys.<a href="./src/knock_mapi/resources/signing_keys.py">create</a>(\*\*<a href="src/knock_mapi/types/signing_key_create_params.py">params</a>) -> <a href="./src/knock_mapi/types/signing_key.py">SigningKey</a></code>
+- <code title="get /v1/signing_keys">client.signing_keys.<a href="./src/knock_mapi/resources/signing_keys.py">list</a>(\*\*<a href="src/knock_mapi/types/signing_key_list_params.py">params</a>) -> <a href="./src/knock_mapi/types/signing_key.py">SyncEntriesCursor[SigningKey]</a></code>

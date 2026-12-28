@@ -2,10 +2,19 @@
 
 from __future__ import annotations
 
-from typing import Dict
-from typing_extensions import Literal, Required, TypedDict
+from typing import Union, Optional
+from typing_extensions import Literal, Required, TypeAlias, TypedDict
 
-__all__ = ["WarehouseUpdateParams", "Warehouse"]
+__all__ = [
+    "WarehouseUpdateParams",
+    "Warehouse",
+    "WarehouseConnectionSettings",
+    "WarehouseConnectionSettingsRedshiftConnectionSettingsRequest",
+    "WarehouseConnectionSettingsSnowflakeConnectionSettingsRequest",
+    "WarehouseConnectionSettingsPostgresConnectionSettingsRequest",
+    "WarehouseConnectionSettingsBigQueryConnectionSettingsRequest",
+    "WarehouseConnectionSettingsDatabricksConnectionSettingsRequest",
+]
 
 
 class WarehouseUpdateParams(TypedDict, total=False):
@@ -21,27 +30,155 @@ class WarehouseUpdateParams(TypedDict, total=False):
     """The environment slug. When omitted, the account's default environment is used."""
 
 
+class WarehouseConnectionSettingsRedshiftConnectionSettingsRequest(TypedDict, total=False):
+    """Settings for connecting to Redshift."""
+
+    cluster_identifier: str
+    """The Redshift cluster identifier."""
+
+    database: str
+    """The database to read from."""
+
+    host: str
+    """The warehouse hostname."""
+
+    iam_role_arn: str
+    """The AWS IAM role to assume."""
+
+    port: int
+    """The connection port."""
+
+    region: str
+    """The AWS region of the cluster."""
+
+    ssh_public_key: Optional[str]
+    """The public key to install on the SSH host. Knock generates one if omitted."""
+
+    ssh_tunnel_host: Optional[str]
+    """The SSH tunnel hostname."""
+
+    ssh_tunnel_port: Optional[int]
+    """The SSH tunnel port."""
+
+    ssh_tunnel_username: Optional[str]
+    """The SSH tunnel user."""
+
+    username: str
+    """The database user."""
+
+
+class WarehouseConnectionSettingsSnowflakeConnectionSettingsRequest(TypedDict, total=False):
+    """Settings for connecting to Snowflake."""
+
+    database: str
+    """The database to read from."""
+
+    host: str
+    """The warehouse hostname."""
+
+    port: int
+    """The connection port."""
+
+    public_key: Optional[str]
+    """The public key to install in Snowflake. Knock generates one if omitted."""
+
+    username: str
+    """The database user."""
+
+
+class WarehouseConnectionSettingsPostgresConnectionSettingsRequest(TypedDict, total=False):
+    """Settings for connecting to Postgres."""
+
+    database: str
+    """The database to read from."""
+
+    host: str
+    """The warehouse hostname."""
+
+    password: str
+    """The Postgres password. Send it again to change the connection."""
+
+    port: int
+    """The connection port."""
+
+    ssh_public_key: Optional[str]
+    """The public key to install on the SSH host. Knock generates one if omitted."""
+
+    ssh_tunnel_host: Optional[str]
+    """The SSH tunnel hostname."""
+
+    ssh_tunnel_port: Optional[int]
+    """The SSH tunnel port."""
+
+    ssh_tunnel_username: Optional[str]
+    """The SSH tunnel user."""
+
+    username: str
+    """The database user."""
+
+
+class WarehouseConnectionSettingsBigQueryConnectionSettingsRequest(TypedDict, total=False):
+    """Settings for connecting to BigQuery."""
+
+    project_id: str
+    """The Google Cloud project ID."""
+
+    region: str
+    """The BigQuery dataset location."""
+
+    service_account_email: str
+    """The Google service account email."""
+
+    service_account_key: str
+    """The entire Google service account JSON file as a string.
+
+    Required for new connections, changes to key-based connections, and switching
+    service accounts. Omit it to keep an existing role connection.
+    """
+
+
+class WarehouseConnectionSettingsDatabricksConnectionSettingsRequest(TypedDict, total=False):
+    """Settings for connecting to Databricks."""
+
+    catalog: str
+    """The catalog to read from."""
+
+    client_id: str
+    """The service principal client ID."""
+
+    client_secret: str
+    """The Databricks client secret. Send it again to change the connection."""
+
+    host: str
+    """The warehouse hostname."""
+
+    http_path: str
+    """The SQL warehouse HTTP path."""
+
+    port: int
+    """The connection port."""
+
+
+WarehouseConnectionSettings: TypeAlias = Union[
+    WarehouseConnectionSettingsRedshiftConnectionSettingsRequest,
+    WarehouseConnectionSettingsSnowflakeConnectionSettingsRequest,
+    WarehouseConnectionSettingsPostgresConnectionSettingsRequest,
+    WarehouseConnectionSettingsBigQueryConnectionSettingsRequest,
+    WarehouseConnectionSettingsDatabricksConnectionSettingsRequest,
+    Optional[object],
+]
+
+
 class Warehouse(TypedDict, total=False):
     """A warehouse payload for upsert.
 
     Fields left out keep their current values. `name` and `type` are required to create a warehouse, and `type` can't change after. A warehouse can be created without `connection_settings` and connected later.
     """
 
-    connection_settings: Dict[str, object]
-    """How Knock connects to the warehouse.
+    connection_settings: Optional[WarehouseConnectionSettings]
+    """Connection settings for the warehouse type.
 
-    The fields depend on the type. Redshift: `host`, `port`, `database`, `username`,
-    `cluster_identifier`, `region`, and `iam_role_arn`, with optional
-    `ssh_tunnel_host`, `ssh_tunnel_port`, `ssh_tunnel_username`, and
-    `ssh_public_key`. Snowflake: `host`, `port`, `database`, `username`, and an
-    optional `public_key`. Postgres: `host`, `port`, `database`, `username`, and
-    `password`, with the same optional SSH tunnel fields as Redshift. BigQuery:
-    `project_id`, `region`, and `service_account_email`. Databricks: `host`, `port`,
-    `http_path`, `catalog`, `client_id`, and `client_secret`. Left out, Knock
-    generates the Snowflake `public_key`, or the `ssh_public_key` for an SSH tunnel,
-    and returns it for you to install. The `password` and `client_secret` are
-    write-only, and needed again with any change to the connection. Fields left out
-    keep their current values.
+    Omitted fields keep their current values.
     """
 
     name: str

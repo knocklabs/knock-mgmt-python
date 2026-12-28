@@ -43,6 +43,7 @@ if TYPE_CHECKING:
         guides,
         billing,
         commits,
+        domains,
         members,
         schemas,
         api_keys,
@@ -61,6 +62,7 @@ if TYPE_CHECKING:
         data_sources,
         environments,
         guide_groups,
+        signing_keys,
         translations,
         email_layouts,
         message_types,
@@ -78,6 +80,7 @@ if TYPE_CHECKING:
     from .resources.guides import GuidesResource, AsyncGuidesResource
     from .resources.billing import BillingResource, AsyncBillingResource
     from .resources.commits import CommitsResource, AsyncCommitsResource
+    from .resources.domains import DomainsResource, AsyncDomainsResource
     from .resources.members import MembersResource, AsyncMembersResource
     from .resources.schemas import SchemasResource, AsyncSchemasResource
     from .resources.api_keys import APIKeysResource, AsyncAPIKeysResource
@@ -95,6 +98,7 @@ if TYPE_CHECKING:
     from .resources.goals.goals import GoalsResource, AsyncGoalsResource
     from .resources.data_sources import DataSourcesResource, AsyncDataSourcesResource
     from .resources.guide_groups import GuideGroupsResource, AsyncGuideGroupsResource
+    from .resources.signing_keys import SigningKeysResource, AsyncSigningKeysResource
     from .resources.translations import TranslationsResource, AsyncTranslationsResource
     from .resources.email_layouts import EmailLayoutsResource, AsyncEmailLayoutsResource
     from .resources.message_types import MessageTypesResource, AsyncMessageTypesResource
@@ -243,6 +247,7 @@ class KnockMgmt(SyncAPIClient):
 
     @cached_property
     def api_keys(self) -> APIKeysResource:
+        """API keys authenticate requests to the Knock API in an environment."""
         from .resources.api_keys import APIKeysResource
 
         return APIKeysResource(self)
@@ -436,6 +441,24 @@ class KnockMgmt(SyncAPIClient):
         from .resources.guide_groups import GuideGroupsResource
 
         return GuideGroupsResource(self)
+
+    @cached_property
+    def domains(self) -> DomainsResource:
+        """
+        Domains are custom hostnames an account uses in place of Knock's, such as for the hosted preference center.
+        """
+        from .resources.domains import DomainsResource
+
+        return DomainsResource(self)
+
+    @cached_property
+    def signing_keys(self) -> SigningKeysResource:
+        """
+        Signing keys are used to sign user tokens for an environment when enhanced security mode is enabled.
+        """
+        from .resources.signing_keys import SigningKeysResource
+
+        return SigningKeysResource(self)
 
     @cached_property
     def with_raw_response(self) -> KnockMgmtWithRawResponse:
@@ -673,6 +696,7 @@ class AsyncKnockMgmt(AsyncAPIClient):
 
     @cached_property
     def api_keys(self) -> AsyncAPIKeysResource:
+        """API keys authenticate requests to the Knock API in an environment."""
         from .resources.api_keys import AsyncAPIKeysResource
 
         return AsyncAPIKeysResource(self)
@@ -868,6 +892,24 @@ class AsyncKnockMgmt(AsyncAPIClient):
         return AsyncGuideGroupsResource(self)
 
     @cached_property
+    def domains(self) -> AsyncDomainsResource:
+        """
+        Domains are custom hostnames an account uses in place of Knock's, such as for the hosted preference center.
+        """
+        from .resources.domains import AsyncDomainsResource
+
+        return AsyncDomainsResource(self)
+
+    @cached_property
+    def signing_keys(self) -> AsyncSigningKeysResource:
+        """
+        Signing keys are used to sign user tokens for an environment when enhanced security mode is enabled.
+        """
+        from .resources.signing_keys import AsyncSigningKeysResource
+
+        return AsyncSigningKeysResource(self)
+
+    @cached_property
     def with_raw_response(self) -> AsyncKnockMgmtWithRawResponse:
         return AsyncKnockMgmtWithRawResponse(self)
 
@@ -1045,6 +1087,7 @@ class KnockMgmtWithRawResponse:
 
     @cached_property
     def api_keys(self) -> api_keys.APIKeysResourceWithRawResponse:
+        """API keys authenticate requests to the Knock API in an environment."""
         from .resources.api_keys import APIKeysResourceWithRawResponse
 
         return APIKeysResourceWithRawResponse(self._client.api_keys)
@@ -1239,6 +1282,24 @@ class KnockMgmtWithRawResponse:
 
         return GuideGroupsResourceWithRawResponse(self._client.guide_groups)
 
+    @cached_property
+    def domains(self) -> domains.DomainsResourceWithRawResponse:
+        """
+        Domains are custom hostnames an account uses in place of Knock's, such as for the hosted preference center.
+        """
+        from .resources.domains import DomainsResourceWithRawResponse
+
+        return DomainsResourceWithRawResponse(self._client.domains)
+
+    @cached_property
+    def signing_keys(self) -> signing_keys.SigningKeysResourceWithRawResponse:
+        """
+        Signing keys are used to sign user tokens for an environment when enhanced security mode is enabled.
+        """
+        from .resources.signing_keys import SigningKeysResourceWithRawResponse
+
+        return SigningKeysResourceWithRawResponse(self._client.signing_keys)
+
 
 class AsyncKnockMgmtWithRawResponse:
     _client: AsyncKnockMgmt
@@ -1305,6 +1366,7 @@ class AsyncKnockMgmtWithRawResponse:
 
     @cached_property
     def api_keys(self) -> api_keys.AsyncAPIKeysResourceWithRawResponse:
+        """API keys authenticate requests to the Knock API in an environment."""
         from .resources.api_keys import AsyncAPIKeysResourceWithRawResponse
 
         return AsyncAPIKeysResourceWithRawResponse(self._client.api_keys)
@@ -1499,6 +1561,24 @@ class AsyncKnockMgmtWithRawResponse:
 
         return AsyncGuideGroupsResourceWithRawResponse(self._client.guide_groups)
 
+    @cached_property
+    def domains(self) -> domains.AsyncDomainsResourceWithRawResponse:
+        """
+        Domains are custom hostnames an account uses in place of Knock's, such as for the hosted preference center.
+        """
+        from .resources.domains import AsyncDomainsResourceWithRawResponse
+
+        return AsyncDomainsResourceWithRawResponse(self._client.domains)
+
+    @cached_property
+    def signing_keys(self) -> signing_keys.AsyncSigningKeysResourceWithRawResponse:
+        """
+        Signing keys are used to sign user tokens for an environment when enhanced security mode is enabled.
+        """
+        from .resources.signing_keys import AsyncSigningKeysResourceWithRawResponse
+
+        return AsyncSigningKeysResourceWithRawResponse(self._client.signing_keys)
+
 
 class KnockMgmtWithStreamedResponse:
     _client: KnockMgmt
@@ -1565,6 +1645,7 @@ class KnockMgmtWithStreamedResponse:
 
     @cached_property
     def api_keys(self) -> api_keys.APIKeysResourceWithStreamingResponse:
+        """API keys authenticate requests to the Knock API in an environment."""
         from .resources.api_keys import APIKeysResourceWithStreamingResponse
 
         return APIKeysResourceWithStreamingResponse(self._client.api_keys)
@@ -1759,6 +1840,24 @@ class KnockMgmtWithStreamedResponse:
 
         return GuideGroupsResourceWithStreamingResponse(self._client.guide_groups)
 
+    @cached_property
+    def domains(self) -> domains.DomainsResourceWithStreamingResponse:
+        """
+        Domains are custom hostnames an account uses in place of Knock's, such as for the hosted preference center.
+        """
+        from .resources.domains import DomainsResourceWithStreamingResponse
+
+        return DomainsResourceWithStreamingResponse(self._client.domains)
+
+    @cached_property
+    def signing_keys(self) -> signing_keys.SigningKeysResourceWithStreamingResponse:
+        """
+        Signing keys are used to sign user tokens for an environment when enhanced security mode is enabled.
+        """
+        from .resources.signing_keys import SigningKeysResourceWithStreamingResponse
+
+        return SigningKeysResourceWithStreamingResponse(self._client.signing_keys)
+
 
 class AsyncKnockMgmtWithStreamedResponse:
     _client: AsyncKnockMgmt
@@ -1825,6 +1924,7 @@ class AsyncKnockMgmtWithStreamedResponse:
 
     @cached_property
     def api_keys(self) -> api_keys.AsyncAPIKeysResourceWithStreamingResponse:
+        """API keys authenticate requests to the Knock API in an environment."""
         from .resources.api_keys import AsyncAPIKeysResourceWithStreamingResponse
 
         return AsyncAPIKeysResourceWithStreamingResponse(self._client.api_keys)
@@ -2018,6 +2118,24 @@ class AsyncKnockMgmtWithStreamedResponse:
         from .resources.guide_groups import AsyncGuideGroupsResourceWithStreamingResponse
 
         return AsyncGuideGroupsResourceWithStreamingResponse(self._client.guide_groups)
+
+    @cached_property
+    def domains(self) -> domains.AsyncDomainsResourceWithStreamingResponse:
+        """
+        Domains are custom hostnames an account uses in place of Knock's, such as for the hosted preference center.
+        """
+        from .resources.domains import AsyncDomainsResourceWithStreamingResponse
+
+        return AsyncDomainsResourceWithStreamingResponse(self._client.domains)
+
+    @cached_property
+    def signing_keys(self) -> signing_keys.AsyncSigningKeysResourceWithStreamingResponse:
+        """
+        Signing keys are used to sign user tokens for an environment when enhanced security mode is enabled.
+        """
+        from .resources.signing_keys import AsyncSigningKeysResourceWithStreamingResponse
+
+        return AsyncSigningKeysResourceWithStreamingResponse(self._client.signing_keys)
 
 
 Client = KnockMgmt

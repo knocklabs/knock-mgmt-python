@@ -113,12 +113,12 @@ class WarehousesResource(SyncAPIResource):
         belongs to the project and is shared by every environment. Its `type` can't
         change after it's created. Connection fields left out keep their current values.
 
-        A Postgres `password` or a Databricks `client_secret` is write-only: Knock
-        passes it to the warehouse service and never stores or returns it. Send it again
-        with any change to the connection. A save with a secret tests the connection
-        before returning. Otherwise, the connection is tested in the background. Either
-        way, check `connection_status` for the result, since a failed connection still
-        saves.
+        A Postgres `password`, Databricks `client_secret`, or BigQuery
+        `service_account_key` is write-only. Knock passes it to the warehouse service.
+        Send it again when changing the connection. A save with a secret tests the
+        connection before returning. Otherwise, the connection is tested in the
+        background. Either way, check `connection_status` for the result, since a failed
+        connection still saves.
 
         Requires permission to manage extensions. On an account that restricts
         production changes, a warehouse a production sync reads from can't be changed
@@ -271,8 +271,8 @@ class WarehousesResource(SyncAPIResource):
         """
         Tests the warehouse's connection now, such as after installing its public key in
         the warehouse. Returns the warehouse with the result in `connection_status`,
-        `connection_error`, and `last_tested_at`. A Postgres or Databricks connection
-        whose last save failed needs its secret again, so upsert it instead.
+        `connection_error`, and `last_tested_at`. A connection whose last credential
+        save failed needs its secret again, so upsert it instead.
 
         Args:
           environment: The environment slug. When omitted, the account's default environment is used.
@@ -384,12 +384,12 @@ class AsyncWarehousesResource(AsyncAPIResource):
         belongs to the project and is shared by every environment. Its `type` can't
         change after it's created. Connection fields left out keep their current values.
 
-        A Postgres `password` or a Databricks `client_secret` is write-only: Knock
-        passes it to the warehouse service and never stores or returns it. Send it again
-        with any change to the connection. A save with a secret tests the connection
-        before returning. Otherwise, the connection is tested in the background. Either
-        way, check `connection_status` for the result, since a failed connection still
-        saves.
+        A Postgres `password`, Databricks `client_secret`, or BigQuery
+        `service_account_key` is write-only. Knock passes it to the warehouse service.
+        Send it again when changing the connection. A save with a secret tests the
+        connection before returning. Otherwise, the connection is tested in the
+        background. Either way, check `connection_status` for the result, since a failed
+        connection still saves.
 
         Requires permission to manage extensions. On an account that restricts
         production changes, a warehouse a production sync reads from can't be changed
@@ -546,8 +546,8 @@ class AsyncWarehousesResource(AsyncAPIResource):
         """
         Tests the warehouse's connection now, such as after installing its public key in
         the warehouse. Returns the warehouse with the result in `connection_status`,
-        `connection_error`, and `last_tested_at`. A Postgres or Databricks connection
-        whose last save failed needs its secret again, so upsert it instead.
+        `connection_error`, and `last_tested_at`. A connection whose last credential
+        save failed needs its secret again, so upsert it instead.
 
         Args:
           environment: The environment slug. When omitted, the account's default environment is used.
