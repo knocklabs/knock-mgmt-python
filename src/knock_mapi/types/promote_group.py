@@ -27,7 +27,11 @@ class PromoteGroup(BaseModel):
     """The unique identifier for the promote group."""
 
     commit_count: int
-    """The number of commits copied into the destination environment."""
+    """The number of commits copied into the destination environment.
+
+    Matches the number of commits the list commits endpoint returns for this promote
+    group.
+    """
 
     created_at: datetime
     """The timestamp of when the promote happened."""

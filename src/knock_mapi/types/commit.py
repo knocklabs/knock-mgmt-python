@@ -69,6 +69,13 @@ class Commit(BaseModel):
     created by a promote.
     """
 
+    promoted_at: Optional[datetime] = None
+    """The timestamp of when a promote copied this commit into the environment.
+
+    `created_at` keeps the time the original commit was made. Null if the commit was
+    not created by a promote.
+    """
+
     promoted_from_commit_id: Optional[str] = None
     """The ID of the commit this commit was promoted from.
 

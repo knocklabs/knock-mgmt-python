@@ -166,10 +166,13 @@ class CommitsResource(SyncAPIResource):
           resource_type: Filter commits by resource type(s). Accepts a single type or array of types. Can
               be combined with resource_id to filter for specific resources.
 
-          since: Only return commits created at or after this RFC 3339 timestamp. Useful for
-              catching up after missed webhooks.
+          since: Only return commits that landed in the environment at or after this RFC 3339
+              timestamp. A promoted commit lands at its `promoted_at`, even though its
+              `created_at` is when it was first made. Useful for catching up after missed
+              webhooks.
 
-          until: Only return commits created at or before this RFC 3339 timestamp.
+          until: Only return commits that landed in the environment at or before this RFC 3339
+              timestamp. A promoted commit lands at its `promoted_at`.
 
           extra_headers: Send extra headers
 
@@ -619,10 +622,13 @@ class AsyncCommitsResource(AsyncAPIResource):
           resource_type: Filter commits by resource type(s). Accepts a single type or array of types. Can
               be combined with resource_id to filter for specific resources.
 
-          since: Only return commits created at or after this RFC 3339 timestamp. Useful for
-              catching up after missed webhooks.
+          since: Only return commits that landed in the environment at or after this RFC 3339
+              timestamp. A promoted commit lands at its `promoted_at`, even though its
+              `created_at` is when it was first made. Useful for catching up after missed
+              webhooks.
 
-          until: Only return commits created at or before this RFC 3339 timestamp.
+          until: Only return commits that landed in the environment at or before this RFC 3339
+              timestamp. A promoted commit lands at its `promoted_at`.
 
           extra_headers: Send extra headers
 

@@ -90,10 +90,15 @@ class CommitListParams(TypedDict, total=False):
     """
 
     since: Annotated[Union[str, datetime], PropertyInfo(format="iso8601")]
-    """Only return commits created at or after this RFC 3339 timestamp.
-
-    Useful for catching up after missed webhooks.
+    """
+    Only return commits that landed in the environment at or after this RFC 3339
+    timestamp. A promoted commit lands at its `promoted_at`, even though its
+    `created_at` is when it was first made. Useful for catching up after missed
+    webhooks.
     """
 
     until: Annotated[Union[str, datetime], PropertyInfo(format="iso8601")]
-    """Only return commits created at or before this RFC 3339 timestamp."""
+    """
+    Only return commits that landed in the environment at or before this RFC 3339
+    timestamp. A promoted commit lands at its `promoted_at`.
+    """
