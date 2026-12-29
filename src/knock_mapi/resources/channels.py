@@ -2,14 +2,15 @@
 
 from __future__ import annotations
 
-from typing import List
+from typing import List, Union
+from datetime import datetime
 from typing_extensions import Literal
 
 import httpx
 
-from ..types import channel_list_params
+from ..types import channel_list_params, channel_analytics_params
 from .._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
-from .._utils import path_template, maybe_transform
+from .._utils import path_template, maybe_transform, async_maybe_transform
 from .._compat import cached_property
 from .._resource import SyncAPIResource, AsyncAPIResource
 from .._response import (
@@ -21,6 +22,7 @@ from .._response import (
 from ..pagination import SyncEntriesCursor, AsyncEntriesCursor
 from .._base_client import AsyncPaginator, make_request_options
 from ..types.channel import Channel
+from ..types.channel_analytics_response import ChannelAnalyticsResponse
 
 __all__ = ["ChannelsResource", "AsyncChannelsResource"]
 
@@ -143,6 +145,78 @@ class ChannelsResource(SyncAPIResource):
             model=Channel,
         )
 
+    def analytics(
+        self,
+        channel_key: str,
+        *,
+        branch: str | Omit = omit,
+        ending_at: Union[str, datetime] | Omit = omit,
+        environment: str | Omit = omit,
+        starting_at: Union[str, datetime] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ChannelAnalyticsResponse:
+        """
+        Returns message and engagement counts for the messages sent through one channel
+        in an environment over a time range.
+
+        The range defaults to the 14 days before `ending_at`, which defaults to now, and
+        can span at most 90 days. Events are counted in whole UTC hours, so the range is
+        widened to the start of the hour that `starting_at` falls in and the end of the
+        hour that `ending_at` falls in, or now if that's sooner. Ranges are cut to the
+        account's data retention window, and the response returns the range that was
+        counted.
+
+        Message counts are the number of the channel's messages that reached each
+        status. Engagement counts are the number of messages that reached each
+        engagement status at least once, so a message read twice counts once.
+
+        Args:
+          branch: The slug of a branch to use. When `environment` is omitted, the branch is
+              resolved from Development after the account default is injected. When
+              `environment` is supplied, it must be `"development"`.
+
+          ending_at: The end of the range, as an RFC 3339 timestamp. Defaults to now.
+
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          starting_at: The start of the range, as an RFC 3339 timestamp. Defaults to the start of the
+              UTC day 14 days before `ending_at`.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not channel_key:
+            raise ValueError(f"Expected a non-empty value for `channel_key` but received {channel_key!r}")
+        return self._get(
+            path_template("/v1/channels/{channel_key}/analytics", channel_key=channel_key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "branch": branch,
+                        "ending_at": ending_at,
+                        "environment": environment,
+                        "starting_at": starting_at,
+                    },
+                    channel_analytics_params.ChannelAnalyticsParams,
+                ),
+            ),
+            cast_to=ChannelAnalyticsResponse,
+        )
+
 
 class AsyncChannelsResource(AsyncAPIResource):
     @cached_property
@@ -262,6 +336,78 @@ class AsyncChannelsResource(AsyncAPIResource):
             model=Channel,
         )
 
+    async def analytics(
+        self,
+        channel_key: str,
+        *,
+        branch: str | Omit = omit,
+        ending_at: Union[str, datetime] | Omit = omit,
+        environment: str | Omit = omit,
+        starting_at: Union[str, datetime] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ChannelAnalyticsResponse:
+        """
+        Returns message and engagement counts for the messages sent through one channel
+        in an environment over a time range.
+
+        The range defaults to the 14 days before `ending_at`, which defaults to now, and
+        can span at most 90 days. Events are counted in whole UTC hours, so the range is
+        widened to the start of the hour that `starting_at` falls in and the end of the
+        hour that `ending_at` falls in, or now if that's sooner. Ranges are cut to the
+        account's data retention window, and the response returns the range that was
+        counted.
+
+        Message counts are the number of the channel's messages that reached each
+        status. Engagement counts are the number of messages that reached each
+        engagement status at least once, so a message read twice counts once.
+
+        Args:
+          branch: The slug of a branch to use. When `environment` is omitted, the branch is
+              resolved from Development after the account default is injected. When
+              `environment` is supplied, it must be `"development"`.
+
+          ending_at: The end of the range, as an RFC 3339 timestamp. Defaults to now.
+
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          starting_at: The start of the range, as an RFC 3339 timestamp. Defaults to the start of the
+              UTC day 14 days before `ending_at`.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not channel_key:
+            raise ValueError(f"Expected a non-empty value for `channel_key` but received {channel_key!r}")
+        return await self._get(
+            path_template("/v1/channels/{channel_key}/analytics", channel_key=channel_key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "branch": branch,
+                        "ending_at": ending_at,
+                        "environment": environment,
+                        "starting_at": starting_at,
+                    },
+                    channel_analytics_params.ChannelAnalyticsParams,
+                ),
+            ),
+            cast_to=ChannelAnalyticsResponse,
+        )
+
 
 class ChannelsResourceWithRawResponse:
     def __init__(self, channels: ChannelsResource) -> None:
@@ -272,6 +418,9 @@ class ChannelsResourceWithRawResponse:
         )
         self.list = to_raw_response_wrapper(
             channels.list,
+        )
+        self.analytics = to_raw_response_wrapper(
+            channels.analytics,
         )
 
 
@@ -285,6 +434,9 @@ class AsyncChannelsResourceWithRawResponse:
         self.list = async_to_raw_response_wrapper(
             channels.list,
         )
+        self.analytics = async_to_raw_response_wrapper(
+            channels.analytics,
+        )
 
 
 class ChannelsResourceWithStreamingResponse:
@@ -297,6 +449,9 @@ class ChannelsResourceWithStreamingResponse:
         self.list = to_streamed_response_wrapper(
             channels.list,
         )
+        self.analytics = to_streamed_response_wrapper(
+            channels.analytics,
+        )
 
 
 class AsyncChannelsResourceWithStreamingResponse:
@@ -308,4 +463,7 @@ class AsyncChannelsResourceWithStreamingResponse:
         )
         self.list = async_to_streamed_response_wrapper(
             channels.list,
+        )
+        self.analytics = async_to_streamed_response_wrapper(
+            channels.analytics,
         )

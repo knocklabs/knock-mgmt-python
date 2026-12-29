@@ -16,6 +16,7 @@ from ..types import (
     broadcast_upsert_params,
     broadcast_retrieve_params,
     broadcast_validate_params,
+    broadcast_analytics_params,
     broadcast_unarchive_params,
 )
 from .._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
@@ -38,6 +39,7 @@ from ..types.broadcast_cancel_response import BroadcastCancelResponse
 from ..types.broadcast_delete_response import BroadcastDeleteResponse
 from ..types.broadcast_upsert_response import BroadcastUpsertResponse
 from ..types.broadcast_validate_response import BroadcastValidateResponse
+from ..types.broadcast_analytics_response import BroadcastAnalyticsResponse
 from ..types.broadcast_unarchive_response import BroadcastUnarchiveResponse
 
 __all__ = ["BroadcastsResource", "AsyncBroadcastsResource"]
@@ -254,6 +256,61 @@ class BroadcastsResource(SyncAPIResource):
                 ),
             ),
             cast_to=BroadcastDeleteResponse,
+        )
+
+    def analytics(
+        self,
+        broadcast_key: str,
+        *,
+        branch: str | Omit = omit,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> BroadcastAnalyticsResponse:
+        """
+        Returns recipient, run, message and engagement counts for one sent broadcast in
+        an environment, over all of the broadcast's messages since it was sent.
+
+        Message and engagement counts are the number of the broadcast's messages that
+        reached each status. A message read twice counts once.
+
+        Args:
+          branch: The slug of a branch to use. When `environment` is omitted, the branch is
+              resolved from Development after the account default is injected. When
+              `environment` is supplied, it must be `"development"`.
+
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not broadcast_key:
+            raise ValueError(f"Expected a non-empty value for `broadcast_key` but received {broadcast_key!r}")
+        return self._get(
+            path_template("/v1/broadcasts/{broadcast_key}/analytics", broadcast_key=broadcast_key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "branch": branch,
+                        "environment": environment,
+                    },
+                    broadcast_analytics_params.BroadcastAnalyticsParams,
+                ),
+            ),
+            cast_to=BroadcastAnalyticsResponse,
         )
 
     def cancel(
@@ -836,6 +893,61 @@ class AsyncBroadcastsResource(AsyncAPIResource):
             cast_to=BroadcastDeleteResponse,
         )
 
+    async def analytics(
+        self,
+        broadcast_key: str,
+        *,
+        branch: str | Omit = omit,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> BroadcastAnalyticsResponse:
+        """
+        Returns recipient, run, message and engagement counts for one sent broadcast in
+        an environment, over all of the broadcast's messages since it was sent.
+
+        Message and engagement counts are the number of the broadcast's messages that
+        reached each status. A message read twice counts once.
+
+        Args:
+          branch: The slug of a branch to use. When `environment` is omitted, the branch is
+              resolved from Development after the account default is injected. When
+              `environment` is supplied, it must be `"development"`.
+
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not broadcast_key:
+            raise ValueError(f"Expected a non-empty value for `broadcast_key` but received {broadcast_key!r}")
+        return await self._get(
+            path_template("/v1/broadcasts/{broadcast_key}/analytics", broadcast_key=broadcast_key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "branch": branch,
+                        "environment": environment,
+                    },
+                    broadcast_analytics_params.BroadcastAnalyticsParams,
+                ),
+            ),
+            cast_to=BroadcastAnalyticsResponse,
+        )
+
     async def cancel(
         self,
         broadcast_key: str,
@@ -1218,6 +1330,9 @@ class BroadcastsResourceWithRawResponse:
         self.delete = to_raw_response_wrapper(
             broadcasts.delete,
         )
+        self.analytics = to_raw_response_wrapper(
+            broadcasts.analytics,
+        )
         self.cancel = to_raw_response_wrapper(
             broadcasts.cancel,
         )
@@ -1250,6 +1365,9 @@ class AsyncBroadcastsResourceWithRawResponse:
         )
         self.delete = async_to_raw_response_wrapper(
             broadcasts.delete,
+        )
+        self.analytics = async_to_raw_response_wrapper(
+            broadcasts.analytics,
         )
         self.cancel = async_to_raw_response_wrapper(
             broadcasts.cancel,
@@ -1284,6 +1402,9 @@ class BroadcastsResourceWithStreamingResponse:
         self.delete = to_streamed_response_wrapper(
             broadcasts.delete,
         )
+        self.analytics = to_streamed_response_wrapper(
+            broadcasts.analytics,
+        )
         self.cancel = to_streamed_response_wrapper(
             broadcasts.cancel,
         )
@@ -1316,6 +1437,9 @@ class AsyncBroadcastsResourceWithStreamingResponse:
         )
         self.delete = async_to_streamed_response_wrapper(
             broadcasts.delete,
+        )
+        self.analytics = async_to_streamed_response_wrapper(
+            broadcasts.analytics,
         )
         self.cancel = async_to_streamed_response_wrapper(
             broadcasts.cancel,

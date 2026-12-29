@@ -52,6 +52,7 @@ if TYPE_CHECKING:
         feedback,
         partials,
         webhooks,
+        analytics,
         audiences,
         templates,
         variables,
@@ -89,6 +90,7 @@ if TYPE_CHECKING:
     from .resources.feedback import FeedbackResource, AsyncFeedbackResource
     from .resources.partials import PartialsResource, AsyncPartialsResource
     from .resources.webhooks import WebhooksResource, AsyncWebhooksResource
+    from .resources.analytics import AnalyticsResource, AsyncAnalyticsResource
     from .resources.audiences import AudiencesResource, AsyncAudiencesResource
     from .resources.templates import TemplatesResource, AsyncTemplatesResource
     from .resources.variables import VariablesResource, AsyncVariablesResource
@@ -224,7 +226,6 @@ class KnockMgmt(SyncAPIClient):
 
     @cached_property
     def workflows(self) -> WorkflowsResource:
-        """Workflows let you express your cross-channel notification logic."""
         from .resources.workflows import WorkflowsResource
 
         return WorkflowsResource(self)
@@ -294,9 +295,6 @@ class KnockMgmt(SyncAPIClient):
 
     @cached_property
     def guides(self) -> GuidesResource:
-        """
-        Guides let you define in-app guides that can be displayed to users based on priority and other conditions.
-        """
         from .resources.guides import GuidesResource
 
         return GuidesResource(self)
@@ -459,6 +457,15 @@ class KnockMgmt(SyncAPIClient):
         from .resources.signing_keys import SigningKeysResource
 
         return SigningKeysResource(self)
+
+    @cached_property
+    def analytics(self) -> AnalyticsResource:
+        """
+        Analytics report message counts and engagement for the resources in an environment.
+        """
+        from .resources.analytics import AnalyticsResource
+
+        return AnalyticsResource(self)
 
     @cached_property
     def with_raw_response(self) -> KnockMgmtWithRawResponse:
@@ -673,7 +680,6 @@ class AsyncKnockMgmt(AsyncAPIClient):
 
     @cached_property
     def workflows(self) -> AsyncWorkflowsResource:
-        """Workflows let you express your cross-channel notification logic."""
         from .resources.workflows import AsyncWorkflowsResource
 
         return AsyncWorkflowsResource(self)
@@ -743,9 +749,6 @@ class AsyncKnockMgmt(AsyncAPIClient):
 
     @cached_property
     def guides(self) -> AsyncGuidesResource:
-        """
-        Guides let you define in-app guides that can be displayed to users based on priority and other conditions.
-        """
         from .resources.guides import AsyncGuidesResource
 
         return AsyncGuidesResource(self)
@@ -910,6 +913,15 @@ class AsyncKnockMgmt(AsyncAPIClient):
         return AsyncSigningKeysResource(self)
 
     @cached_property
+    def analytics(self) -> AsyncAnalyticsResource:
+        """
+        Analytics report message counts and engagement for the resources in an environment.
+        """
+        from .resources.analytics import AsyncAnalyticsResource
+
+        return AsyncAnalyticsResource(self)
+
+    @cached_property
     def with_raw_response(self) -> AsyncKnockMgmtWithRawResponse:
         return AsyncKnockMgmtWithRawResponse(self)
 
@@ -1064,7 +1076,6 @@ class KnockMgmtWithRawResponse:
 
     @cached_property
     def workflows(self) -> workflows.WorkflowsResourceWithRawResponse:
-        """Workflows let you express your cross-channel notification logic."""
         from .resources.workflows import WorkflowsResourceWithRawResponse
 
         return WorkflowsResourceWithRawResponse(self._client.workflows)
@@ -1134,9 +1145,6 @@ class KnockMgmtWithRawResponse:
 
     @cached_property
     def guides(self) -> guides.GuidesResourceWithRawResponse:
-        """
-        Guides let you define in-app guides that can be displayed to users based on priority and other conditions.
-        """
         from .resources.guides import GuidesResourceWithRawResponse
 
         return GuidesResourceWithRawResponse(self._client.guides)
@@ -1300,6 +1308,15 @@ class KnockMgmtWithRawResponse:
 
         return SigningKeysResourceWithRawResponse(self._client.signing_keys)
 
+    @cached_property
+    def analytics(self) -> analytics.AnalyticsResourceWithRawResponse:
+        """
+        Analytics report message counts and engagement for the resources in an environment.
+        """
+        from .resources.analytics import AnalyticsResourceWithRawResponse
+
+        return AnalyticsResourceWithRawResponse(self._client.analytics)
+
 
 class AsyncKnockMgmtWithRawResponse:
     _client: AsyncKnockMgmt
@@ -1343,7 +1360,6 @@ class AsyncKnockMgmtWithRawResponse:
 
     @cached_property
     def workflows(self) -> workflows.AsyncWorkflowsResourceWithRawResponse:
-        """Workflows let you express your cross-channel notification logic."""
         from .resources.workflows import AsyncWorkflowsResourceWithRawResponse
 
         return AsyncWorkflowsResourceWithRawResponse(self._client.workflows)
@@ -1413,9 +1429,6 @@ class AsyncKnockMgmtWithRawResponse:
 
     @cached_property
     def guides(self) -> guides.AsyncGuidesResourceWithRawResponse:
-        """
-        Guides let you define in-app guides that can be displayed to users based on priority and other conditions.
-        """
         from .resources.guides import AsyncGuidesResourceWithRawResponse
 
         return AsyncGuidesResourceWithRawResponse(self._client.guides)
@@ -1579,6 +1592,15 @@ class AsyncKnockMgmtWithRawResponse:
 
         return AsyncSigningKeysResourceWithRawResponse(self._client.signing_keys)
 
+    @cached_property
+    def analytics(self) -> analytics.AsyncAnalyticsResourceWithRawResponse:
+        """
+        Analytics report message counts and engagement for the resources in an environment.
+        """
+        from .resources.analytics import AsyncAnalyticsResourceWithRawResponse
+
+        return AsyncAnalyticsResourceWithRawResponse(self._client.analytics)
+
 
 class KnockMgmtWithStreamedResponse:
     _client: KnockMgmt
@@ -1622,7 +1644,6 @@ class KnockMgmtWithStreamedResponse:
 
     @cached_property
     def workflows(self) -> workflows.WorkflowsResourceWithStreamingResponse:
-        """Workflows let you express your cross-channel notification logic."""
         from .resources.workflows import WorkflowsResourceWithStreamingResponse
 
         return WorkflowsResourceWithStreamingResponse(self._client.workflows)
@@ -1692,9 +1713,6 @@ class KnockMgmtWithStreamedResponse:
 
     @cached_property
     def guides(self) -> guides.GuidesResourceWithStreamingResponse:
-        """
-        Guides let you define in-app guides that can be displayed to users based on priority and other conditions.
-        """
         from .resources.guides import GuidesResourceWithStreamingResponse
 
         return GuidesResourceWithStreamingResponse(self._client.guides)
@@ -1858,6 +1876,15 @@ class KnockMgmtWithStreamedResponse:
 
         return SigningKeysResourceWithStreamingResponse(self._client.signing_keys)
 
+    @cached_property
+    def analytics(self) -> analytics.AnalyticsResourceWithStreamingResponse:
+        """
+        Analytics report message counts and engagement for the resources in an environment.
+        """
+        from .resources.analytics import AnalyticsResourceWithStreamingResponse
+
+        return AnalyticsResourceWithStreamingResponse(self._client.analytics)
+
 
 class AsyncKnockMgmtWithStreamedResponse:
     _client: AsyncKnockMgmt
@@ -1901,7 +1928,6 @@ class AsyncKnockMgmtWithStreamedResponse:
 
     @cached_property
     def workflows(self) -> workflows.AsyncWorkflowsResourceWithStreamingResponse:
-        """Workflows let you express your cross-channel notification logic."""
         from .resources.workflows import AsyncWorkflowsResourceWithStreamingResponse
 
         return AsyncWorkflowsResourceWithStreamingResponse(self._client.workflows)
@@ -1971,9 +1997,6 @@ class AsyncKnockMgmtWithStreamedResponse:
 
     @cached_property
     def guides(self) -> guides.AsyncGuidesResourceWithStreamingResponse:
-        """
-        Guides let you define in-app guides that can be displayed to users based on priority and other conditions.
-        """
         from .resources.guides import AsyncGuidesResourceWithStreamingResponse
 
         return AsyncGuidesResourceWithStreamingResponse(self._client.guides)
@@ -2136,6 +2159,15 @@ class AsyncKnockMgmtWithStreamedResponse:
         from .resources.signing_keys import AsyncSigningKeysResourceWithStreamingResponse
 
         return AsyncSigningKeysResourceWithStreamingResponse(self._client.signing_keys)
+
+    @cached_property
+    def analytics(self) -> analytics.AsyncAnalyticsResourceWithStreamingResponse:
+        """
+        Analytics report message counts and engagement for the resources in an environment.
+        """
+        from .resources.analytics import AsyncAnalyticsResourceWithStreamingResponse
+
+        return AsyncAnalyticsResourceWithStreamingResponse(self._client.analytics)
 
 
 Client = KnockMgmt

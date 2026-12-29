@@ -18,8 +18,10 @@ from knock_mapi.types import (
     WorkflowActivateResponse,
     WorkflowRetrieveResponse,
     WorkflowValidateResponse,
+    WorkflowAnalyticsResponse,
     WorkflowUnarchiveResponse,
 )
+from knock_mapi._utils import parse_datetime
 from knock_mapi.pagination import SyncEntriesCursor, AsyncEntriesCursor
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
@@ -230,6 +232,62 @@ class TestWorkflows:
             client.workflows.with_raw_response.activate(
                 workflow_key="",
                 status=True,
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_analytics(self, client: KnockMgmt) -> None:
+        workflow = client.workflows.analytics(
+            workflow_key="workflow_key",
+        )
+        assert_matches_type(WorkflowAnalyticsResponse, workflow, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_analytics_with_all_params(self, client: KnockMgmt) -> None:
+        workflow = client.workflows.analytics(
+            workflow_key="workflow_key",
+            branch="feature-branch",
+            ending_at=parse_datetime("2019-12-27T18:11:19.117Z"),
+            environment="development",
+            interval="day",
+            starting_at=parse_datetime("2019-12-27T18:11:19.117Z"),
+            timezone="America/New_York",
+        )
+        assert_matches_type(WorkflowAnalyticsResponse, workflow, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_analytics(self, client: KnockMgmt) -> None:
+        response = client.workflows.with_raw_response.analytics(
+            workflow_key="workflow_key",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        workflow = response.parse()
+        assert_matches_type(WorkflowAnalyticsResponse, workflow, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_analytics(self, client: KnockMgmt) -> None:
+        with client.workflows.with_streaming_response.analytics(
+            workflow_key="workflow_key",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            workflow = response.parse()
+            assert_matches_type(WorkflowAnalyticsResponse, workflow, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_analytics(self, client: KnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `workflow_key` but received ''"):
+            client.workflows.with_raw_response.analytics(
+                workflow_key="",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
@@ -1005,6 +1063,62 @@ class TestAsyncWorkflows:
             await async_client.workflows.with_raw_response.activate(
                 workflow_key="",
                 status=True,
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_analytics(self, async_client: AsyncKnockMgmt) -> None:
+        workflow = await async_client.workflows.analytics(
+            workflow_key="workflow_key",
+        )
+        assert_matches_type(WorkflowAnalyticsResponse, workflow, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_analytics_with_all_params(self, async_client: AsyncKnockMgmt) -> None:
+        workflow = await async_client.workflows.analytics(
+            workflow_key="workflow_key",
+            branch="feature-branch",
+            ending_at=parse_datetime("2019-12-27T18:11:19.117Z"),
+            environment="development",
+            interval="day",
+            starting_at=parse_datetime("2019-12-27T18:11:19.117Z"),
+            timezone="America/New_York",
+        )
+        assert_matches_type(WorkflowAnalyticsResponse, workflow, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_analytics(self, async_client: AsyncKnockMgmt) -> None:
+        response = await async_client.workflows.with_raw_response.analytics(
+            workflow_key="workflow_key",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        workflow = await response.parse()
+        assert_matches_type(WorkflowAnalyticsResponse, workflow, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_analytics(self, async_client: AsyncKnockMgmt) -> None:
+        async with async_client.workflows.with_streaming_response.analytics(
+            workflow_key="workflow_key",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            workflow = await response.parse()
+            assert_matches_type(WorkflowAnalyticsResponse, workflow, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_analytics(self, async_client: AsyncKnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `workflow_key` but received ''"):
+            await async_client.workflows.with_raw_response.analytics(
+                workflow_key="",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")

@@ -16,6 +16,7 @@ from ..types import (
     guide_activate_params,
     guide_retrieve_params,
     guide_validate_params,
+    guide_analytics_params,
     guide_unarchive_params,
 )
 from .._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
@@ -37,16 +38,13 @@ from ..types.guide_archive_response import GuideArchiveResponse
 from ..types.guide_discard_response import GuideDiscardResponse
 from ..types.guide_activate_response import GuideActivateResponse
 from ..types.guide_validate_response import GuideValidateResponse
+from ..types.guide_analytics_response import GuideAnalyticsResponse
 from ..types.guide_unarchive_response import GuideUnarchiveResponse
 
 __all__ = ["GuidesResource", "AsyncGuidesResource"]
 
 
 class GuidesResource(SyncAPIResource):
-    """
-    Guides let you define in-app guides that can be displayed to users based on priority and other conditions.
-    """
-
     @cached_property
     def with_raw_response(self) -> GuidesResourceWithRawResponse:
         """
@@ -340,6 +338,80 @@ class GuidesResource(SyncAPIResource):
             cast_to=GuideActivateResponse,
         )
 
+    def analytics(
+        self,
+        guide_key: str,
+        *,
+        branch: str | Omit = omit,
+        ending_at: Union[str, datetime] | Omit = omit,
+        environment: str | Omit = omit,
+        starting_at: Union[str, datetime] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> GuideAnalyticsResponse:
+        """
+        Returns the audience size and engagement counts for one guide in an environment
+        over a time range.
+
+        The range defaults to the 14 days before `ending_at`, which defaults to now, and
+        can span at most 90 days. Events are counted in whole UTC hours, so the range is
+        widened to the start of the hour that `starting_at` falls in and the end of the
+        hour that `ending_at` falls in, or now if that's sooner. Ranges are cut to the
+        account's data retention window, and the response returns the range that was
+        counted.
+
+        Engagement counts are the approximate number of the guide's messages that
+        reached each status at least once, so a message seen twice counts once. The
+        audience size is counted at the time of the request, whatever the range. A guide
+        that hasn't been published in the environment has no audience or messages yet,
+        so its counts are zero.
+
+        Args:
+          branch: The slug of a branch to use. When `environment` is omitted, the branch is
+              resolved from Development after the account default is injected. When
+              `environment` is supplied, it must be `"development"`.
+
+          ending_at: The end of the range, as an RFC 3339 timestamp. Defaults to now.
+
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          starting_at: The start of the range, as an RFC 3339 timestamp. Defaults to the start of the
+              UTC day 14 days before `ending_at`.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not guide_key:
+            raise ValueError(f"Expected a non-empty value for `guide_key` but received {guide_key!r}")
+        return self._get(
+            path_template("/v1/guides/{guide_key}/analytics", guide_key=guide_key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "branch": branch,
+                        "ending_at": ending_at,
+                        "environment": environment,
+                        "starting_at": starting_at,
+                    },
+                    guide_analytics_params.GuideAnalyticsParams,
+                ),
+            ),
+            cast_to=GuideAnalyticsResponse,
+        )
+
     def archive(
         self,
         guide_key: str,
@@ -625,10 +697,6 @@ class GuidesResource(SyncAPIResource):
 
 
 class AsyncGuidesResource(AsyncAPIResource):
-    """
-    Guides let you define in-app guides that can be displayed to users based on priority and other conditions.
-    """
-
     @cached_property
     def with_raw_response(self) -> AsyncGuidesResourceWithRawResponse:
         """
@@ -920,6 +988,80 @@ class AsyncGuidesResource(AsyncAPIResource):
                 ),
             ),
             cast_to=GuideActivateResponse,
+        )
+
+    async def analytics(
+        self,
+        guide_key: str,
+        *,
+        branch: str | Omit = omit,
+        ending_at: Union[str, datetime] | Omit = omit,
+        environment: str | Omit = omit,
+        starting_at: Union[str, datetime] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> GuideAnalyticsResponse:
+        """
+        Returns the audience size and engagement counts for one guide in an environment
+        over a time range.
+
+        The range defaults to the 14 days before `ending_at`, which defaults to now, and
+        can span at most 90 days. Events are counted in whole UTC hours, so the range is
+        widened to the start of the hour that `starting_at` falls in and the end of the
+        hour that `ending_at` falls in, or now if that's sooner. Ranges are cut to the
+        account's data retention window, and the response returns the range that was
+        counted.
+
+        Engagement counts are the approximate number of the guide's messages that
+        reached each status at least once, so a message seen twice counts once. The
+        audience size is counted at the time of the request, whatever the range. A guide
+        that hasn't been published in the environment has no audience or messages yet,
+        so its counts are zero.
+
+        Args:
+          branch: The slug of a branch to use. When `environment` is omitted, the branch is
+              resolved from Development after the account default is injected. When
+              `environment` is supplied, it must be `"development"`.
+
+          ending_at: The end of the range, as an RFC 3339 timestamp. Defaults to now.
+
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          starting_at: The start of the range, as an RFC 3339 timestamp. Defaults to the start of the
+              UTC day 14 days before `ending_at`.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not guide_key:
+            raise ValueError(f"Expected a non-empty value for `guide_key` but received {guide_key!r}")
+        return await self._get(
+            path_template("/v1/guides/{guide_key}/analytics", guide_key=guide_key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "branch": branch,
+                        "ending_at": ending_at,
+                        "environment": environment,
+                        "starting_at": starting_at,
+                    },
+                    guide_analytics_params.GuideAnalyticsParams,
+                ),
+            ),
+            cast_to=GuideAnalyticsResponse,
         )
 
     async def archive(
@@ -1223,6 +1365,9 @@ class GuidesResourceWithRawResponse:
         self.activate = to_raw_response_wrapper(
             guides.activate,
         )
+        self.analytics = to_raw_response_wrapper(
+            guides.analytics,
+        )
         self.archive = to_raw_response_wrapper(
             guides.archive,
         )
@@ -1252,6 +1397,9 @@ class AsyncGuidesResourceWithRawResponse:
         )
         self.activate = async_to_raw_response_wrapper(
             guides.activate,
+        )
+        self.analytics = async_to_raw_response_wrapper(
+            guides.analytics,
         )
         self.archive = async_to_raw_response_wrapper(
             guides.archive,
@@ -1283,6 +1431,9 @@ class GuidesResourceWithStreamingResponse:
         self.activate = to_streamed_response_wrapper(
             guides.activate,
         )
+        self.analytics = to_streamed_response_wrapper(
+            guides.analytics,
+        )
         self.archive = to_streamed_response_wrapper(
             guides.archive,
         )
@@ -1312,6 +1463,9 @@ class AsyncGuidesResourceWithStreamingResponse:
         )
         self.activate = async_to_streamed_response_wrapper(
             guides.activate,
+        )
+        self.analytics = async_to_streamed_response_wrapper(
+            guides.analytics,
         )
         self.archive = async_to_streamed_response_wrapper(
             guides.archive,

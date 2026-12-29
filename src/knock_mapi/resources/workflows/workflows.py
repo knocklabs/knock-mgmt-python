@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from typing import Dict, Optional
+from typing import Dict, Union, Optional
+from datetime import datetime
+from typing_extensions import Literal
 
 import httpx
 
@@ -23,6 +25,7 @@ from ...types import (
     workflow_activate_params,
     workflow_retrieve_params,
     workflow_validate_params,
+    workflow_analytics_params,
     workflow_unarchive_params,
 )
 from ..._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
@@ -46,14 +49,13 @@ from ...types.workflow_discard_response import WorkflowDiscardResponse
 from ...types.workflow_activate_response import WorkflowActivateResponse
 from ...types.workflow_retrieve_response import WorkflowRetrieveResponse
 from ...types.workflow_validate_response import WorkflowValidateResponse
+from ...types.workflow_analytics_response import WorkflowAnalyticsResponse
 from ...types.workflow_unarchive_response import WorkflowUnarchiveResponse
 
 __all__ = ["WorkflowsResource", "AsyncWorkflowsResource"]
 
 
 class WorkflowsResource(SyncAPIResource):
-    """Workflows let you express your cross-channel notification logic."""
-
     @cached_property
     def steps(self) -> StepsResource:
         """Workflows let you express your cross-channel notification logic."""
@@ -324,6 +326,88 @@ class WorkflowsResource(SyncAPIResource):
                 ),
             ),
             cast_to=WorkflowActivateResponse,
+        )
+
+    def analytics(
+        self,
+        workflow_key: str,
+        *,
+        branch: str | Omit = omit,
+        ending_at: Union[str, datetime] | Omit = omit,
+        environment: str | Omit = omit,
+        interval: Literal["day", "hour"] | Omit = omit,
+        starting_at: Union[str, datetime] | Omit = omit,
+        timezone: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> WorkflowAnalyticsResponse:
+        """
+        Returns run, message, engagement, link and goal analytics for one workflow in an
+        environment over a time range: totals, a series by day or hour, totals for each
+        step, the most clicked links, and completions of the attached goal attributed to
+        the workflow.
+
+        With the `day` interval, the range defaults to the 14 days before `ending_at`
+        and can span at most 90 days. With the `hour` interval, it defaults to the 24
+        hours before `ending_at` and can span at most 7 days. `ending_at` defaults to
+        now. Events are counted in whole intervals, which are days in `timezone` or UTC
+        hours, so the range is widened to the start of the interval that `starting_at`
+        falls in and the end of the interval that `ending_at` falls in, or now if that's
+        sooner. Ranges are cut to the account's data retention window, and the response
+        returns the range that was counted.
+
+        Args:
+          branch: The slug of a branch to use. When `environment` is omitted, the branch is
+              resolved from Development after the account default is injected. When
+              `environment` is supplied, it must be `"development"`.
+
+          ending_at: The end of the range, as an RFC 3339 timestamp. Defaults to now.
+
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          interval: The width of each interval in the series. Defaults to `day`.
+
+          starting_at: The start of the range, as an RFC 3339 timestamp. Defaults to 14 days before
+              `ending_at` for the `day` interval and 24 hours before it for the `hour`
+              interval.
+
+          timezone: The IANA timezone used to bucket counts into days, and to format interval
+              timestamps. Defaults to UTC.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not workflow_key:
+            raise ValueError(f"Expected a non-empty value for `workflow_key` but received {workflow_key!r}")
+        return self._get(
+            path_template("/v1/workflows/{workflow_key}/analytics", workflow_key=workflow_key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "branch": branch,
+                        "ending_at": ending_at,
+                        "environment": environment,
+                        "interval": interval,
+                        "starting_at": starting_at,
+                        "timezone": timezone,
+                    },
+                    workflow_analytics_params.WorkflowAnalyticsParams,
+                ),
+            ),
+            cast_to=WorkflowAnalyticsResponse,
         )
 
     def discard(
@@ -676,8 +760,6 @@ class WorkflowsResource(SyncAPIResource):
 
 
 class AsyncWorkflowsResource(AsyncAPIResource):
-    """Workflows let you express your cross-channel notification logic."""
-
     @cached_property
     def steps(self) -> AsyncStepsResource:
         """Workflows let you express your cross-channel notification logic."""
@@ -950,6 +1032,88 @@ class AsyncWorkflowsResource(AsyncAPIResource):
                 ),
             ),
             cast_to=WorkflowActivateResponse,
+        )
+
+    async def analytics(
+        self,
+        workflow_key: str,
+        *,
+        branch: str | Omit = omit,
+        ending_at: Union[str, datetime] | Omit = omit,
+        environment: str | Omit = omit,
+        interval: Literal["day", "hour"] | Omit = omit,
+        starting_at: Union[str, datetime] | Omit = omit,
+        timezone: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> WorkflowAnalyticsResponse:
+        """
+        Returns run, message, engagement, link and goal analytics for one workflow in an
+        environment over a time range: totals, a series by day or hour, totals for each
+        step, the most clicked links, and completions of the attached goal attributed to
+        the workflow.
+
+        With the `day` interval, the range defaults to the 14 days before `ending_at`
+        and can span at most 90 days. With the `hour` interval, it defaults to the 24
+        hours before `ending_at` and can span at most 7 days. `ending_at` defaults to
+        now. Events are counted in whole intervals, which are days in `timezone` or UTC
+        hours, so the range is widened to the start of the interval that `starting_at`
+        falls in and the end of the interval that `ending_at` falls in, or now if that's
+        sooner. Ranges are cut to the account's data retention window, and the response
+        returns the range that was counted.
+
+        Args:
+          branch: The slug of a branch to use. When `environment` is omitted, the branch is
+              resolved from Development after the account default is injected. When
+              `environment` is supplied, it must be `"development"`.
+
+          ending_at: The end of the range, as an RFC 3339 timestamp. Defaults to now.
+
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          interval: The width of each interval in the series. Defaults to `day`.
+
+          starting_at: The start of the range, as an RFC 3339 timestamp. Defaults to 14 days before
+              `ending_at` for the `day` interval and 24 hours before it for the `hour`
+              interval.
+
+          timezone: The IANA timezone used to bucket counts into days, and to format interval
+              timestamps. Defaults to UTC.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not workflow_key:
+            raise ValueError(f"Expected a non-empty value for `workflow_key` but received {workflow_key!r}")
+        return await self._get(
+            path_template("/v1/workflows/{workflow_key}/analytics", workflow_key=workflow_key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "branch": branch,
+                        "ending_at": ending_at,
+                        "environment": environment,
+                        "interval": interval,
+                        "starting_at": starting_at,
+                        "timezone": timezone,
+                    },
+                    workflow_analytics_params.WorkflowAnalyticsParams,
+                ),
+            ),
+            cast_to=WorkflowAnalyticsResponse,
         )
 
     async def discard(
@@ -1319,6 +1483,9 @@ class WorkflowsResourceWithRawResponse:
         self.activate = to_raw_response_wrapper(
             workflows.activate,
         )
+        self.analytics = to_raw_response_wrapper(
+            workflows.analytics,
+        )
         self.discard = to_raw_response_wrapper(
             workflows.discard,
         )
@@ -1356,6 +1523,9 @@ class AsyncWorkflowsResourceWithRawResponse:
         )
         self.activate = async_to_raw_response_wrapper(
             workflows.activate,
+        )
+        self.analytics = async_to_raw_response_wrapper(
+            workflows.analytics,
         )
         self.discard = async_to_raw_response_wrapper(
             workflows.discard,
@@ -1395,6 +1565,9 @@ class WorkflowsResourceWithStreamingResponse:
         self.activate = to_streamed_response_wrapper(
             workflows.activate,
         )
+        self.analytics = to_streamed_response_wrapper(
+            workflows.analytics,
+        )
         self.discard = to_streamed_response_wrapper(
             workflows.discard,
         )
@@ -1432,6 +1605,9 @@ class AsyncWorkflowsResourceWithStreamingResponse:
         )
         self.activate = async_to_streamed_response_wrapper(
             workflows.activate,
+        )
+        self.analytics = async_to_streamed_response_wrapper(
+            workflows.analytics,
         )
         self.discard = async_to_streamed_response_wrapper(
             workflows.discard,

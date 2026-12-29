@@ -16,6 +16,7 @@ from knock_mapi.types import (
     GuideDiscardResponse,
     GuideActivateResponse,
     GuideValidateResponse,
+    GuideAnalyticsResponse,
     GuideUnarchiveResponse,
 )
 from knock_mapi._utils import parse_datetime
@@ -233,6 +234,60 @@ class TestGuides:
     def test_path_params_activate_overload_2(self, client: KnockMgmt) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `guide_key` but received ''"):
             client.guides.with_raw_response.activate(
+                guide_key="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_analytics(self, client: KnockMgmt) -> None:
+        guide = client.guides.analytics(
+            guide_key="guide_key",
+        )
+        assert_matches_type(GuideAnalyticsResponse, guide, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_analytics_with_all_params(self, client: KnockMgmt) -> None:
+        guide = client.guides.analytics(
+            guide_key="guide_key",
+            branch="feature-branch",
+            ending_at=parse_datetime("2019-12-27T18:11:19.117Z"),
+            environment="development",
+            starting_at=parse_datetime("2019-12-27T18:11:19.117Z"),
+        )
+        assert_matches_type(GuideAnalyticsResponse, guide, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_analytics(self, client: KnockMgmt) -> None:
+        response = client.guides.with_raw_response.analytics(
+            guide_key="guide_key",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        guide = response.parse()
+        assert_matches_type(GuideAnalyticsResponse, guide, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_analytics(self, client: KnockMgmt) -> None:
+        with client.guides.with_streaming_response.analytics(
+            guide_key="guide_key",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            guide = response.parse()
+            assert_matches_type(GuideAnalyticsResponse, guide, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_analytics(self, client: KnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `guide_key` but received ''"):
+            client.guides.with_raw_response.analytics(
                 guide_key="",
             )
 
@@ -925,6 +980,60 @@ class TestAsyncGuides:
     async def test_path_params_activate_overload_2(self, async_client: AsyncKnockMgmt) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `guide_key` but received ''"):
             await async_client.guides.with_raw_response.activate(
+                guide_key="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_analytics(self, async_client: AsyncKnockMgmt) -> None:
+        guide = await async_client.guides.analytics(
+            guide_key="guide_key",
+        )
+        assert_matches_type(GuideAnalyticsResponse, guide, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_analytics_with_all_params(self, async_client: AsyncKnockMgmt) -> None:
+        guide = await async_client.guides.analytics(
+            guide_key="guide_key",
+            branch="feature-branch",
+            ending_at=parse_datetime("2019-12-27T18:11:19.117Z"),
+            environment="development",
+            starting_at=parse_datetime("2019-12-27T18:11:19.117Z"),
+        )
+        assert_matches_type(GuideAnalyticsResponse, guide, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_analytics(self, async_client: AsyncKnockMgmt) -> None:
+        response = await async_client.guides.with_raw_response.analytics(
+            guide_key="guide_key",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        guide = await response.parse()
+        assert_matches_type(GuideAnalyticsResponse, guide, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_analytics(self, async_client: AsyncKnockMgmt) -> None:
+        async with async_client.guides.with_streaming_response.analytics(
+            guide_key="guide_key",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            guide = await response.parse()
+            assert_matches_type(GuideAnalyticsResponse, guide, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_analytics(self, async_client: AsyncKnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `guide_key` but received ''"):
+            await async_client.guides.with_raw_response.analytics(
                 guide_key="",
             )
 
