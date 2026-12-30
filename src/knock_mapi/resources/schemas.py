@@ -70,8 +70,7 @@ class SchemasResource(SyncAPIResource):
 
         Args:
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           collection: The object collection, required when `item_type` is `object`.
 
@@ -126,8 +125,7 @@ class SchemasResource(SyncAPIResource):
 
         Args:
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -190,8 +188,7 @@ class SchemasResource(SyncAPIResource):
               unchanged.
 
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           collection: The object collection, required when `item_type` is `object`.
 
@@ -251,8 +248,7 @@ class SchemasResource(SyncAPIResource):
               unchanged.
 
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           collection: The object collection, required when `item_type` is `object`.
 
@@ -329,8 +325,7 @@ class AsyncSchemasResource(AsyncAPIResource):
 
         Args:
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           collection: The object collection, required when `item_type` is `object`.
 
@@ -385,8 +380,7 @@ class AsyncSchemasResource(AsyncAPIResource):
 
         Args:
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -449,8 +443,7 @@ class AsyncSchemasResource(AsyncAPIResource):
               unchanged.
 
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           collection: The object collection, required when `item_type` is `object`.
 
@@ -510,8 +503,7 @@ class AsyncSchemasResource(AsyncAPIResource):
               unchanged.
 
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           collection: The object collection, required when `item_type` is `object`.
 

@@ -8,8 +8,13 @@ from typing_extensions import Literal
 
 import httpx
 
-from ..types import channel_list_params, channel_analytics_params
-from .._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
+from ..types import (
+    channel_list_params,
+    channel_update_params,
+    channel_validate_params,
+    channel_analytics_params,
+)
+from .._types import Body, Omit, Query, Headers, NoneType, NotGiven, omit, not_given
 from .._utils import path_template, maybe_transform, async_maybe_transform
 from .._compat import cached_property
 from .._resource import SyncAPIResource, AsyncAPIResource
@@ -22,6 +27,9 @@ from .._response import (
 from ..pagination import SyncEntriesCursor, AsyncEntriesCursor
 from .._base_client import AsyncPaginator, make_request_options
 from ..types.channel import Channel
+from ..types.channel_request_param import ChannelRequestParam
+from ..types.channel_update_response import ChannelUpdateResponse
+from ..types.channel_validate_response import ChannelValidateResponse
 from ..types.channel_analytics_response import ChannelAnalyticsResponse
 
 __all__ = ["ChannelsResource", "AsyncChannelsResource"]
@@ -60,9 +68,10 @@ class ChannelsResource(SyncAPIResource):
     ) -> Channel:
         """Returns a channel with all environment-specific settings.
 
-        Secret values in
-        provider settings are obfuscated unless they are Liquid templates (e.g.,
-        `{{ vars.api_key }}`).
+        Secrets in provider
+        settings are write-only and return as null, unless they are only a Liquid
+        variable (e.g., `{{ vars.api_key }}`). Each environment's `provider_secrets`
+        says which secrets are set.
 
         Args:
           extra_headers: Send extra headers
@@ -81,6 +90,77 @@ class ChannelsResource(SyncAPIResource):
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
             cast_to=Channel,
+        )
+
+    def update(
+        self,
+        channel_key: str,
+        *,
+        channel: ChannelRequestParam,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ChannelUpdateResponse:
+        """Creates or updates a channel by key.
+
+        Channels are account-wide, so a change to
+        the channel's name, description or visibility takes effect in every environment,
+        without a commit. On an update, fields that are omitted or null are left
+        unchanged, and an empty `description` clears it. The provider is required when
+        creating a channel and can't be changed afterward.
+
+        `environment_settings` sets the channel's settings per environment, keyed by
+        environment slug. An environment that is omitted or null is left unchanged, and
+        so is any field omitted from an environment's settings. `conditions: null`
+        removes the environment's conditions. Environment settings aren't committed:
+        they take effect in that environment, and its branches, as soon as the request
+        succeeds. The request needs `channels:manage` in every environment it names. The
+        Knock email channel's `from_address` is set by Knock and can't change.
+
+        `provider_settings` sets the provider's credentials and options. Fields that are
+        omitted or null are left unchanged, and an empty string clears a field. Secrets
+        are write-only: reads return them as null, and `provider_secrets` says which are
+        set. So a secret that isn't sent keeps its stored value, and the redacted
+        placeholder `************` is refused. A secret that is only a Liquid variable,
+        such as `{{ vars.api_key }}`, reads back as sent. Fields that Knock sets and
+        keeps up to date, such as the Knock email channel's `allowed_emails`, are
+        ignored whatever value is sent. Secrets that Knock sets, such as a Slack
+        channel's `bot_token`, can only be sent as null. Knock manages the credentials
+        of Knock-managed email and Slack channels, so their provider settings can't be
+        set; they can be sent back as read, with secrets as null.
+
+        The request is all or nothing: when any part is invalid, nothing is saved and
+        the errors name the field, such as
+        `environment_settings.production.channel_settings.from_address`. Errors never
+        include the values sent.
+
+        A new channel's provider must be one that `listChannelProviders` returns, other
+        than Knock-managed email, which is set up in the dashboard. Otherwise the
+        request returns a 422 with the code `provider_unavailable`.
+
+        Args:
+          channel: A request to create or update a channel.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not channel_key:
+            raise ValueError(f"Expected a non-empty value for `channel_key` but received {channel_key!r}")
+        return self._put(
+            path_template("/v1/channels/{channel_key}", channel_key=channel_key),
+            body=maybe_transform({"channel": channel}, channel_update_params.ChannelUpdateParams),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=ChannelUpdateResponse,
         )
 
     def list(
@@ -145,6 +225,53 @@ class ChannelsResource(SyncAPIResource):
             model=Channel,
         )
 
+    def delete(
+        self,
+        channel_key: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> None:
+        """Archives (soft deletes) a channel by key.
+
+        Channels are account-wide, so this
+        archives the channel in every environment, and the token needs `channels:manage`
+        in every environment. Workflow steps that already use the channel keep working,
+        but the channel can't be chosen for new steps. An archived channel can't be
+        restored, and its key can't be used for a new channel.
+
+        Archiving a Knock-managed email channel also removes its sending domains.
+        Archiving a Slack channel managed by the Knock Slack extension clears its
+        credentials and detaches it from the extension, which stays installed.
+
+        Returns a 422 with the code `channel_in_use` while a channel group includes the
+        channel, and with the code `default_guide_channel` for the channel that guides
+        send through.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not channel_key:
+            raise ValueError(f"Expected a non-empty value for `channel_key` but received {channel_key!r}")
+        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
+        return self._delete(
+            path_template("/v1/channels/{channel_key}", channel_key=channel_key),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=NoneType,
+        )
+
     def analytics(
         self,
         channel_key: str,
@@ -177,8 +304,7 @@ class ChannelsResource(SyncAPIResource):
 
         Args:
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           ending_at: The end of the range, as an RFC 3339 timestamp. Defaults to now.
 
@@ -217,6 +343,49 @@ class ChannelsResource(SyncAPIResource):
             cast_to=ChannelAnalyticsResponse,
         )
 
+    def validate(
+        self,
+        channel_key: str,
+        *,
+        channel: ChannelRequestParam,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ChannelValidateResponse:
+        """Validates a channel payload without saving it.
+
+        Takes the same payload and checks
+        the same permissions as `upsertChannel`, including every environment in
+        `environment_settings`, and returns the channel as it would be saved. For a
+        channel that doesn't exist yet, the `id` and timestamps in the response are
+        placeholders: nothing is saved, and the channel gets new values when it's
+        created.
+
+        Args:
+          channel: A request to create or update a channel.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not channel_key:
+            raise ValueError(f"Expected a non-empty value for `channel_key` but received {channel_key!r}")
+        return self._put(
+            path_template("/v1/channels/{channel_key}/validate", channel_key=channel_key),
+            body=maybe_transform({"channel": channel}, channel_validate_params.ChannelValidateParams),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=ChannelValidateResponse,
+        )
+
 
 class AsyncChannelsResource(AsyncAPIResource):
     @cached_property
@@ -251,9 +420,10 @@ class AsyncChannelsResource(AsyncAPIResource):
     ) -> Channel:
         """Returns a channel with all environment-specific settings.
 
-        Secret values in
-        provider settings are obfuscated unless they are Liquid templates (e.g.,
-        `{{ vars.api_key }}`).
+        Secrets in provider
+        settings are write-only and return as null, unless they are only a Liquid
+        variable (e.g., `{{ vars.api_key }}`). Each environment's `provider_secrets`
+        says which secrets are set.
 
         Args:
           extra_headers: Send extra headers
@@ -272,6 +442,77 @@ class AsyncChannelsResource(AsyncAPIResource):
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
             cast_to=Channel,
+        )
+
+    async def update(
+        self,
+        channel_key: str,
+        *,
+        channel: ChannelRequestParam,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ChannelUpdateResponse:
+        """Creates or updates a channel by key.
+
+        Channels are account-wide, so a change to
+        the channel's name, description or visibility takes effect in every environment,
+        without a commit. On an update, fields that are omitted or null are left
+        unchanged, and an empty `description` clears it. The provider is required when
+        creating a channel and can't be changed afterward.
+
+        `environment_settings` sets the channel's settings per environment, keyed by
+        environment slug. An environment that is omitted or null is left unchanged, and
+        so is any field omitted from an environment's settings. `conditions: null`
+        removes the environment's conditions. Environment settings aren't committed:
+        they take effect in that environment, and its branches, as soon as the request
+        succeeds. The request needs `channels:manage` in every environment it names. The
+        Knock email channel's `from_address` is set by Knock and can't change.
+
+        `provider_settings` sets the provider's credentials and options. Fields that are
+        omitted or null are left unchanged, and an empty string clears a field. Secrets
+        are write-only: reads return them as null, and `provider_secrets` says which are
+        set. So a secret that isn't sent keeps its stored value, and the redacted
+        placeholder `************` is refused. A secret that is only a Liquid variable,
+        such as `{{ vars.api_key }}`, reads back as sent. Fields that Knock sets and
+        keeps up to date, such as the Knock email channel's `allowed_emails`, are
+        ignored whatever value is sent. Secrets that Knock sets, such as a Slack
+        channel's `bot_token`, can only be sent as null. Knock manages the credentials
+        of Knock-managed email and Slack channels, so their provider settings can't be
+        set; they can be sent back as read, with secrets as null.
+
+        The request is all or nothing: when any part is invalid, nothing is saved and
+        the errors name the field, such as
+        `environment_settings.production.channel_settings.from_address`. Errors never
+        include the values sent.
+
+        A new channel's provider must be one that `listChannelProviders` returns, other
+        than Knock-managed email, which is set up in the dashboard. Otherwise the
+        request returns a 422 with the code `provider_unavailable`.
+
+        Args:
+          channel: A request to create or update a channel.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not channel_key:
+            raise ValueError(f"Expected a non-empty value for `channel_key` but received {channel_key!r}")
+        return await self._put(
+            path_template("/v1/channels/{channel_key}", channel_key=channel_key),
+            body=await async_maybe_transform({"channel": channel}, channel_update_params.ChannelUpdateParams),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=ChannelUpdateResponse,
         )
 
     def list(
@@ -336,6 +577,53 @@ class AsyncChannelsResource(AsyncAPIResource):
             model=Channel,
         )
 
+    async def delete(
+        self,
+        channel_key: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> None:
+        """Archives (soft deletes) a channel by key.
+
+        Channels are account-wide, so this
+        archives the channel in every environment, and the token needs `channels:manage`
+        in every environment. Workflow steps that already use the channel keep working,
+        but the channel can't be chosen for new steps. An archived channel can't be
+        restored, and its key can't be used for a new channel.
+
+        Archiving a Knock-managed email channel also removes its sending domains.
+        Archiving a Slack channel managed by the Knock Slack extension clears its
+        credentials and detaches it from the extension, which stays installed.
+
+        Returns a 422 with the code `channel_in_use` while a channel group includes the
+        channel, and with the code `default_guide_channel` for the channel that guides
+        send through.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not channel_key:
+            raise ValueError(f"Expected a non-empty value for `channel_key` but received {channel_key!r}")
+        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
+        return await self._delete(
+            path_template("/v1/channels/{channel_key}", channel_key=channel_key),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=NoneType,
+        )
+
     async def analytics(
         self,
         channel_key: str,
@@ -368,8 +656,7 @@ class AsyncChannelsResource(AsyncAPIResource):
 
         Args:
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           ending_at: The end of the range, as an RFC 3339 timestamp. Defaults to now.
 
@@ -408,6 +695,49 @@ class AsyncChannelsResource(AsyncAPIResource):
             cast_to=ChannelAnalyticsResponse,
         )
 
+    async def validate(
+        self,
+        channel_key: str,
+        *,
+        channel: ChannelRequestParam,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ChannelValidateResponse:
+        """Validates a channel payload without saving it.
+
+        Takes the same payload and checks
+        the same permissions as `upsertChannel`, including every environment in
+        `environment_settings`, and returns the channel as it would be saved. For a
+        channel that doesn't exist yet, the `id` and timestamps in the response are
+        placeholders: nothing is saved, and the channel gets new values when it's
+        created.
+
+        Args:
+          channel: A request to create or update a channel.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not channel_key:
+            raise ValueError(f"Expected a non-empty value for `channel_key` but received {channel_key!r}")
+        return await self._put(
+            path_template("/v1/channels/{channel_key}/validate", channel_key=channel_key),
+            body=await async_maybe_transform({"channel": channel}, channel_validate_params.ChannelValidateParams),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=ChannelValidateResponse,
+        )
+
 
 class ChannelsResourceWithRawResponse:
     def __init__(self, channels: ChannelsResource) -> None:
@@ -416,11 +746,20 @@ class ChannelsResourceWithRawResponse:
         self.retrieve = to_raw_response_wrapper(
             channels.retrieve,
         )
+        self.update = to_raw_response_wrapper(
+            channels.update,
+        )
         self.list = to_raw_response_wrapper(
             channels.list,
         )
+        self.delete = to_raw_response_wrapper(
+            channels.delete,
+        )
         self.analytics = to_raw_response_wrapper(
             channels.analytics,
+        )
+        self.validate = to_raw_response_wrapper(
+            channels.validate,
         )
 
 
@@ -431,11 +770,20 @@ class AsyncChannelsResourceWithRawResponse:
         self.retrieve = async_to_raw_response_wrapper(
             channels.retrieve,
         )
+        self.update = async_to_raw_response_wrapper(
+            channels.update,
+        )
         self.list = async_to_raw_response_wrapper(
             channels.list,
         )
+        self.delete = async_to_raw_response_wrapper(
+            channels.delete,
+        )
         self.analytics = async_to_raw_response_wrapper(
             channels.analytics,
+        )
+        self.validate = async_to_raw_response_wrapper(
+            channels.validate,
         )
 
 
@@ -446,11 +794,20 @@ class ChannelsResourceWithStreamingResponse:
         self.retrieve = to_streamed_response_wrapper(
             channels.retrieve,
         )
+        self.update = to_streamed_response_wrapper(
+            channels.update,
+        )
         self.list = to_streamed_response_wrapper(
             channels.list,
         )
+        self.delete = to_streamed_response_wrapper(
+            channels.delete,
+        )
         self.analytics = to_streamed_response_wrapper(
             channels.analytics,
+        )
+        self.validate = to_streamed_response_wrapper(
+            channels.validate,
         )
 
 
@@ -461,9 +818,18 @@ class AsyncChannelsResourceWithStreamingResponse:
         self.retrieve = async_to_streamed_response_wrapper(
             channels.retrieve,
         )
+        self.update = async_to_streamed_response_wrapper(
+            channels.update,
+        )
         self.list = async_to_streamed_response_wrapper(
             channels.list,
         )
+        self.delete = async_to_streamed_response_wrapper(
+            channels.delete,
+        )
         self.analytics = async_to_streamed_response_wrapper(
             channels.analytics,
+        )
+        self.validate = async_to_streamed_response_wrapper(
+            channels.validate,
         )

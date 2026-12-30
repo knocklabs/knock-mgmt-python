@@ -93,8 +93,7 @@ class AnalyticsResource(SyncAPIResource):
 
         Args:
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           broadcast: Only count messages from these broadcasts, by broadcast key. Can't be combined
               with `workflow`. Accepts one value or an array of up to 50.
@@ -232,8 +231,7 @@ class AsyncAnalyticsResource(AsyncAPIResource):
 
         Args:
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           broadcast: Only count messages from these broadcasts, by broadcast key. Can't be combined
               with `workflow`. Accepts one value or an array of up to 50.

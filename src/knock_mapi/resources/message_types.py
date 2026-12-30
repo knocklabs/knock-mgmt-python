@@ -6,9 +6,12 @@ import httpx
 
 from ..types import (
     message_type_list_params,
+    message_type_delete_params,
     message_type_upsert_params,
+    message_type_discard_params,
     message_type_retrieve_params,
     message_type_validate_params,
+    message_type_unarchive_params,
 )
 from .._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
 from .._utils import path_template, maybe_transform, async_maybe_transform
@@ -24,8 +27,11 @@ from ..pagination import SyncEntriesCursor, AsyncEntriesCursor
 from .._base_client import AsyncPaginator, make_request_options
 from ..types.message_type import MessageType
 from ..types.message_type_request_param import MessageTypeRequestParam
+from ..types.message_type_delete_response import MessageTypeDeleteResponse
 from ..types.message_type_upsert_response import MessageTypeUpsertResponse
+from ..types.message_type_discard_response import MessageTypeDiscardResponse
 from ..types.message_type_validate_response import MessageTypeValidateResponse
+from ..types.message_type_unarchive_response import MessageTypeUnarchiveResponse
 
 __all__ = ["MessageTypesResource", "AsyncMessageTypesResource"]
 
@@ -78,8 +84,7 @@ class MessageTypesResource(SyncAPIResource):
           annotate: Whether to annotate the resource. Only used in the Knock CLI.
 
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -146,8 +151,7 @@ class MessageTypesResource(SyncAPIResource):
           before: The cursor to fetch entries before.
 
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -188,6 +192,169 @@ class MessageTypesResource(SyncAPIResource):
             model=MessageType,
         )
 
+    def delete(
+        self,
+        message_type_key: str,
+        *,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> MessageTypeDeleteResponse:
+        """
+        Archives a message type by key across all environments and branches, not only
+        the one in the request. The token needs the `message_types:manage` permission in
+        every environment that holds a copy of the message type.
+
+        When the environment is omitted, the account default is used. Message types are
+        an account-shared catalog stored in Development, so archiving from any root
+        environment archives that same message type. Archiving renames the message
+        type's key, so a new message type can use the key.
+
+        Returns a 422 with the code `message_type_in_use` while a guide in any
+        environment uses the message type, in its current or committed version. Remove
+        it from those guides first. Returns a 404 when no live message type has the key,
+        including when it's already archived.
+
+        Args:
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not message_type_key:
+            raise ValueError(f"Expected a non-empty value for `message_type_key` but received {message_type_key!r}")
+        return self._delete(
+            path_template("/v1/message_types/{message_type_key}", message_type_key=message_type_key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform({"environment": environment}, message_type_delete_params.MessageTypeDeleteParams),
+            ),
+            cast_to=MessageTypeDeleteResponse,
+        )
+
+    def discard(
+        self,
+        message_type_key: str,
+        *,
+        branch: str | Omit = omit,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> MessageTypeDiscardResponse:
+        """
+        Discards the uncommitted changes to a message type, returning it to its last
+        committed version. Only the copy the request reads is changed: the branch's copy
+        when a branch is given, otherwise the shared Development catalog.
+
+        When the environment is omitted, the account default is used. Returns the
+        message type unchanged when it has no uncommitted changes. Returns a 422 when
+        the message type has never been committed, or can't be changed in the
+        environment.
+
+        Args:
+          branch: The slug of a branch to use. When `environment` is omitted, the branch is
+              resolved from the account's default environment.
+
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not message_type_key:
+            raise ValueError(f"Expected a non-empty value for `message_type_key` but received {message_type_key!r}")
+        return self._put(
+            path_template("/v1/message_types/{message_type_key}/discard", message_type_key=message_type_key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "branch": branch,
+                        "environment": environment,
+                    },
+                    message_type_discard_params.MessageTypeDiscardParams,
+                ),
+            ),
+            cast_to=MessageTypeDiscardResponse,
+        )
+
+    def unarchive(
+        self,
+        message_type_key: str,
+        *,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> MessageTypeUnarchiveResponse:
+        """
+        Restores an archived message type by its original key, with every copy archived
+        alongside it in other environments and branches. The token needs the
+        `message_types:manage` permission in every environment that holds a copy of the
+        archived message type.
+
+        When the environment is omitted, the account default is used. Message types are
+        an account-shared catalog stored in Development, so unarchiving from any root
+        environment restores that same message type. When the key was archived more than
+        once, the most recent archive is restored.
+
+        Returns a 404 when the key isn't archived, including when an earlier or
+        concurrent request already restored it. Returns a 422 with the code `key_in_use`
+        when a live message type uses the key.
+
+        Args:
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not message_type_key:
+            raise ValueError(f"Expected a non-empty value for `message_type_key` but received {message_type_key!r}")
+        return self._put(
+            path_template("/v1/message_types/{message_type_key}/unarchive", message_type_key=message_type_key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {"environment": environment}, message_type_unarchive_params.MessageTypeUnarchiveParams
+                ),
+            ),
+            cast_to=MessageTypeUnarchiveResponse,
+        )
+
     def upsert(
         self,
         message_type_key: str,
@@ -224,8 +391,7 @@ class MessageTypesResource(SyncAPIResource):
           annotate: Whether to annotate the resource. Only used in the Knock CLI.
 
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           commit: Whether to commit the resource at the same time as modifying it.
 
@@ -302,8 +468,7 @@ class MessageTypesResource(SyncAPIResource):
           message_type: A request to create a message type.
 
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -387,8 +552,7 @@ class AsyncMessageTypesResource(AsyncAPIResource):
           annotate: Whether to annotate the resource. Only used in the Knock CLI.
 
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -455,8 +619,7 @@ class AsyncMessageTypesResource(AsyncAPIResource):
           before: The cursor to fetch entries before.
 
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -497,6 +660,171 @@ class AsyncMessageTypesResource(AsyncAPIResource):
             model=MessageType,
         )
 
+    async def delete(
+        self,
+        message_type_key: str,
+        *,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> MessageTypeDeleteResponse:
+        """
+        Archives a message type by key across all environments and branches, not only
+        the one in the request. The token needs the `message_types:manage` permission in
+        every environment that holds a copy of the message type.
+
+        When the environment is omitted, the account default is used. Message types are
+        an account-shared catalog stored in Development, so archiving from any root
+        environment archives that same message type. Archiving renames the message
+        type's key, so a new message type can use the key.
+
+        Returns a 422 with the code `message_type_in_use` while a guide in any
+        environment uses the message type, in its current or committed version. Remove
+        it from those guides first. Returns a 404 when no live message type has the key,
+        including when it's already archived.
+
+        Args:
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not message_type_key:
+            raise ValueError(f"Expected a non-empty value for `message_type_key` but received {message_type_key!r}")
+        return await self._delete(
+            path_template("/v1/message_types/{message_type_key}", message_type_key=message_type_key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {"environment": environment}, message_type_delete_params.MessageTypeDeleteParams
+                ),
+            ),
+            cast_to=MessageTypeDeleteResponse,
+        )
+
+    async def discard(
+        self,
+        message_type_key: str,
+        *,
+        branch: str | Omit = omit,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> MessageTypeDiscardResponse:
+        """
+        Discards the uncommitted changes to a message type, returning it to its last
+        committed version. Only the copy the request reads is changed: the branch's copy
+        when a branch is given, otherwise the shared Development catalog.
+
+        When the environment is omitted, the account default is used. Returns the
+        message type unchanged when it has no uncommitted changes. Returns a 422 when
+        the message type has never been committed, or can't be changed in the
+        environment.
+
+        Args:
+          branch: The slug of a branch to use. When `environment` is omitted, the branch is
+              resolved from the account's default environment.
+
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not message_type_key:
+            raise ValueError(f"Expected a non-empty value for `message_type_key` but received {message_type_key!r}")
+        return await self._put(
+            path_template("/v1/message_types/{message_type_key}/discard", message_type_key=message_type_key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "branch": branch,
+                        "environment": environment,
+                    },
+                    message_type_discard_params.MessageTypeDiscardParams,
+                ),
+            ),
+            cast_to=MessageTypeDiscardResponse,
+        )
+
+    async def unarchive(
+        self,
+        message_type_key: str,
+        *,
+        environment: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> MessageTypeUnarchiveResponse:
+        """
+        Restores an archived message type by its original key, with every copy archived
+        alongside it in other environments and branches. The token needs the
+        `message_types:manage` permission in every environment that holds a copy of the
+        archived message type.
+
+        When the environment is omitted, the account default is used. Message types are
+        an account-shared catalog stored in Development, so unarchiving from any root
+        environment restores that same message type. When the key was archived more than
+        once, the most recent archive is restored.
+
+        Returns a 404 when the key isn't archived, including when an earlier or
+        concurrent request already restored it. Returns a 422 with the code `key_in_use`
+        when a live message type uses the key.
+
+        Args:
+          environment: The environment slug. When omitted, the account's default environment is used.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not message_type_key:
+            raise ValueError(f"Expected a non-empty value for `message_type_key` but received {message_type_key!r}")
+        return await self._put(
+            path_template("/v1/message_types/{message_type_key}/unarchive", message_type_key=message_type_key),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {"environment": environment}, message_type_unarchive_params.MessageTypeUnarchiveParams
+                ),
+            ),
+            cast_to=MessageTypeUnarchiveResponse,
+        )
+
     async def upsert(
         self,
         message_type_key: str,
@@ -533,8 +861,7 @@ class AsyncMessageTypesResource(AsyncAPIResource):
           annotate: Whether to annotate the resource. Only used in the Knock CLI.
 
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           commit: Whether to commit the resource at the same time as modifying it.
 
@@ -613,8 +940,7 @@ class AsyncMessageTypesResource(AsyncAPIResource):
           message_type: A request to create a message type.
 
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -660,6 +986,15 @@ class MessageTypesResourceWithRawResponse:
         self.list = to_raw_response_wrapper(
             message_types.list,
         )
+        self.delete = to_raw_response_wrapper(
+            message_types.delete,
+        )
+        self.discard = to_raw_response_wrapper(
+            message_types.discard,
+        )
+        self.unarchive = to_raw_response_wrapper(
+            message_types.unarchive,
+        )
         self.upsert = to_raw_response_wrapper(
             message_types.upsert,
         )
@@ -677,6 +1012,15 @@ class AsyncMessageTypesResourceWithRawResponse:
         )
         self.list = async_to_raw_response_wrapper(
             message_types.list,
+        )
+        self.delete = async_to_raw_response_wrapper(
+            message_types.delete,
+        )
+        self.discard = async_to_raw_response_wrapper(
+            message_types.discard,
+        )
+        self.unarchive = async_to_raw_response_wrapper(
+            message_types.unarchive,
         )
         self.upsert = async_to_raw_response_wrapper(
             message_types.upsert,
@@ -696,6 +1040,15 @@ class MessageTypesResourceWithStreamingResponse:
         self.list = to_streamed_response_wrapper(
             message_types.list,
         )
+        self.delete = to_streamed_response_wrapper(
+            message_types.delete,
+        )
+        self.discard = to_streamed_response_wrapper(
+            message_types.discard,
+        )
+        self.unarchive = to_streamed_response_wrapper(
+            message_types.unarchive,
+        )
         self.upsert = to_streamed_response_wrapper(
             message_types.upsert,
         )
@@ -713,6 +1066,15 @@ class AsyncMessageTypesResourceWithStreamingResponse:
         )
         self.list = async_to_streamed_response_wrapper(
             message_types.list,
+        )
+        self.delete = async_to_streamed_response_wrapper(
+            message_types.delete,
+        )
+        self.discard = async_to_streamed_response_wrapper(
+            message_types.discard,
+        )
+        self.unarchive = async_to_streamed_response_wrapper(
+            message_types.unarchive,
         )
         self.upsert = async_to_streamed_response_wrapper(
             message_types.upsert,

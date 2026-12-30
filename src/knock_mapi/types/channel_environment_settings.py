@@ -5,7 +5,12 @@ from typing import Dict, Optional
 from .._models import BaseModel
 from .condition_group import ConditionGroup
 
-__all__ = ["ChannelEnvironmentSettings"]
+__all__ = ["ChannelEnvironmentSettings", "ProviderSecrets"]
+
+
+class ProviderSecrets(BaseModel):
+    set: bool
+    """Whether the secret has a value."""
 
 
 class ChannelEnvironmentSettings(BaseModel):
@@ -35,9 +40,15 @@ class ChannelEnvironmentSettings(BaseModel):
     conditions: Optional[ConditionGroup] = None
     """A group of conditions to be evaluated."""
 
+    provider_secrets: Optional[Dict[str, ProviderSecrets]] = None
+    """
+    Whether each of the provider's secrets is set, keyed by the secret's field in
+    `provider_settings`.
+    """
+
     provider_settings: Optional[Dict[str, object]] = None
     """Provider-specific settings (e.g., API keys, credentials).
 
-    Structure varies by provider. Secret values are obfuscated unless they are
-    Liquid templates.
+    Structure varies by provider. Secrets are write-only and return as null, unless
+    they are only a Liquid variable such as `{{ vars.api_key }}`.
     """

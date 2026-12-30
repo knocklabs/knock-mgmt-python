@@ -95,8 +95,7 @@ class GoalsResource(SyncAPIResource):
           annotate: Whether to annotate the resource. Only used in the Knock CLI.
 
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -161,8 +160,7 @@ class GoalsResource(SyncAPIResource):
           before: The cursor to fetch entries before.
 
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -365,8 +363,7 @@ class GoalsResource(SyncAPIResource):
           goal: A goal payload for upsert or validate.
 
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -453,8 +450,7 @@ class AsyncGoalsResource(AsyncAPIResource):
           annotate: Whether to annotate the resource. Only used in the Knock CLI.
 
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -519,8 +515,7 @@ class AsyncGoalsResource(AsyncAPIResource):
           before: The cursor to fetch entries before.
 
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -723,8 +718,7 @@ class AsyncGoalsResource(AsyncAPIResource):
           goal: A goal payload for upsert or validate.
 
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 

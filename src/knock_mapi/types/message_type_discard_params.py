@@ -1,0 +1,19 @@
+# File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
+
+from __future__ import annotations
+
+from typing_extensions import TypedDict
+
+__all__ = ["MessageTypeDiscardParams"]
+
+
+class MessageTypeDiscardParams(TypedDict, total=False):
+    branch: str
+    """The slug of a branch to use.
+
+    When `environment` is omitted, the branch is resolved from the account's default
+    environment.
+    """
+
+    environment: str
+    """The environment slug. When omitted, the account's default environment is used."""

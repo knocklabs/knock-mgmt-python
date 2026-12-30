@@ -236,6 +236,9 @@ from knock_mapi.types import (
     MessageType,
     MessageTypeRequest,
     MessageTypeVariant,
+    MessageTypeDeleteResponse,
+    MessageTypeDiscardResponse,
+    MessageTypeUnarchiveResponse,
     MessageTypeUpsertResponse,
     MessageTypeValidateResponse,
 )
@@ -245,6 +248,9 @@ Methods:
 
 - <code title="get /v1/message_types/{message_type_key}">client.message_types.<a href="./src/knock_mapi/resources/message_types.py">retrieve</a>(message_type_key, \*\*<a href="src/knock_mapi/types/message_type_retrieve_params.py">params</a>) -> <a href="./src/knock_mapi/types/message_type.py">MessageType</a></code>
 - <code title="get /v1/message_types">client.message_types.<a href="./src/knock_mapi/resources/message_types.py">list</a>(\*\*<a href="src/knock_mapi/types/message_type_list_params.py">params</a>) -> <a href="./src/knock_mapi/types/message_type.py">SyncEntriesCursor[MessageType]</a></code>
+- <code title="delete /v1/message_types/{message_type_key}">client.message_types.<a href="./src/knock_mapi/resources/message_types.py">delete</a>(message_type_key, \*\*<a href="src/knock_mapi/types/message_type_delete_params.py">params</a>) -> <a href="./src/knock_mapi/types/message_type_delete_response.py">MessageTypeDeleteResponse</a></code>
+- <code title="put /v1/message_types/{message_type_key}/discard">client.message_types.<a href="./src/knock_mapi/resources/message_types.py">discard</a>(message_type_key, \*\*<a href="src/knock_mapi/types/message_type_discard_params.py">params</a>) -> <a href="./src/knock_mapi/types/message_type_discard_response.py">MessageTypeDiscardResponse</a></code>
+- <code title="put /v1/message_types/{message_type_key}/unarchive">client.message_types.<a href="./src/knock_mapi/resources/message_types.py">unarchive</a>(message_type_key, \*\*<a href="src/knock_mapi/types/message_type_unarchive_params.py">params</a>) -> <a href="./src/knock_mapi/types/message_type_unarchive_response.py">MessageTypeUnarchiveResponse</a></code>
 - <code title="put /v1/message_types/{message_type_key}">client.message_types.<a href="./src/knock_mapi/resources/message_types.py">upsert</a>(message_type_key, \*\*<a href="src/knock_mapi/types/message_type_upsert_params.py">params</a>) -> <a href="./src/knock_mapi/types/message_type_upsert_response.py">MessageTypeUpsertResponse</a></code>
 - <code title="put /v1/message_types/{message_type_key}/validate">client.message_types.<a href="./src/knock_mapi/resources/message_types.py">validate</a>(message_type_key, \*\*<a href="src/knock_mapi/types/message_type_validate_params.py">params</a>) -> <a href="./src/knock_mapi/types/message_type_validate_response.py">MessageTypeValidateResponse</a></code>
 
@@ -298,20 +304,26 @@ Types:
 from knock_mapi.types import (
     Channel,
     ChannelEnvironmentSettings,
+    ChannelRequest,
     ChatChannelSettings,
     EmailChannelSettings,
     InAppFeedChannelSettings,
     PushChannelSettings,
     SMSChannelSettings,
+    ChannelUpdateResponse,
     ChannelAnalyticsResponse,
+    ChannelValidateResponse,
 )
 ```
 
 Methods:
 
 - <code title="get /v1/channels/{channel_key}">client.channels.<a href="./src/knock_mapi/resources/channels.py">retrieve</a>(channel_key) -> <a href="./src/knock_mapi/types/channel.py">Channel</a></code>
+- <code title="put /v1/channels/{channel_key}">client.channels.<a href="./src/knock_mapi/resources/channels.py">update</a>(channel_key, \*\*<a href="src/knock_mapi/types/channel_update_params.py">params</a>) -> <a href="./src/knock_mapi/types/channel_update_response.py">ChannelUpdateResponse</a></code>
 - <code title="get /v1/channels">client.channels.<a href="./src/knock_mapi/resources/channels.py">list</a>(\*\*<a href="src/knock_mapi/types/channel_list_params.py">params</a>) -> <a href="./src/knock_mapi/types/channel.py">SyncEntriesCursor[Channel]</a></code>
+- <code title="delete /v1/channels/{channel_key}">client.channels.<a href="./src/knock_mapi/resources/channels.py">delete</a>(channel_key) -> None</code>
 - <code title="get /v1/channels/{channel_key}/analytics">client.channels.<a href="./src/knock_mapi/resources/channels.py">analytics</a>(channel_key, \*\*<a href="src/knock_mapi/types/channel_analytics_params.py">params</a>) -> <a href="./src/knock_mapi/types/channel_analytics_response.py">ChannelAnalyticsResponse</a></code>
+- <code title="put /v1/channels/{channel_key}/validate">client.channels.<a href="./src/knock_mapi/resources/channels.py">validate</a>(channel_key, \*\*<a href="src/knock_mapi/types/channel_validate_params.py">params</a>) -> <a href="./src/knock_mapi/types/channel_validate_response.py">ChannelValidateResponse</a></code>
 
 # Members
 

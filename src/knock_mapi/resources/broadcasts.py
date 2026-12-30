@@ -87,8 +87,7 @@ class BroadcastsResource(SyncAPIResource):
           annotate: Whether to annotate the resource. Only used in the Knock CLI.
 
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -155,8 +154,7 @@ class BroadcastsResource(SyncAPIResource):
           before: The cursor to fetch entries before.
 
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -225,8 +223,7 @@ class BroadcastsResource(SyncAPIResource):
 
         Args:
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -280,8 +277,7 @@ class BroadcastsResource(SyncAPIResource):
 
         Args:
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -333,8 +329,7 @@ class BroadcastsResource(SyncAPIResource):
 
         Args:
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -392,8 +387,7 @@ class BroadcastsResource(SyncAPIResource):
           recipient: The user to run the broadcast for.
 
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -466,8 +460,7 @@ class BroadcastsResource(SyncAPIResource):
 
         Args:
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -531,8 +524,7 @@ class BroadcastsResource(SyncAPIResource):
 
         Args:
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -589,8 +581,7 @@ class BroadcastsResource(SyncAPIResource):
           annotate: Whether to annotate the resource. Only used in the Knock CLI.
 
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -645,8 +636,7 @@ class BroadcastsResource(SyncAPIResource):
           broadcast: A broadcast request for upserting a broadcast.
 
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -722,8 +712,7 @@ class AsyncBroadcastsResource(AsyncAPIResource):
           annotate: Whether to annotate the resource. Only used in the Knock CLI.
 
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -790,8 +779,7 @@ class AsyncBroadcastsResource(AsyncAPIResource):
           before: The cursor to fetch entries before.
 
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -860,8 +848,7 @@ class AsyncBroadcastsResource(AsyncAPIResource):
 
         Args:
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -915,8 +902,7 @@ class AsyncBroadcastsResource(AsyncAPIResource):
 
         Args:
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -968,8 +954,7 @@ class AsyncBroadcastsResource(AsyncAPIResource):
 
         Args:
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -1027,8 +1012,7 @@ class AsyncBroadcastsResource(AsyncAPIResource):
           recipient: The user to run the broadcast for.
 
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -1101,8 +1085,7 @@ class AsyncBroadcastsResource(AsyncAPIResource):
 
         Args:
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -1166,8 +1149,7 @@ class AsyncBroadcastsResource(AsyncAPIResource):
 
         Args:
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -1224,8 +1206,7 @@ class AsyncBroadcastsResource(AsyncAPIResource):
           annotate: Whether to annotate the resource. Only used in the Knock CLI.
 
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -1280,8 +1261,7 @@ class AsyncBroadcastsResource(AsyncAPIResource):
           broadcast: A broadcast request for upserting a broadcast.
 
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 

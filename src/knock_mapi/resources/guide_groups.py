@@ -67,8 +67,7 @@ class GuideGroupsResource(SyncAPIResource):
 
         Args:
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -132,8 +131,7 @@ class GuideGroupsResource(SyncAPIResource):
               stays as it is.
 
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -185,8 +183,7 @@ class GuideGroupsResource(SyncAPIResource):
 
         Args:
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -261,8 +258,7 @@ class AsyncGuideGroupsResource(AsyncAPIResource):
 
         Args:
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -326,8 +322,7 @@ class AsyncGuideGroupsResource(AsyncAPIResource):
               stays as it is.
 
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -381,8 +376,7 @@ class AsyncGuideGroupsResource(AsyncAPIResource):
 
         Args:
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 

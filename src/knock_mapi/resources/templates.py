@@ -82,8 +82,7 @@ class TemplatesResource(SyncAPIResource):
           template: The template content to preview. Structure depends on channel_type.
 
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 
@@ -197,8 +196,7 @@ class AsyncTemplatesResource(AsyncAPIResource):
           template: The template content to preview. Structure depends on channel_type.
 
           branch: The slug of a branch to use. When `environment` is omitted, the branch is
-              resolved from Development after the account default is injected. When
-              `environment` is supplied, it must be `"development"`.
+              resolved from the account's default environment.
 
           environment: The environment slug. When omitted, the account's default environment is used.
 

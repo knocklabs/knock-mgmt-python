@@ -11,8 +11,11 @@ from knock_mapi import KnockMgmt, AsyncKnockMgmt
 from tests.utils import assert_matches_type
 from knock_mapi.types import (
     MessageType,
+    MessageTypeDeleteResponse,
     MessageTypeUpsertResponse,
+    MessageTypeDiscardResponse,
     MessageTypeValidateResponse,
+    MessageTypeUnarchiveResponse,
 )
 from knock_mapi.pagination import SyncEntriesCursor, AsyncEntriesCursor
 
@@ -117,6 +120,160 @@ class TestMessageTypes:
             assert_matches_type(SyncEntriesCursor[MessageType], message_type, path=["response"])
 
         assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_delete(self, client: KnockMgmt) -> None:
+        message_type = client.message_types.delete(
+            message_type_key="email",
+        )
+        assert_matches_type(MessageTypeDeleteResponse, message_type, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_delete_with_all_params(self, client: KnockMgmt) -> None:
+        message_type = client.message_types.delete(
+            message_type_key="email",
+            environment="development",
+        )
+        assert_matches_type(MessageTypeDeleteResponse, message_type, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_delete(self, client: KnockMgmt) -> None:
+        response = client.message_types.with_raw_response.delete(
+            message_type_key="email",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        message_type = response.parse()
+        assert_matches_type(MessageTypeDeleteResponse, message_type, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_delete(self, client: KnockMgmt) -> None:
+        with client.message_types.with_streaming_response.delete(
+            message_type_key="email",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            message_type = response.parse()
+            assert_matches_type(MessageTypeDeleteResponse, message_type, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_delete(self, client: KnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `message_type_key` but received ''"):
+            client.message_types.with_raw_response.delete(
+                message_type_key="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_discard(self, client: KnockMgmt) -> None:
+        message_type = client.message_types.discard(
+            message_type_key="email",
+        )
+        assert_matches_type(MessageTypeDiscardResponse, message_type, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_discard_with_all_params(self, client: KnockMgmt) -> None:
+        message_type = client.message_types.discard(
+            message_type_key="email",
+            branch="feature-branch",
+            environment="development",
+        )
+        assert_matches_type(MessageTypeDiscardResponse, message_type, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_discard(self, client: KnockMgmt) -> None:
+        response = client.message_types.with_raw_response.discard(
+            message_type_key="email",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        message_type = response.parse()
+        assert_matches_type(MessageTypeDiscardResponse, message_type, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_discard(self, client: KnockMgmt) -> None:
+        with client.message_types.with_streaming_response.discard(
+            message_type_key="email",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            message_type = response.parse()
+            assert_matches_type(MessageTypeDiscardResponse, message_type, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_discard(self, client: KnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `message_type_key` but received ''"):
+            client.message_types.with_raw_response.discard(
+                message_type_key="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_unarchive(self, client: KnockMgmt) -> None:
+        message_type = client.message_types.unarchive(
+            message_type_key="email",
+        )
+        assert_matches_type(MessageTypeUnarchiveResponse, message_type, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_unarchive_with_all_params(self, client: KnockMgmt) -> None:
+        message_type = client.message_types.unarchive(
+            message_type_key="email",
+            environment="development",
+        )
+        assert_matches_type(MessageTypeUnarchiveResponse, message_type, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_unarchive(self, client: KnockMgmt) -> None:
+        response = client.message_types.with_raw_response.unarchive(
+            message_type_key="email",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        message_type = response.parse()
+        assert_matches_type(MessageTypeUnarchiveResponse, message_type, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_unarchive(self, client: KnockMgmt) -> None:
+        with client.message_types.with_streaming_response.unarchive(
+            message_type_key="email",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            message_type = response.parse()
+            assert_matches_type(MessageTypeUnarchiveResponse, message_type, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_unarchive(self, client: KnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `message_type_key` but received ''"):
+            client.message_types.with_raw_response.unarchive(
+                message_type_key="",
+            )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -425,6 +582,160 @@ class TestAsyncMessageTypes:
             assert_matches_type(AsyncEntriesCursor[MessageType], message_type, path=["response"])
 
         assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_delete(self, async_client: AsyncKnockMgmt) -> None:
+        message_type = await async_client.message_types.delete(
+            message_type_key="email",
+        )
+        assert_matches_type(MessageTypeDeleteResponse, message_type, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_delete_with_all_params(self, async_client: AsyncKnockMgmt) -> None:
+        message_type = await async_client.message_types.delete(
+            message_type_key="email",
+            environment="development",
+        )
+        assert_matches_type(MessageTypeDeleteResponse, message_type, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_delete(self, async_client: AsyncKnockMgmt) -> None:
+        response = await async_client.message_types.with_raw_response.delete(
+            message_type_key="email",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        message_type = await response.parse()
+        assert_matches_type(MessageTypeDeleteResponse, message_type, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_delete(self, async_client: AsyncKnockMgmt) -> None:
+        async with async_client.message_types.with_streaming_response.delete(
+            message_type_key="email",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            message_type = await response.parse()
+            assert_matches_type(MessageTypeDeleteResponse, message_type, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_delete(self, async_client: AsyncKnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `message_type_key` but received ''"):
+            await async_client.message_types.with_raw_response.delete(
+                message_type_key="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_discard(self, async_client: AsyncKnockMgmt) -> None:
+        message_type = await async_client.message_types.discard(
+            message_type_key="email",
+        )
+        assert_matches_type(MessageTypeDiscardResponse, message_type, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_discard_with_all_params(self, async_client: AsyncKnockMgmt) -> None:
+        message_type = await async_client.message_types.discard(
+            message_type_key="email",
+            branch="feature-branch",
+            environment="development",
+        )
+        assert_matches_type(MessageTypeDiscardResponse, message_type, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_discard(self, async_client: AsyncKnockMgmt) -> None:
+        response = await async_client.message_types.with_raw_response.discard(
+            message_type_key="email",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        message_type = await response.parse()
+        assert_matches_type(MessageTypeDiscardResponse, message_type, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_discard(self, async_client: AsyncKnockMgmt) -> None:
+        async with async_client.message_types.with_streaming_response.discard(
+            message_type_key="email",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            message_type = await response.parse()
+            assert_matches_type(MessageTypeDiscardResponse, message_type, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_discard(self, async_client: AsyncKnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `message_type_key` but received ''"):
+            await async_client.message_types.with_raw_response.discard(
+                message_type_key="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_unarchive(self, async_client: AsyncKnockMgmt) -> None:
+        message_type = await async_client.message_types.unarchive(
+            message_type_key="email",
+        )
+        assert_matches_type(MessageTypeUnarchiveResponse, message_type, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_unarchive_with_all_params(self, async_client: AsyncKnockMgmt) -> None:
+        message_type = await async_client.message_types.unarchive(
+            message_type_key="email",
+            environment="development",
+        )
+        assert_matches_type(MessageTypeUnarchiveResponse, message_type, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_unarchive(self, async_client: AsyncKnockMgmt) -> None:
+        response = await async_client.message_types.with_raw_response.unarchive(
+            message_type_key="email",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        message_type = await response.parse()
+        assert_matches_type(MessageTypeUnarchiveResponse, message_type, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_unarchive(self, async_client: AsyncKnockMgmt) -> None:
+        async with async_client.message_types.with_streaming_response.unarchive(
+            message_type_key="email",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            message_type = await response.parse()
+            assert_matches_type(MessageTypeUnarchiveResponse, message_type, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_unarchive(self, async_client: AsyncKnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `message_type_key` but received ''"):
+            await async_client.message_types.with_raw_response.unarchive(
+                message_type_key="",
+            )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize

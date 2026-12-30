@@ -9,7 +9,12 @@ import pytest
 
 from knock_mapi import KnockMgmt, AsyncKnockMgmt
 from tests.utils import assert_matches_type
-from knock_mapi.types import Channel, ChannelAnalyticsResponse
+from knock_mapi.types import (
+    Channel,
+    ChannelUpdateResponse,
+    ChannelValidateResponse,
+    ChannelAnalyticsResponse,
+)
 from knock_mapi._utils import parse_datetime
 from knock_mapi.pagination import SyncEntriesCursor, AsyncEntriesCursor
 
@@ -63,6 +68,85 @@ class TestChannels:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
+    def test_method_update(self, client: KnockMgmt) -> None:
+        channel = client.channels.update(
+            channel_key="channel_key",
+            channel={},
+        )
+        assert_matches_type(ChannelUpdateResponse, channel, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_update_with_all_params(self, client: KnockMgmt) -> None:
+        channel = client.channels.update(
+            channel_key="channel_key",
+            channel={
+                "description": "Receipts and password resets",
+                "environment_settings": {
+                    "development": {
+                        "channel_settings": {
+                            "from_address": "bar",
+                            "from_name": "bar",
+                        },
+                        "conditions": {
+                            "all": [
+                                {
+                                    "operator": "equal_to",
+                                    "variable": "recipient.email_opt_in",
+                                    "argument": "true",
+                                }
+                            ]
+                        },
+                        "is_sandbox": True,
+                        "provider_settings": {"foo": "bar"},
+                    }
+                },
+                "name": "Transactional email",
+                "provider": "email_sendgrid",
+                "visible_in": ["workflow", "broadcast"],
+            },
+        )
+        assert_matches_type(ChannelUpdateResponse, channel, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_update(self, client: KnockMgmt) -> None:
+        response = client.channels.with_raw_response.update(
+            channel_key="channel_key",
+            channel={},
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        channel = response.parse()
+        assert_matches_type(ChannelUpdateResponse, channel, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_update(self, client: KnockMgmt) -> None:
+        with client.channels.with_streaming_response.update(
+            channel_key="channel_key",
+            channel={},
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            channel = response.parse()
+            assert_matches_type(ChannelUpdateResponse, channel, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_update(self, client: KnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `channel_key` but received ''"):
+            client.channels.with_raw_response.update(
+                channel_key="",
+                channel={},
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
     def test_method_list(self, client: KnockMgmt) -> None:
         channel = client.channels.list()
         assert_matches_type(SyncEntriesCursor[Channel], channel, path=["response"])
@@ -100,6 +184,48 @@ class TestChannels:
             assert_matches_type(SyncEntriesCursor[Channel], channel, path=["response"])
 
         assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_delete(self, client: KnockMgmt) -> None:
+        channel = client.channels.delete(
+            "channel_key",
+        )
+        assert channel is None
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_delete(self, client: KnockMgmt) -> None:
+        response = client.channels.with_raw_response.delete(
+            "channel_key",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        channel = response.parse()
+        assert channel is None
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_delete(self, client: KnockMgmt) -> None:
+        with client.channels.with_streaming_response.delete(
+            "channel_key",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            channel = response.parse()
+            assert channel is None
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_delete(self, client: KnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `channel_key` but received ''"):
+            client.channels.with_raw_response.delete(
+                "",
+            )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -155,6 +281,85 @@ class TestChannels:
                 channel_key="",
             )
 
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_validate(self, client: KnockMgmt) -> None:
+        channel = client.channels.validate(
+            channel_key="channel_key",
+            channel={},
+        )
+        assert_matches_type(ChannelValidateResponse, channel, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_validate_with_all_params(self, client: KnockMgmt) -> None:
+        channel = client.channels.validate(
+            channel_key="channel_key",
+            channel={
+                "description": "Receipts and password resets",
+                "environment_settings": {
+                    "development": {
+                        "channel_settings": {
+                            "from_address": "bar",
+                            "from_name": "bar",
+                        },
+                        "conditions": {
+                            "all": [
+                                {
+                                    "operator": "equal_to",
+                                    "variable": "recipient.email_opt_in",
+                                    "argument": "true",
+                                }
+                            ]
+                        },
+                        "is_sandbox": True,
+                        "provider_settings": {"foo": "bar"},
+                    }
+                },
+                "name": "Transactional email",
+                "provider": "email_sendgrid",
+                "visible_in": ["workflow", "broadcast"],
+            },
+        )
+        assert_matches_type(ChannelValidateResponse, channel, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_validate(self, client: KnockMgmt) -> None:
+        response = client.channels.with_raw_response.validate(
+            channel_key="channel_key",
+            channel={},
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        channel = response.parse()
+        assert_matches_type(ChannelValidateResponse, channel, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_validate(self, client: KnockMgmt) -> None:
+        with client.channels.with_streaming_response.validate(
+            channel_key="channel_key",
+            channel={},
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            channel = response.parse()
+            assert_matches_type(ChannelValidateResponse, channel, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_validate(self, client: KnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `channel_key` but received ''"):
+            client.channels.with_raw_response.validate(
+                channel_key="",
+                channel={},
+            )
+
 
 class TestAsyncChannels:
     parametrize = pytest.mark.parametrize(
@@ -205,6 +410,85 @@ class TestAsyncChannels:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
+    async def test_method_update(self, async_client: AsyncKnockMgmt) -> None:
+        channel = await async_client.channels.update(
+            channel_key="channel_key",
+            channel={},
+        )
+        assert_matches_type(ChannelUpdateResponse, channel, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_update_with_all_params(self, async_client: AsyncKnockMgmt) -> None:
+        channel = await async_client.channels.update(
+            channel_key="channel_key",
+            channel={
+                "description": "Receipts and password resets",
+                "environment_settings": {
+                    "development": {
+                        "channel_settings": {
+                            "from_address": "bar",
+                            "from_name": "bar",
+                        },
+                        "conditions": {
+                            "all": [
+                                {
+                                    "operator": "equal_to",
+                                    "variable": "recipient.email_opt_in",
+                                    "argument": "true",
+                                }
+                            ]
+                        },
+                        "is_sandbox": True,
+                        "provider_settings": {"foo": "bar"},
+                    }
+                },
+                "name": "Transactional email",
+                "provider": "email_sendgrid",
+                "visible_in": ["workflow", "broadcast"],
+            },
+        )
+        assert_matches_type(ChannelUpdateResponse, channel, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_update(self, async_client: AsyncKnockMgmt) -> None:
+        response = await async_client.channels.with_raw_response.update(
+            channel_key="channel_key",
+            channel={},
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        channel = await response.parse()
+        assert_matches_type(ChannelUpdateResponse, channel, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_update(self, async_client: AsyncKnockMgmt) -> None:
+        async with async_client.channels.with_streaming_response.update(
+            channel_key="channel_key",
+            channel={},
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            channel = await response.parse()
+            assert_matches_type(ChannelUpdateResponse, channel, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_update(self, async_client: AsyncKnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `channel_key` but received ''"):
+            await async_client.channels.with_raw_response.update(
+                channel_key="",
+                channel={},
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
     async def test_method_list(self, async_client: AsyncKnockMgmt) -> None:
         channel = await async_client.channels.list()
         assert_matches_type(AsyncEntriesCursor[Channel], channel, path=["response"])
@@ -242,6 +526,48 @@ class TestAsyncChannels:
             assert_matches_type(AsyncEntriesCursor[Channel], channel, path=["response"])
 
         assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_delete(self, async_client: AsyncKnockMgmt) -> None:
+        channel = await async_client.channels.delete(
+            "channel_key",
+        )
+        assert channel is None
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_delete(self, async_client: AsyncKnockMgmt) -> None:
+        response = await async_client.channels.with_raw_response.delete(
+            "channel_key",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        channel = await response.parse()
+        assert channel is None
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_delete(self, async_client: AsyncKnockMgmt) -> None:
+        async with async_client.channels.with_streaming_response.delete(
+            "channel_key",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            channel = await response.parse()
+            assert channel is None
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_delete(self, async_client: AsyncKnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `channel_key` but received ''"):
+            await async_client.channels.with_raw_response.delete(
+                "",
+            )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -295,4 +621,83 @@ class TestAsyncChannels:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `channel_key` but received ''"):
             await async_client.channels.with_raw_response.analytics(
                 channel_key="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_validate(self, async_client: AsyncKnockMgmt) -> None:
+        channel = await async_client.channels.validate(
+            channel_key="channel_key",
+            channel={},
+        )
+        assert_matches_type(ChannelValidateResponse, channel, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_validate_with_all_params(self, async_client: AsyncKnockMgmt) -> None:
+        channel = await async_client.channels.validate(
+            channel_key="channel_key",
+            channel={
+                "description": "Receipts and password resets",
+                "environment_settings": {
+                    "development": {
+                        "channel_settings": {
+                            "from_address": "bar",
+                            "from_name": "bar",
+                        },
+                        "conditions": {
+                            "all": [
+                                {
+                                    "operator": "equal_to",
+                                    "variable": "recipient.email_opt_in",
+                                    "argument": "true",
+                                }
+                            ]
+                        },
+                        "is_sandbox": True,
+                        "provider_settings": {"foo": "bar"},
+                    }
+                },
+                "name": "Transactional email",
+                "provider": "email_sendgrid",
+                "visible_in": ["workflow", "broadcast"],
+            },
+        )
+        assert_matches_type(ChannelValidateResponse, channel, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_validate(self, async_client: AsyncKnockMgmt) -> None:
+        response = await async_client.channels.with_raw_response.validate(
+            channel_key="channel_key",
+            channel={},
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        channel = await response.parse()
+        assert_matches_type(ChannelValidateResponse, channel, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_validate(self, async_client: AsyncKnockMgmt) -> None:
+        async with async_client.channels.with_streaming_response.validate(
+            channel_key="channel_key",
+            channel={},
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            channel = await response.parse()
+            assert_matches_type(ChannelValidateResponse, channel, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_validate(self, async_client: AsyncKnockMgmt) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `channel_key` but received ''"):
+            await async_client.channels.with_raw_response.validate(
+                channel_key="",
+                channel={},
             )

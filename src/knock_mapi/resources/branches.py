@@ -63,7 +63,7 @@ class BranchesResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Branch:
         """
-        Creates a new branch off of the development environment with the given slug.
+        Creates a new branch with the given slug off of an environment.
 
         Args:
           environment: The environment slug. When omitted, the account's default environment is used.
@@ -241,7 +241,7 @@ class BranchesResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Branch:
         """
-        Rebases a branch onto the development environment, bringing in new and updated
+        Rebases a branch onto its parent environment, bringing in new and updated
         resources while preserving commits made on the branch.
 
         Args:
@@ -305,7 +305,7 @@ class AsyncBranchesResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Branch:
         """
-        Creates a new branch off of the development environment with the given slug.
+        Creates a new branch with the given slug off of an environment.
 
         Args:
           environment: The environment slug. When omitted, the account's default environment is used.
@@ -489,7 +489,7 @@ class AsyncBranchesResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Branch:
         """
-        Rebases a branch onto the development environment, bringing in new and updated
+        Rebases a branch onto its parent environment, bringing in new and updated
         resources while preserving commits made on the branch.
 
         Args:
