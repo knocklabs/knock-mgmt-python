@@ -890,3 +890,16 @@ from knock_mapi.types import MessageAnalyticsBreakdown, AnalyticsMessagesRespons
 Methods:
 
 - <code title="get /v1/analytics/messages">client.analytics.<a href="./src/knock_mapi/resources/analytics.py">messages</a>(\*\*<a href="src/knock_mapi/types/analytics_messages_params.py">params</a>) -> <a href="./src/knock_mapi/types/analytics_messages_response.py">AnalyticsMessagesResponse</a></code>
+
+# APILogs
+
+Types:
+
+```python
+from knock_mapi.types import APILog
+```
+
+Methods:
+
+- <code title="get /v1/api_logs/{request_id}">client.api_logs.<a href="./src/knock_mapi/resources/api_logs.py">retrieve</a>(request_id, \*\*<a href="src/knock_mapi/types/api_log_retrieve_params.py">params</a>) -> <a href="./src/knock_mapi/types/api_log.py">APILog</a></code>
+- <code title="get /v1/api_logs">client.api_logs.<a href="./src/knock_mapi/resources/api_logs.py">list</a>(\*\*<a href="src/knock_mapi/types/api_log_list_params.py">params</a>) -> <a href="./src/knock_mapi/types/api_log.py">SyncEntriesCursor[APILog]</a></code>

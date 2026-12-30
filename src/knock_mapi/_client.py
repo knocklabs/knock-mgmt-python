@@ -47,6 +47,7 @@ if TYPE_CHECKING:
         members,
         schemas,
         api_keys,
+        api_logs,
         branches,
         channels,
         feedback,
@@ -85,6 +86,7 @@ if TYPE_CHECKING:
     from .resources.members import MembersResource, AsyncMembersResource
     from .resources.schemas import SchemasResource, AsyncSchemasResource
     from .resources.api_keys import APIKeysResource, AsyncAPIKeysResource
+    from .resources.api_logs import APILogsResource, AsyncAPILogsResource
     from .resources.branches import BranchesResource, AsyncBranchesResource
     from .resources.channels import ChannelsResource, AsyncChannelsResource
     from .resources.feedback import FeedbackResource, AsyncFeedbackResource
@@ -466,6 +468,15 @@ class KnockMgmt(SyncAPIClient):
         from .resources.analytics import AnalyticsResource
 
         return AnalyticsResource(self)
+
+    @cached_property
+    def api_logs(self) -> APILogsResource:
+        """
+        API logs record the requests made to the Knock API in an environment and the responses they got.
+        """
+        from .resources.api_logs import APILogsResource
+
+        return APILogsResource(self)
 
     @cached_property
     def with_raw_response(self) -> KnockMgmtWithRawResponse:
@@ -922,6 +933,15 @@ class AsyncKnockMgmt(AsyncAPIClient):
         return AsyncAnalyticsResource(self)
 
     @cached_property
+    def api_logs(self) -> AsyncAPILogsResource:
+        """
+        API logs record the requests made to the Knock API in an environment and the responses they got.
+        """
+        from .resources.api_logs import AsyncAPILogsResource
+
+        return AsyncAPILogsResource(self)
+
+    @cached_property
     def with_raw_response(self) -> AsyncKnockMgmtWithRawResponse:
         return AsyncKnockMgmtWithRawResponse(self)
 
@@ -1317,6 +1337,15 @@ class KnockMgmtWithRawResponse:
 
         return AnalyticsResourceWithRawResponse(self._client.analytics)
 
+    @cached_property
+    def api_logs(self) -> api_logs.APILogsResourceWithRawResponse:
+        """
+        API logs record the requests made to the Knock API in an environment and the responses they got.
+        """
+        from .resources.api_logs import APILogsResourceWithRawResponse
+
+        return APILogsResourceWithRawResponse(self._client.api_logs)
+
 
 class AsyncKnockMgmtWithRawResponse:
     _client: AsyncKnockMgmt
@@ -1600,6 +1629,15 @@ class AsyncKnockMgmtWithRawResponse:
         from .resources.analytics import AsyncAnalyticsResourceWithRawResponse
 
         return AsyncAnalyticsResourceWithRawResponse(self._client.analytics)
+
+    @cached_property
+    def api_logs(self) -> api_logs.AsyncAPILogsResourceWithRawResponse:
+        """
+        API logs record the requests made to the Knock API in an environment and the responses they got.
+        """
+        from .resources.api_logs import AsyncAPILogsResourceWithRawResponse
+
+        return AsyncAPILogsResourceWithRawResponse(self._client.api_logs)
 
 
 class KnockMgmtWithStreamedResponse:
@@ -1885,6 +1923,15 @@ class KnockMgmtWithStreamedResponse:
 
         return AnalyticsResourceWithStreamingResponse(self._client.analytics)
 
+    @cached_property
+    def api_logs(self) -> api_logs.APILogsResourceWithStreamingResponse:
+        """
+        API logs record the requests made to the Knock API in an environment and the responses they got.
+        """
+        from .resources.api_logs import APILogsResourceWithStreamingResponse
+
+        return APILogsResourceWithStreamingResponse(self._client.api_logs)
+
 
 class AsyncKnockMgmtWithStreamedResponse:
     _client: AsyncKnockMgmt
@@ -2168,6 +2215,15 @@ class AsyncKnockMgmtWithStreamedResponse:
         from .resources.analytics import AsyncAnalyticsResourceWithStreamingResponse
 
         return AsyncAnalyticsResourceWithStreamingResponse(self._client.analytics)
+
+    @cached_property
+    def api_logs(self) -> api_logs.AsyncAPILogsResourceWithStreamingResponse:
+        """
+        API logs record the requests made to the Knock API in an environment and the responses they got.
+        """
+        from .resources.api_logs import AsyncAPILogsResourceWithStreamingResponse
+
+        return AsyncAPILogsResourceWithStreamingResponse(self._client.api_logs)
 
 
 Client = KnockMgmt

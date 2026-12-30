@@ -88,6 +88,14 @@ from .api_keys import (
     APIKeysResourceWithStreamingResponse,
     AsyncAPIKeysResourceWithStreamingResponse,
 )
+from .api_logs import (
+    APILogsResource,
+    AsyncAPILogsResource,
+    APILogsResourceWithRawResponse,
+    AsyncAPILogsResourceWithRawResponse,
+    APILogsResourceWithStreamingResponse,
+    AsyncAPILogsResourceWithStreamingResponse,
+)
 from .branches import (
     BranchesResource,
     AsyncBranchesResource,
@@ -534,4 +542,10 @@ __all__ = [
     "AsyncAnalyticsResourceWithRawResponse",
     "AnalyticsResourceWithStreamingResponse",
     "AsyncAnalyticsResourceWithStreamingResponse",
+    "APILogsResource",
+    "AsyncAPILogsResource",
+    "APILogsResourceWithRawResponse",
+    "AsyncAPILogsResourceWithRawResponse",
+    "APILogsResourceWithStreamingResponse",
+    "AsyncAPILogsResourceWithStreamingResponse",
 ]
